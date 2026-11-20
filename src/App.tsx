@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { DICTS, LANGS, TELEGRAM_URL, type Dict, type Lang, type LightId, ayah, useLang } from './i18n'
 import { LEGAL, type LegalId } from './legal'
+import { CONTACT_EMAIL } from './contact'
 import { AppShot, Device, LOCK_AYAHS, LockScreen, RecitationDemo, WALLS, type Wall, hhmm, lockDate, useClock, useReading } from './Phone'
 import { AskBox, LiveChat, useAsk } from './Ask'
 import { ArrowDown, ArrowLeft, IconMic, IconRefresh, IconSparkles, IconWallpaper, Star, TelegramIcon } from './icons'
@@ -541,12 +542,16 @@ function Footer({ dict }: { dict: Dict }) {
 
 /* ---------------- Legal pages ---------------- */
 
+/** The Telegram handle and {email} become links; the address itself lives in contact.ts. */
 function linkify(text: string) {
-  const parts = text.split(/(@noorain_uz)/)
-  return parts.map((p, i) =>
+  return text.split(/(@noorain_uz|\{email\})/).map((p, i) =>
     p === '@noorain_uz' ? (
       <a key={i} href={TELEGRAM_URL} target="_blank" rel="noopener">
         @noorain_uz
+      </a>
+    ) : p === '{email}' ? (
+      <a key={i} href={`mailto:${CONTACT_EMAIL}`}>
+        {CONTACT_EMAIL}
       </a>
     ) : (
       p

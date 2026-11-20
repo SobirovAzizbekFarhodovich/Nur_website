@@ -539,7 +539,7 @@ const en: Dict = {
 /* ---------- Uzbek Latin → Cyrillic ---------- */
 
 // Names and handles that stay as written in Cyrillic text.
-const KEEP = ['Noorain', 'Telegram', 'Google Play', 'Google', 'Gemini', 'Amazon Web Services', 'Android', 'iPhone', 'QuranEnc', 'HTTPS', 'AI', 'noorain.uz', '@noorain_uz', 'email']
+const KEEP = ['Noorain', 'Telegram', 'Google Play', 'Google', 'Gemini', 'Amazon Web Services', 'AWS', 'Cloudflare', 'Resend', 'Android', 'iPhone', 'QuranEnc', 'HTTPS', 'AI', 'IP', 'cookie', 'noorain.uz', '@noorain_uz', 'Email', 'email']
 
 const SINGLE: Record<string, string> = {
   a: 'а', b: 'б', d: 'д', e: 'е', f: 'ф', g: 'г', h: 'ҳ', i: 'и', j: 'ж', k: 'к', l: 'л', m: 'м',
@@ -563,7 +563,8 @@ function translitWord(w: string): string {
     }
     if (lower === 's' && next === 'h') { out += cap('ш'); i++; continue }
     if (lower === 'c' && next === 'h') { out += cap('ч'); i++; continue }
-    if (lower === 'y' && (next === 'o' || next === 'u' || next === 'a' || next === 'e') && !APOS.test(w[i + 2] || '')) {
+    // y + vowel is one letter (yo → ё), except before o' (yo'l → йўл, not ёъл).
+    if (lower === 'y' && (next === 'o' || next === 'u' || next === 'a' || next === 'e') && !(next === 'o' && APOS.test(w[i + 2] || ''))) {
       out += cap({ o: 'ё', u: 'ю', a: 'я', e: 'е' }[next]!)
       i++
       continue
