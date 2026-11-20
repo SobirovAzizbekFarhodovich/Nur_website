@@ -162,7 +162,7 @@ const uz: Dict = {
   },
   close: {
     title: "Noorain chiqqanda birinchilardan bo'ling",
-    body: "Ilova tez orada Google Play'da chiqadi. Chiqqan kunini birinchi bo'lib Telegram kanalimizda e'lon qilamiz.",
+    body: "Chiqqan kunini birinchi bo'lib Telegram kanalimizda e'lon qilamiz.",
   },
   faqTitle: 'Ochiq gap',
   faq: [
@@ -321,7 +321,7 @@ const ru: Dict = {
   },
   close: {
     title: 'Будьте среди первых, когда выйдет Noorain',
-    body: 'Приложение скоро появится в Google Play. О дне выхода мы первыми сообщим в нашем Telegram-канале.',
+    body: 'О дне выхода мы первыми сообщим в нашем Telegram-канале.',
   },
   faqTitle: 'Честно о главном',
   faq: [
@@ -480,7 +480,7 @@ const en: Dict = {
   },
   close: {
     title: 'Be among the first when Noorain launches',
-    body: 'The app is coming soon to Google Play. Our Telegram channel will be the first to announce the day it is out.',
+    body: 'Our Telegram channel will be the first to announce the day it is out.',
   },
   faqTitle: 'Straight answers',
   faq: [
