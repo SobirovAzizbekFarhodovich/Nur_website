@@ -46,6 +46,7 @@ export type Dict = {
     pending: string
   }
   backHome: string
+  notFound: { title: string; body: string }
   ask: {
     chips: string[]
     placeholder: string
@@ -199,6 +200,7 @@ const uz: Dict = {
     pending: "O'qilmagan",
   },
   backHome: 'Bosh sahifaga',
+  notFound: { title: 'Sahifa topilmadi', body: "Bu manzilda sahifa yo'q. Havola eskirgan yoki xato yozilgan bo'lishi mumkin." },
   ask: {
     chips: ["Sabr haqida Qur'onda nima deyilgan?", 'Qalbim tinchlanishi uchun qaysi duoni o‘qiy?', 'Ota-onaga yaxshilik haqida hadis bormi?'],
     placeholder: 'Savolingizni yozing…',
@@ -357,6 +359,7 @@ const ru: Dict = {
     pending: 'Не прочитано',
   },
   backHome: 'На главную',
+  notFound: { title: 'Страница не найдена', body: 'По этому адресу ничего нет. Возможно, ссылка устарела или в ней опечатка.' },
   ask: {
     chips: ['Что говорит Коран о терпении?', 'Какое дуа читать, чтобы успокоить сердце?', 'Есть ли хадис о доброте к родителям?'],
     placeholder: 'Напишите свой вопрос…',
@@ -515,6 +518,7 @@ const en: Dict = {
     pending: 'Not read yet',
   },
   backHome: 'Back to home',
+  notFound: { title: 'Page not found', body: 'There is nothing at this address. The link may be out of date or mistyped.' },
   ask: {
     chips: ['What does the Quran say about patience?', 'Which dua can I read to calm my heart?', 'Is there a hadith about kindness to parents?'],
     placeholder: 'Type your question…',
@@ -664,7 +668,9 @@ export function ayah(lang: Lang, key: string): Ayah {
 
 const STORE_KEY = 'noorain.lang'
 
-function initialLang(): Lang {
+function initialLang(fromPath: Lang | null): Lang {
+  // A language prefix in the URL (/ru/, /en/, /uz-cyrl/) always wins: it is the page's address.
+  if (fromPath) return fromPath
   try {
     const q = new URLSearchParams(location.search).get('lang') as Lang | null
     if (q && q in DICTS) return q
@@ -679,10 +685,10 @@ function initialLang(): Lang {
   return 'uz'
 }
 
-export function useLang(): [Lang, (l: Lang) => void] {
-  const [lang, setLang] = useState<Lang>(initialLang)
+/** The visitor's language: the URL prefix, else ?lang=, else the last choice, else the browser's. */
+export function useLang(fromPath: Lang | null): [Lang, (l: Lang) => void] {
+  const [lang, setLang] = useState<Lang>(() => initialLang(fromPath))
   useEffect(() => {
-    document.documentElement.lang = LANGS.find((l) => l.id === lang)!.html
     try {
       localStorage.setItem(STORE_KEY, lang)
     } catch {

@@ -199,7 +199,10 @@ h3 {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
 }
-.langs button {
+.langs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 36px;
   height: 32px;
   padding: 0 7px;
@@ -209,15 +212,16 @@ h3 {
   color: rgba(245, 245, 247, 0.72);
   font: 600 0.75rem/1 var(--sans);
   letter-spacing: 0.04em;
+  text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.2s var(--ease-out),
     color 0.2s var(--ease-out);
 }
-.langs button:hover {
+.langs a:hover {
   color: #fff;
 }
-.langs button[aria-pressed='true'] {
+.langs a[aria-current='true'] {
   background: rgba(255, 255, 255, 0.92);
   color: var(--ink-1);
 }
@@ -1663,7 +1667,7 @@ h3 {
     width: 26px;
     height: 26px;
   }
-  .langs button {
+  .langs a {
     min-width: 32px;
     padding: 0 5px;
   }
@@ -1684,9 +1688,17 @@ h3 {
 /* ---------------- Legal (Read) ---------------- */
 
 .legal-page {
+  /* Short pages (404) keep the footer at the bottom instead of leaving bare body below it. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
   color-scheme: light;
+}
+.legal-page > .legal {
+  flex: 1 0 auto;
+  width: 100%;
 }
 .legal-band {
   position: relative;
@@ -1804,6 +1816,12 @@ h3 {
   color: var(--green);
   font-weight: 600;
   text-underline-offset: 4px;
+}
+.notfound-home {
+  margin: 32px 0 40px;
+}
+.legal .notfound-home a {
+  color: #fff;
 }
 .legal ::selection {
   background: var(--gold-pale);

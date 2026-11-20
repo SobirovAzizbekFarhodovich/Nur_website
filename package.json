@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir .ssr --emptyOutDir --logLevel warn && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p .",
-    "lint": "oxlint src",
+    "lint": "oxlint src scripts",
     "format": "oxfmt"
   },
   "dependencies": {
