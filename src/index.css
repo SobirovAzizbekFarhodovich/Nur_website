@@ -2006,6 +2006,26 @@ h3 {
   padding-left: 3cqi;
   border-left: 1px solid var(--gold);
 }
+.lc-answer blockquote p + p {
+  margin-top: 1.4cqi;
+}
+.lc-answer .q-head {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 3.6cqi;
+  color: var(--gold-ink);
+}
+.lc-answer .vref {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 3.2cqi;
+  color: var(--gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+.lc-answer p + blockquote,
+.lc-answer blockquote + .cite {
+  margin-top: 1.6cqi;
+}
 .lc-answer .cite {
   color: var(--gold-ink);
   font-style: italic;
