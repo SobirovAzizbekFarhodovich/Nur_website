@@ -4,7 +4,7 @@ import { LEGAL, LEGAL_IDS, type LegalId } from './legal'
 import { CONTACT_EMAIL } from './contact'
 import { type Page, parsePath, pathFor } from './routes'
 import { applyHead, headFor } from './seo'
-import { AppShot, Device, LOCK_AYAHS, LockScreen, RecitationDemo, WALLS, type Wall, hhmm, lockDate, useClock, useReading } from './Phone'
+import { AppShot, Device, LOCK_AYAHS, LockScreen, RecitationDemo, SIZES, WALLS, type Wall, hhmm, lockDate, useClock, useReading } from './Phone'
 import { AskBox, LiveChat, useAsk } from './Ask'
 import { ArrowDown, ArrowLeft, IconMic, IconRefresh, IconSparkles, IconWallpaper, Star, TelegramIcon } from './icons'
 
@@ -226,7 +226,7 @@ function Hero({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: string
       <div className="fan">
         <figure className="fan-phone fan-l">
           <Device>
-            <AppShot src="/img/app-ai-answer.webp" time={time} alt={lightOf(dict, 'ai').title} />
+            <AppShot src="/img/app-ai-answer.webp" time={time} alt={lightOf(dict, 'ai').title} sizes={SIZES.hero} />
           </Device>
         </figure>
         <figure className="fan-phone fan-r">
@@ -236,7 +236,7 @@ function Hero({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: string
         </figure>
         <figure className="fan-phone fan-c">
           <Device>
-            <LockScreen lang={lang} wall="dawn" ayahKey="94:5" date={date} time={time} eager />
+            <LockScreen lang={lang} wall="dawn" ayahKey="94:5" date={date} time={time} eager sizes={SIZES.hero} />
           </Device>
         </figure>
       </div>
@@ -324,9 +324,9 @@ function Highlights({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: 
   const m = dict.more.items
   // The three main features have their own sections; the cards hold everything else.
   const cards: Card[] = [
-    { key: 'offline', title: m[0].title, line: m[0].body, tone: 'mist', screen: <AppShot src="/img/app-surahs.webp" time={time} alt="" /> },
-    { key: 'notes', title: m[1].title, line: m[1].body, tone: 'paper', screen: <AppShot src="/img/app-reader-note.webp" time={time} alt="" /> },
-    { key: 'listen', title: m[2].title, line: m[2].body, tone: 'teal', screen: <AppShot src="/img/app-ayah-menu.webp" time={time} alt="" /> },
+    { key: 'offline', title: m[0].title, line: m[0].body, tone: 'mist', screen: <AppShot src="/img/app-surahs.webp" time={time} alt="" sizes={SIZES.card} /> },
+    { key: 'notes', title: m[1].title, line: m[1].body, tone: 'paper', screen: <AppShot src="/img/app-reader-note.webp" time={time} alt="" sizes={SIZES.card} /> },
+    { key: 'listen', title: m[2].title, line: m[2].body, tone: 'teal', screen: <AppShot src="/img/app-ayah-menu.webp" time={time} alt="" sizes={SIZES.card} /> },
     {
       key: 'remind',
       title: m[3].title,
@@ -335,7 +335,7 @@ function Highlights({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: 
       screen: (
         // The app's real notification over its lock screen.
         <div className="notif-screen">
-          <LockScreen lang={lang} wall="night" ayahKey="2:153" date={date} time={time} />
+          <LockScreen lang={lang} wall="night" ayahKey="2:153" date={date} time={time} sizes={SIZES.card} />
           <img className="notif" src="/img/app-reminder.webp" alt="" loading="lazy" decoding="async" width={720} height={193} />
         </div>
       ),
@@ -518,7 +518,7 @@ function ReciteTile({ dict, time }: { dict: Dict; time: string }) {
           </figure>
           <figure>
             <Device>
-              <AppShot src="/img/app-recite-history.webp" time={time} alt={dict.recite.captions[1]} />
+              <AppShot src="/img/app-recite-history.webp" time={time} alt={dict.recite.captions[1]} sizes={SIZES.pair} />
             </Device>
             <figcaption>{dict.recite.captions[1]}</figcaption>
           </figure>

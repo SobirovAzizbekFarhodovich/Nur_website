@@ -1148,6 +1148,7 @@ h3 {
   gap: 8px;
 }
 .wall {
+  /* Backgrounds are 132 px -swatch.webp copies: 3x this width, not the 600 px wallpapers. */
   width: 44px;
   height: 58px;
   padding: 0;
@@ -1159,13 +1160,13 @@ h3 {
   transition: border-color 0.2s var(--ease-out);
 }
 .wall-dawn {
-  background-image: url('/img/wall-dawn.webp');
+  background-image: url('/img/wall-dawn-swatch.webp');
 }
 .wall-morning {
-  background-image: url('/img/wall-morning.webp');
+  background-image: url('/img/wall-morning-swatch.webp');
 }
 .wall-night {
-  background-image: url('/img/wall-night.webp');
+  background-image: url('/img/wall-night-swatch.webp');
 }
 .wall[aria-checked='true'] {
   border-color: #fff;

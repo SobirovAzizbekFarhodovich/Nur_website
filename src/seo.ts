@@ -89,8 +89,10 @@ export function applyHead(h: Head) {
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-/** The landing page's first paint is the hero lock screen's wallpaper. */
-const HERO_PRELOAD = '<link rel="preload" as="image" href="/img/wall-dawn.webp" type="image/webp" />'
+/** The landing page's first paint is the hero lock screen's wallpaper; same srcset and sizes
+    as its <img> (Phone.tsx srcSet, SIZES.hero), or the browser fetches it twice. */
+const HERO_PRELOAD =
+  '<link rel="preload" as="image" href="/img/wall-dawn.webp" imagesrcset="/img/wall-dawn-320.webp 320w, /img/wall-dawn-480.webp 480w, /img/wall-dawn.webp 600w" imagesizes="(min-width: 720px) 312px, 240px" type="image/webp" fetchpriority="high" />'
 
 /** The page-specific <head> tags as HTML, for the pre-rendered files. */
 export function headTags(h: Head): string {
