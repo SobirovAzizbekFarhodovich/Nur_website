@@ -362,7 +362,8 @@ function Highlights({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: 
       <h2 id="hl-h" className="section-title">
         {dict.highlights.title}
       </h2>
-      <ul className="hl-track" ref={track} onScroll={onScroll}>
+      {/* Focusable so keyboard users can scroll it with the arrow keys (it has no other focusable content). */}
+      <ul className="hl-track" ref={track} onScroll={onScroll} tabIndex={0} aria-labelledby="hl-h">
         {cards.map((c) => (
           <li key={c.key} className={`hl-card hl-${c.tone}`}>
             <div className="hl-text">
@@ -594,45 +595,47 @@ function LegalPage({ id, lang, setLang, dict }: { id: LegalId; lang: Lang; setLa
   return (
     <div className="legal-page">
       <Header lang={lang} setLang={setLang} dict={dict} page={id} />
-      <div className="legal-band">
-        <div className="legal-band-inner">
-          <a className="back" href={pathFor(lang, 'home')}>
-            <ArrowLeft className="ic" />
-            {dict.backHome}
-          </a>
-          <h1>{doc.title}</h1>
-          <p className="updated">{doc.updated}</p>
-        </div>
-      </div>
-      <main id="main" className="legal">
-        <nav className="legal-tabs" aria-label="Noorain">
-          {LEGAL_IDS.map((l) => (
-            <a key={l} href={pathFor(lang, l)} aria-current={l === id ? 'page' : undefined}>
-              {LEGAL[lang][l].title}
+      <main id="main" className="legal-main">
+        <div className="legal-band">
+          <div className="legal-band-inner">
+            <a className="back" href={pathFor(lang, 'home')}>
+              <ArrowLeft className="ic" />
+              {dict.backHome}
             </a>
+            <h1>{doc.title}</h1>
+            <p className="updated">{doc.updated}</p>
+          </div>
+        </div>
+        <div className="legal">
+          <nav className="legal-tabs" aria-label={dict.footer.legal}>
+            {LEGAL_IDS.map((l) => (
+              <a key={l} href={pathFor(lang, l)} aria-current={l === id ? 'page' : undefined}>
+                {LEGAL[lang][l].title}
+              </a>
+            ))}
+          </nav>
+          <p className="legal-intro">{doc.intro}</p>
+          {doc.sections.map((s, i) => (
+            <section key={i}>
+              <h2>{s.h}</h2>
+              {s.list &&
+                (s.ordered ? (
+                  <ol>
+                    {s.list.map((li, j) => (
+                      <li key={j}>{linkify(li)}</li>
+                    ))}
+                  </ol>
+                ) : (
+                  <ul>
+                    {s.list.map((li, j) => (
+                      <li key={j}>{linkify(li)}</li>
+                    ))}
+                  </ul>
+                ))}
+              {s.p?.map((p, j) => <p key={j}>{linkify(p)}</p>)}
+            </section>
           ))}
-        </nav>
-        <p className="legal-intro">{doc.intro}</p>
-        {doc.sections.map((s, i) => (
-          <section key={i}>
-            <h2>{s.h}</h2>
-            {s.list &&
-              (s.ordered ? (
-                <ol>
-                  {s.list.map((li, j) => (
-                    <li key={j}>{linkify(li)}</li>
-                  ))}
-                </ol>
-              ) : (
-                <ul>
-                  {s.list.map((li, j) => (
-                    <li key={j}>{linkify(li)}</li>
-                  ))}
-                </ul>
-              ))}
-            {s.p?.map((p, j) => <p key={j}>{linkify(p)}</p>)}
-          </section>
-        ))}
+        </div>
       </main>
       <Footer dict={dict} lang={lang} />
     </div>
@@ -646,27 +649,29 @@ function NotFound({ lang, setLang, dict }: { lang: Lang; setLang: (l: Lang) => v
   return (
     <div className="legal-page">
       <Header lang={lang} setLang={setLang} dict={dict} page="not-found" />
-      <div className="legal-band">
-        <div className="legal-band-inner">
-          <p className="updated">404</p>
-          <h1>{dict.notFound.title}</h1>
+      <main id="main" className="legal-main">
+        <div className="legal-band">
+          <div className="legal-band-inner">
+            <p className="updated">404</p>
+            <h1>{dict.notFound.title}</h1>
+          </div>
         </div>
-      </div>
-      <main id="main" className="legal">
-        <p className="legal-intro">{dict.notFound.body}</p>
-        <p className="notfound-home">
-          <a className="btn" href={pathFor(lang, 'home')}>
-            <ArrowLeft className="ic" />
-            <span>{dict.backHome}</span>
-          </a>
-        </p>
-        <nav className="legal-tabs notfound-links" aria-label="Noorain">
-          {LEGAL_IDS.map((l) => (
-            <a key={l} href={pathFor(lang, l)}>
-              {LEGAL[lang][l].title}
+        <div className="legal">
+          <p className="legal-intro">{dict.notFound.body}</p>
+          <p className="notfound-home">
+            <a className="btn" href={pathFor(lang, 'home')}>
+              <ArrowLeft className="ic" />
+              <span>{dict.backHome}</span>
             </a>
-          ))}
-        </nav>
+          </p>
+          <nav className="legal-tabs notfound-links" aria-label={dict.footer.legal}>
+            {LEGAL_IDS.map((l) => (
+              <a key={l} href={pathFor(lang, l)}>
+                {LEGAL[lang][l].title}
+              </a>
+            ))}
+          </nav>
+        </div>
       </main>
       <Footer dict={dict} lang={lang} />
     </div>

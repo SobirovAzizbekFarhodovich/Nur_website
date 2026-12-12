@@ -35,7 +35,7 @@ export type Dict = {
   close: { title: string; body: string }
   faqTitle: string
   faq: Faq[]
-  footer: { privacy: string; terms: string; del: string; tagline: string }
+  footer: { privacy: string; terms: string; del: string; legal: string; tagline: string }
   phone: {
     reciteTitle: string
     reciteSub: string
@@ -188,6 +188,7 @@ const uz: Dict = {
     privacy: 'Maxfiylik siyosati',
     terms: 'Foydalanish shartlari',
     del: "Hisobni o'chirish",
+    legal: 'Hujjatlar',
     tagline: "Noorain (نورين) — «ikki nur»: Qur'on va Sunnat.",
   },
   phone: {
@@ -347,6 +348,7 @@ const ru: Dict = {
     privacy: 'Политика конфиденциальности',
     terms: 'Условия использования',
     del: 'Удаление аккаунта',
+    legal: 'Документы',
     tagline: 'Noorain (نورين) — «два света»: Коран и Сунна.',
   },
   phone: {
@@ -506,6 +508,7 @@ const en: Dict = {
     privacy: 'Privacy policy',
     terms: 'Terms of use',
     del: 'Delete account',
+    legal: 'Legal',
     tagline: 'Noorain (نورين) — “two lights”: the Quran and the Sunnah.',
   },
   phone: {

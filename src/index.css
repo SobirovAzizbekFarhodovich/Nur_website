@@ -1425,6 +1425,10 @@ h3 {
   color: var(--ink-1);
   text-decoration: none;
 }
+/* At least 24 px tall to tap (WCAG 2.2 target size); the text was 22 px. */
+.foot-links a {
+  padding-block: 3px;
+}
 .foot-links a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1697,7 +1701,7 @@ h3 {
   color: var(--ink);
   color-scheme: light;
 }
-.legal-page > .legal {
+.legal-main {
   flex: 1 0 auto;
   width: 100%;
 }
