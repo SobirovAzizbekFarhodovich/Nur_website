@@ -1740,6 +1740,11 @@ h3 {
   margin-top: 24px;
   font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
   line-height: 1.08;
+  /* "Политика конфиденциальности": one word wider than a 360 px phone at this size, and
+     .legal-band clips it. Hyphenate by the page's language, break as a last resort. */
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 .updated {
   margin-top: 12px;
@@ -2139,8 +2144,13 @@ h3 {
   text-decoration: none;
 }
 
-/* The smallest phones: the three feature pills still share one row. */
+/* The smallest phones: the three feature pills still share one row, and the nav pill
+   drops the wordmark (the mark stays, and the link keeps its "Noorain" label) so it no
+   longer runs into the language switch. */
 @media (max-width: 359px) {
+  .nav .brand span {
+    display: none;
+  }
   .hero-pills a {
     gap: 5px;
     padding: 0 9px;
