@@ -26,10 +26,15 @@ for (const marker of ['<!--seo-->', '<!--/seo-->', '<div id="root"></div>', '<ht
 
 function html(lang, page, body) {
   const head = ssr.headFor(lang, page)
+  // Cloudflare's Email Address Obfuscation (on for noorain.uz) rewrote the contact address
+  // in these static pages to "[email protected]" plus a decoder script, so a reader without
+  // JavaScript (a Play reviewer, a crawler, a link preview) saw no address on /privacy or
+  // /delete-account. Cloudflare leaves text between email_off comments alone.
+  const content = body ? `<!--email_off-->${body}<!--/email_off-->` : ''
   return template
     .replace(/<html lang="[^"]*">/, `<html lang="${head.htmlLang}">`)
     .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, ssr.headTags(head))
-    .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+    .replace('<div id="root"></div>', `<div id="root">${content}</div>`)
 }
 
 function write(file, text) {
