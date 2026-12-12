@@ -6,6 +6,9 @@ import { type Lang, toCyrillic } from './i18n'
  *   - recitation_sessions keeps every check's transcript + feedback (ws/recitation.go
  *     updateSessionResult); audio only passes through the Redis stream.
  *   - "wrong result" reports keep audio + texts (httpapi/recitation_reports.go, no pruning).
+ *   - AI answer reports ("Xabar berish" in the chat, since 2026-11-21): ai_answer_reports keeps
+ *     question, answer, sources, reason, comment per user (httpapi/ai_reports.go, migration
+ *     009); no pruning, ON DELETE CASCADE with the user.
  *   - Owner test accounts: RECITATION_RECORD_USER_IDS, pruned after
  *     RECITATION_RECORDINGS_KEEP_DAYS (30).
  *   - AI memory: ai/rag rag:history:<uid>, last 20 messages, 7-day TTL; answer cache 24 h;
@@ -23,9 +26,9 @@ export type LegalId = 'privacy' | 'terms' | 'delete-account'
 export const LEGAL_IDS: LegalId[] = ['privacy', 'terms', 'delete-account']
 /** Last substantive change of each page, for the sitemap. */
 export const LEGAL_UPDATED: Record<LegalId, string> = {
-  privacy: '2026-11-20',
+  privacy: '2026-12-13',
   terms: '2026-11-20',
-  'delete-account': '2026-11-20',
+  'delete-account': '2026-12-13',
 }
 
 type Docs = Record<LegalId, LegalDoc>
@@ -33,7 +36,7 @@ type Docs = Record<LegalId, LegalDoc>
 const uz: Docs = {
   privacy: {
     title: 'Maxfiylik siyosati',
-    updated: 'Oxirgi yangilanish: 2026-yil 20-noyabr',
+    updated: 'Oxirgi yangilanish: 2026-yil 13-dekabr',
     intro:
       "Bu siyosat Noorain Android ilovasi va noorain.uz sayti qaysi ma'lumotlarni oladi, nima uchun, qayerda va qancha muddat saqlaydi hamda ularni qanday o'chirish mumkinligini tushuntiradi. Biz faqat ilova ishlashi uchun kerak bo'lgan ma'lumotni olamiz va uni hech qachon sotmaymiz.",
     sections: [
@@ -43,6 +46,7 @@ const uz: Docs = {
           "Hisob: ismingiz, email manzilingiz, parolingiz (faqat qaytarib bo'lmaydigan xesh ko'rinishida) va tanlagan tilingiz — hisobingizga kirish va sozlamalarni saqlash uchun. Google orqali kirsangiz, Google bizga ismingiz, email manzilingiz va hisob identifikatorini beradi.",
           "Profil (ixtiyoriy): rasmingiz, tug'ilgan yilingiz, jinsingiz, Qur'on o'qish darajangiz va maqsadingiz — profil sahifasida ko'rsatish uchun. Rasm yuklanganda qayta kodlanadi, shuning uchun undagi joylashuv kabi metama'lumotlar o'chadi; rasm faqat sizga ko'rinadi.",
           "AI yordamchiga savollaringiz — javob tayyorlash uchun serverimizga yuboriladi. Yordamchi suhbatni davom ettira olishi uchun server suhbatning oxirgi 20 ta xabarini oxirgi xabaringizdan keyin 7 kun saqlaydi. Savollaringizning bundan uzoqroq tarixini saqlamaymiz.",
+          "«Xabar berish» (AI javobi haqida): javobni noto'g'ri yoki nomaqbul deb xabar bersangiz, savolingiz, o'sha javob va uning manbalari, tanlagan sababingiz va izohingiz hisobingizga bog'lab saqlanadi. Ularni javoblarni yaxshilash uchun faqat Noorain jamoasining vakolatli a'zolari ko'rib chiqadi.",
           "Tilovat tekshiruvi: o'qiyotganingizda ovozingiz real vaqtda tekshirish uchun serverimizga uzatiladi. Ovoz qisqa muddatli ishlov navbatidan o'tadi va yozuv sifatida saqlanmaydi. Har bir tekshiruv natijasi esa hisobingizga bog'lab saqlanadi: sura va oyat, tekshiruv eshitgan matn, qaysi so'zlar to'g'ri, xato yoki tushib qolgani va vaqt.",
           "Tilovat natijalari: har bir oyat bo'yicha so'zlar soni, to'g'ri, xato va tushib qolgan so'zlar soni, rejim va sana — telefonni almashtirsangiz tiklanishi uchun hisobingizga zaxiralanadi.",
           "«Natija noto'g'ri» xabari: uni o'zingiz yuborsangiz va rozilik bersangizgina, o'sha tilovatning ovoz yozuvi kutilgan matn, eshitilgan matn, ilova versiyasi va izohingiz bilan birga tekshiruvni yaxshilash uchun saqlanadi. Ularni faqat Noorain jamoasining vakolatli a'zolari tinglaydi.",
@@ -81,6 +85,7 @@ const uz: Docs = {
         list: [
           "Hisob, profil, tilovat va tekshiruv natijalari — hisobingizni o'chirguningizcha.",
           "«Natija noto'g'ri» xabarlari va ularning yozuvlari — hisobingizni o'chirguningizcha yoki kerak bo'lmay qolganda undan oldinroq.",
+          "AI javoblari haqidagi xabarlar — hisobingizni o'chirguningizcha.",
           "AI suhbati xotirasi — oxirgi 20 ta xabar, oxirgi xabaringizdan keyin 7 kun.",
           "Ko'p beriladigan savollarga tayyorlangan AI javoblari — 24 soatgacha, hisobingizga bog'lanmagan holda.",
           'Saytdagi sinov savollari hisoblagichi — bir kungacha.',
@@ -92,7 +97,7 @@ const uz: Docs = {
       {
         h: 'Huquqlaringiz',
         p: [
-          "Siz ma'lumotlaringiz nusxasini so'rashingiz, ularni tuzatishingiz (profilni ilovada o'zingiz o'zgartira olasiz), yuborgan «natija noto'g'ri» xabaringizni o'chirishni so'rashingiz yoki hisobingizni butunlay o'chirishingiz mumkin. Hisobni ilovaning o'zida o'chirish mumkin: Sozlamalar → Hisobni o'chirish. Batafsil — «Hisobni o'chirish» sahifasida.",
+          "Siz ma'lumotlaringiz nusxasini so'rashingiz, ularni tuzatishingiz (profilni ilovada o'zingiz o'zgartira olasiz), yuborgan «natija noto'g'ri» xabaringizni yoki AI javobi haqidagi xabaringizni o'chirishni so'rashingiz yoki hisobingizni butunlay o'chirishingiz mumkin. Hisobni ilovaning o'zida o'chirish mumkin: Sozlamalar → Hisobni o'chirish. Batafsil — «Hisobni o'chirish» sahifasida.",
           "So'rovlarga 30 kun ichida javob beramiz. Shuningdek, shaxsiy ma'lumotlarni himoya qilish bo'yicha vakolatli davlat organiga shikoyat qilishingiz mumkin.",
         ],
       },
@@ -150,7 +155,7 @@ const uz: Docs = {
   },
   'delete-account': {
     title: "Hisobni o'chirish",
-    updated: 'Oxirgi yangilanish: 2026-yil 20-noyabr',
+    updated: 'Oxirgi yangilanish: 2026-yil 13-dekabr',
     intro:
       "Noorain hisobingizni va unga bog'liq ma'lumotlarni istalgan vaqtda ilovaning o'zida yoki bizga yozib o'chirishingiz mumkin. Sabab ko'rsatish shart emas.",
     sections: [
@@ -180,6 +185,7 @@ const uz: Docs = {
           "Profil: rasm, tug'ilgan yil, jins, Qur'on o'qish darajasi va maqsad.",
           "Tilovat: serverdagi barcha tekshiruv natijalari (eshitilgan matn va xatolar) va oyatlar bo'yicha natijalaringiz.",
           "Siz yuborgan «natija noto'g'ri» xabarlari va ularning ovoz yozuvlari.",
+          "AI javoblari haqida yuborgan xabarlaringiz (savol, javob va izoh bilan).",
           'Serverdagi AI suhbati xotirasi.',
         ],
         p: ["O'chirilgan ma'lumotlarni qayta tiklab bo'lmaydi. Keyinroq yana ro'yxatdan o'tsangiz, yangi, bo'sh hisob ochiladi."],
@@ -206,7 +212,7 @@ const uz: Docs = {
 const ru: Docs = {
   privacy: {
     title: 'Политика конфиденциальности',
-    updated: 'Последнее обновление: 20 ноября 2026 г.',
+    updated: 'Последнее обновление: 13 декабря 2026 г.',
     intro:
       'Эта политика объясняет, какие данные получают Android-приложение Noorain и сайт noorain.uz, зачем, где и как долго они хранятся и как их удалить. Мы берём только то, что нужно для работы приложения, и никогда не продаём данные.',
     sections: [
@@ -216,6 +222,7 @@ const ru: Docs = {
           'Аккаунт: имя, адрес электронной почты, пароль (только в виде необратимого хеша) и выбранный язык — для входа и сохранения настроек. Если вы входите через Google, Google передаёт нам ваше имя, адрес почты и идентификатор аккаунта.',
           'Профиль (по желанию): фото, год рождения, пол, уровень чтения Корана и цель — для страницы профиля. При загрузке фото перекодируется, поэтому метаданные вроде местоположения удаляются; фото видно только вам.',
           'Вопросы ИИ-помощнику — отправляются на наш сервер, чтобы подготовить ответ. Чтобы помощник понимал продолжение беседы, сервер хранит её последние 20 сообщений в течение 7 дней после вашего последнего сообщения. Более длинную историю ваших вопросов мы не храним.',
+          '«Сообщить о проблеме» (об ответе ИИ): если вы отметите ответ как неверный или неуместный, ваш вопрос, этот ответ с его источниками, выбранная причина и комментарий сохраняются с вашим аккаунтом. Их просматривают только уполномоченные члены команды Noorain, чтобы улучшать ответы.',
           'Проверка чтения: пока вы читаете, голос в реальном времени передаётся на наш сервер для проверки. Звук проходит через кратковременную очередь обработки и не сохраняется как запись. Результат каждой проверки сохраняется в вашем аккаунте: сура и аят, текст, который услышала проверка, какие слова верны, ошибочны или пропущены, и время.',
           'Результаты чтения: по каждому аяту число слов, верных, ошибочных и пропущенных слов, режим и дата — сохраняются в аккаунте, чтобы восстановиться на новом телефоне.',
           'Отчёт «результат неверный»: только если вы сами его отправите и дадите согласие, аудиозапись этого чтения сохраняется вместе с ожидаемым и распознанным текстом, версией приложения и вашим комментарием, чтобы улучшить проверку. Их прослушивают только уполномоченные члены команды Noorain.',
@@ -254,6 +261,7 @@ const ru: Docs = {
         list: [
           'Аккаунт, профиль, результаты чтения и проверок — пока вы не удалите аккаунт.',
           'Отчёты «результат неверный» и их записи — пока вы не удалите аккаунт или раньше, когда они станут не нужны.',
+          'Сообщения об ответах ИИ — пока вы не удалите аккаунт.',
           'Память беседы с ИИ — последние 20 сообщений, 7 дней после вашего последнего сообщения.',
           'Готовые ответы ИИ на частые вопросы — до 24 часов, без связи с вашим аккаунтом.',
           'Счётчик вопросов на сайте — до суток.',
@@ -265,7 +273,7 @@ const ru: Docs = {
       {
         h: 'Ваши права',
         p: [
-          'Вы можете запросить копию своих данных, исправить их (профиль можно изменить в приложении), попросить удалить отправленный вами отчёт «результат неверный» или полностью удалить аккаунт. Удалить аккаунт можно прямо в приложении: «Настройки» → «Удалить аккаунт». Подробнее — на странице «Удаление аккаунта».',
+          'Вы можете запросить копию своих данных, исправить их (профиль можно изменить в приложении), попросить удалить отправленный вами отчёт «результат неверный» или сообщение об ответе ИИ, или полностью удалить аккаунт. Удалить аккаунт можно прямо в приложении: «Настройки» → «Удалить аккаунт». Подробнее — на странице «Удаление аккаунта».',
           'Мы отвечаем на запросы в течение 30 дней. Вы также можете подать жалобу в уполномоченный государственный орган по защите персональных данных.',
         ],
       },
@@ -323,7 +331,7 @@ const ru: Docs = {
   },
   'delete-account': {
     title: 'Удаление аккаунта',
-    updated: 'Последнее обновление: 20 ноября 2026 г.',
+    updated: 'Последнее обновление: 13 декабря 2026 г.',
     intro: 'Вы можете удалить аккаунт Noorain и связанные с ним данные в любой момент — прямо в приложении или написав нам. Указывать причину не нужно.',
     sections: [
       {
@@ -352,6 +360,7 @@ const ru: Docs = {
           'Профиль: фото, год рождения, пол, уровень чтения Корана и цель.',
           'Чтение: все результаты проверок на сервере (распознанный текст и ошибки) и ваши результаты по аятам.',
           'Отправленные вами отчёты «результат неверный» и их аудиозаписи.',
+          'Ваши сообщения об ответах ИИ (с вопросом, ответом и комментарием).',
           'Память беседы с ИИ на сервере.',
         ],
         p: ['Удалённые данные восстановить нельзя. Если позже вы зарегистрируетесь снова, будет создан новый пустой аккаунт.'],
@@ -378,7 +387,7 @@ const ru: Docs = {
 const en: Docs = {
   privacy: {
     title: 'Privacy policy',
-    updated: 'Last updated: 20 November 2026',
+    updated: 'Last updated: 13 December 2026',
     intro:
       'This policy explains which data the Noorain Android app and the noorain.uz website collect, why, where and for how long it is kept, and how to have it deleted. We only take what the app needs to work, and we never sell it.',
     sections: [
@@ -388,6 +397,7 @@ const en: Docs = {
           'Account: your name, email address, password (only as a one-way hash) and chosen language, to sign you in and keep your settings. If you sign in with Google, Google gives us your name, email address and an account identifier.',
           'Profile (optional): your photo, year of birth, gender, Quran reading level and goal, shown on your profile page. The photo is re-encoded on upload, which strips metadata such as location, and is shown only to you.',
           'Questions you ask the AI assistant, sent to our server to prepare the answer. So that the assistant can follow the conversation, the server keeps its last 20 messages for 7 days after your last message. We keep no longer history of your questions.',
+          'A “Report” on an AI answer: if you report an answer as incorrect or inappropriate, your question, that answer with its sources, the reason you chose and your comment are saved with your account. Only authorised members of the Noorain team review them, to improve the answers.',
           'Recitation checking: while you recite, your voice is streamed to our server and checked in real time. The audio passes through a short-lived processing queue and is not saved as a recording. The result of each check is saved with your account: the surah and ayah, the text the checker heard, which words were correct, wrong or missed, and the time.',
           'Recitation results: for each ayah, the number of words, correct, wrong and missed words, the mode and the date. Backed up to your account so they come back on a new phone.',
           'A “wrong result” report: only if you send one yourself and consent is that recitation’s audio kept, together with the expected text, the text heard, the app version and your note, to improve the checker. Only authorised members of the Noorain team listen to them.',
@@ -426,6 +436,7 @@ const en: Docs = {
         list: [
           'Account, profile, recitation and check results: until you delete your account.',
           '“Wrong result” reports and their recordings: until you delete your account, or sooner once they are no longer needed.',
+          'Reports on AI answers: until you delete your account.',
           'AI conversation memory: the last 20 messages, for 7 days after your last message.',
           'Cached AI answers to common questions: up to 24 hours, not linked to your account.',
           'The website’s question counter: up to a day.',
@@ -437,7 +448,7 @@ const en: Docs = {
       {
         h: 'Your rights',
         p: [
-          'You can ask for a copy of your data, correct it (you can edit your profile in the app), ask us to delete a “wrong result” report you sent, or delete your account completely. You can delete your account in the app itself: Settings → Delete account. The “Delete account” page explains every option.',
+          'You can ask for a copy of your data, correct it (you can edit your profile in the app), ask us to delete a “wrong result” report or a report on an AI answer you sent, or delete your account completely. You can delete your account in the app itself: Settings → Delete account. The “Delete account” page explains every option.',
           'We answer requests within 30 days. You can also complain to the government authority responsible for personal data protection.',
         ],
       },
@@ -495,7 +506,7 @@ const en: Docs = {
   },
   'delete-account': {
     title: 'Delete your account',
-    updated: 'Last updated: 20 November 2026',
+    updated: 'Last updated: 13 December 2026',
     intro: 'You can delete your Noorain account and the data linked to it at any time, in the app or by writing to us. You do not need to give a reason.',
     sections: [
       {
@@ -524,6 +535,7 @@ const en: Docs = {
           'Your profile: photo, year of birth, gender, Quran reading level and goal.',
           'Recitation: every check result stored on the server (the text heard and the mistakes) and your per-ayah results.',
           '“Wrong result” reports you sent, with their audio recordings.',
+          'Your reports on AI answers, with their question, answer and comment.',
           'Your AI conversation memory on the server.',
         ],
         p: ['Deleted data cannot be recovered. If you sign up again later, you start with a new, empty account.'],
