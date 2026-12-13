@@ -1,36 +1,51 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { DICTS, LANGS, TELEGRAM_URL, type Dict, type Lang, type LightId, ayah, useLang } from './i18n'
-import { LEGAL, type LegalId } from './legal'
-import { AppShot, Device, LOCK_AYAHS, LockScreen, RecitationDemo, WALLS, type Wall, hhmm, lockDate, useClock, useReading } from './Phone'
+import { LEGAL, LEGAL_IDS, type LegalId } from './legal'
+import { CONTACT_EMAIL } from './contact'
+import { type Page, parsePath, pathFor } from './routes'
+import { applyHead, headFor } from './seo'
+import { AppShot, Device, LOCK_AYAHS, LockScreen, RecitationDemo, SIZES, WALLS, type Wall, hhmm, lockDate, useClock, useReading } from './Phone'
 import { AskBox, LiveChat, useAsk } from './Ask'
 import { ArrowDown, ArrowLeft, IconMic, IconRefresh, IconSparkles, IconWallpaper, Star, TelegramIcon } from './icons'
 
-const LEGAL_IDS: LegalId[] = ['privacy', 'terms', 'delete-account']
-
-function route(): LegalId | null {
-  const p = location.pathname.replace(/\/+$/, '').slice(1)
-  return (LEGAL_IDS as string[]).includes(p) ? (p as LegalId) : null
-}
-
 export default function App() {
-  const [lang, setLang] = useLang()
-  const dict = DICTS[lang]
-  const page = route()
+  const [route] = useState(() => parsePath(location.pathname))
+  const [lang, setLang] = useLang(route.lang)
+  const { page } = route
 
   useEffect(() => {
-    document.title = page ? `${LEGAL[lang][page].title} — Noorain` : dict.meta.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', dict.meta.description)
-  }, [lang, page, dict])
+    applyHead(headFor(lang, page))
+    // Keep the address on the page's own URL for this language (/ru/privacy, not
+    // /privacy?lang=ru), so it can be shared and matches the canonical link.
+    if (page === 'not-found') return
+    const want = pathFor(lang, page)
+    if (location.pathname !== want || location.search) history.replaceState(history.state, '', want + location.hash)
+  }, [lang, page])
 
+  // A shared link to a section (/#savollar): the browser looked for the anchor before React
+  // had drawn it, so jump there once the page exists.
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1))
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
+  return <Site lang={lang} setLang={setLang} page={page} />
+}
+
+/** The whole page for a language and route; also what the build pre-renders. */
+export function Site({ lang, setLang, page }: { lang: Lang; setLang: (l: Lang) => void; page: Page }) {
+  const dict = DICTS[lang]
   return (
     <>
       <a className="skip" href="#main">
         {dict.skip}
       </a>
-      {page ? (
-        <LegalPage id={page} lang={lang} setLang={setLang} dict={dict} />
-      ) : (
+      {page === 'home' ? (
         <Landing lang={lang} setLang={setLang} dict={dict} />
+      ) : page === 'not-found' ? (
+        <NotFound lang={lang} setLang={setLang} dict={dict} />
+      ) : (
+        <LegalPage id={page} lang={lang} setLang={setLang} dict={dict} />
       )}
     </>
   )
@@ -38,7 +53,7 @@ export default function App() {
 
 /* ---------------- Navigation: a floating glass pill ---------------- */
 
-function Brand({ href = '/', light }: { href?: string; light?: boolean }) {
+function Brand({ href, light }: { href: string; light?: boolean }) {
   return (
     <a className="brand" href={href} aria-label="Noorain">
       <img src={light ? '/brand/mark-light.svg' : '/brand/mark-dark.svg'} alt="" width={30} height={30} />
@@ -47,25 +62,41 @@ function Brand({ href = '/', light }: { href?: string; light?: boolean }) {
   )
 }
 
-function LangSwitch({ lang, setLang, label }: { lang: Lang; setLang: (l: Lang) => void; label: string }) {
+/** Links to the same page in each language: they work without JavaScript and let search
+    engines find every version; with JavaScript the language changes in place. */
+function LangSwitch({ lang, setLang, label, page }: { lang: Lang; setLang: (l: Lang) => void; label: string; page: Page }) {
+  const go = (e: MouseEvent, l: Lang) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    e.preventDefault()
+    setLang(l)
+  }
   return (
-    <div className="langs" role="group" aria-label={label}>
+    <nav className="langs" aria-label={label}>
       {LANGS.map((l) => (
-        <button key={l.id} type="button" lang={l.html} aria-pressed={l.id === lang} title={l.name} onClick={() => setLang(l.id)}>
+        <a
+          key={l.id}
+          href={pathFor(l.id, page === 'not-found' ? 'home' : page)}
+          hrefLang={l.html}
+          lang={l.html}
+          aria-current={l.id === lang ? 'true' : undefined}
+          title={l.name}
+          onClick={(e) => go(e, l.id)}
+        >
           {l.short}
-        </button>
+        </a>
       ))}
-    </div>
+    </nav>
   )
 }
 
 const lightOf = (dict: Dict, id: LightId) => dict.lights.find((l) => l.id === id)!
 
-function Header({ lang, setLang, dict, links }: { lang: Lang; setLang: (l: Lang) => void; dict: Dict; links?: boolean }) {
+function Header({ lang, setLang, dict, page }: { lang: Lang; setLang: (l: Lang) => void; dict: Dict; page: Page }) {
+  const links = page === 'home'
   return (
     <header className="nav">
       <div className="nav-pill">
-        <Brand />
+        <Brand href={pathFor(lang, 'home')} />
         {links && (
           <nav className="nav-links" aria-label={dict.nav.sections}>
             <a href="#yordamchi">{lightOf(dict, 'ai').tab}</a>
@@ -76,7 +107,7 @@ function Header({ lang, setLang, dict, links }: { lang: Lang; setLang: (l: Lang)
           </nav>
         )}
         <div className="nav-right">
-          <LangSwitch lang={lang} setLang={setLang} label={dict.nav.language} />
+          <LangSwitch lang={lang} setLang={setLang} label={dict.nav.language} page={page} />
           <a className="nav-tg" href={TELEGRAM_URL} target="_blank" rel="noopener" aria-label={dict.cta}>
             <TelegramIcon className="ic" />
             <span>{dict.nav.telegram}</span>
@@ -120,7 +151,7 @@ function Landing({ lang, setLang, dict }: { lang: Lang; setLang: (l: Lang) => vo
 
   return (
     <div className="landing">
-      <Header lang={lang} setLang={setLang} dict={dict} links />
+      <Header lang={lang} setLang={setLang} dict={dict} page="home" />
       <main id="main">
         <Hero dict={dict} lang={lang} time={time} date={date} />
         <Manifest dict={dict} lang={lang} />
@@ -155,7 +186,7 @@ function Landing({ lang, setLang, dict }: { lang: Lang; setLang: (l: Lang) => vo
           </div>
         </section>
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} lang={lang} />
     </div>
   )
 }
@@ -195,7 +226,7 @@ function Hero({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: string
       <div className="fan">
         <figure className="fan-phone fan-l">
           <Device>
-            <AppShot src="/img/app-ai-answer.webp" time={time} alt={lightOf(dict, 'ai').title} />
+            <AppShot src="/img/app-ai-answer.webp" time={time} alt={lightOf(dict, 'ai').title} sizes={SIZES.hero} />
           </Device>
         </figure>
         <figure className="fan-phone fan-r">
@@ -205,7 +236,7 @@ function Hero({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: string
         </figure>
         <figure className="fan-phone fan-c">
           <Device>
-            <LockScreen lang={lang} wall="dawn" ayahKey="94:5" date={date} time={time} eager />
+            <LockScreen lang={lang} wall="dawn" ayahKey="94:5" date={date} time={time} eager sizes={SIZES.hero} />
           </Device>
         </figure>
       </div>
@@ -293,9 +324,9 @@ function Highlights({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: 
   const m = dict.more.items
   // The three main features have their own sections; the cards hold everything else.
   const cards: Card[] = [
-    { key: 'offline', title: m[0].title, line: m[0].body, tone: 'mist', screen: <AppShot src="/img/app-surahs.webp" time={time} alt="" /> },
-    { key: 'notes', title: m[1].title, line: m[1].body, tone: 'paper', screen: <AppShot src="/img/app-reader-note.webp" time={time} alt="" /> },
-    { key: 'listen', title: m[2].title, line: m[2].body, tone: 'teal', screen: <AppShot src="/img/app-ayah-menu.webp" time={time} alt="" /> },
+    { key: 'offline', title: m[0].title, line: m[0].body, tone: 'mist', screen: <AppShot src="/img/app-surahs.webp" time={time} alt="" sizes={SIZES.card} /> },
+    { key: 'notes', title: m[1].title, line: m[1].body, tone: 'paper', screen: <AppShot src="/img/app-reader-note.webp" time={time} alt="" sizes={SIZES.card} /> },
+    { key: 'listen', title: m[2].title, line: m[2].body, tone: 'teal', screen: <AppShot src="/img/app-ayah-menu.webp" time={time} alt="" sizes={SIZES.card} /> },
     {
       key: 'remind',
       title: m[3].title,
@@ -304,7 +335,7 @@ function Highlights({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: 
       screen: (
         // The app's real notification over its lock screen.
         <div className="notif-screen">
-          <LockScreen lang={lang} wall="night" ayahKey="2:153" date={date} time={time} />
+          <LockScreen lang={lang} wall="night" ayahKey="2:153" date={date} time={time} sizes={SIZES.card} />
           <img className="notif" src="/img/app-reminder.webp" alt="" loading="lazy" decoding="async" width={720} height={193} />
         </div>
       ),
@@ -331,7 +362,8 @@ function Highlights({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: 
       <h2 id="hl-h" className="section-title">
         {dict.highlights.title}
       </h2>
-      <ul className="hl-track" ref={track} onScroll={onScroll}>
+      {/* Focusable so keyboard users can scroll it with the arrow keys (it has no other focusable content). */}
+      <ul className="hl-track" ref={track} onScroll={onScroll} tabIndex={0} aria-labelledby="hl-h">
         {cards.map((c) => (
           <li key={c.key} className={`hl-card hl-${c.tone}`}>
             <div className="hl-text">
@@ -487,7 +519,7 @@ function ReciteTile({ dict, time }: { dict: Dict; time: string }) {
           </figure>
           <figure>
             <Device>
-              <AppShot src="/img/app-recite-history.webp" time={time} alt={dict.recite.captions[1]} />
+              <AppShot src="/img/app-recite-history.webp" time={time} alt={dict.recite.captions[1]} sizes={SIZES.pair} />
             </Device>
             <figcaption>{dict.recite.captions[1]}</figcaption>
           </figure>
@@ -517,18 +549,18 @@ function Trust({ dict }: { dict: Dict }) {
 
 /* ---------------- Footer ---------------- */
 
-function Footer({ dict }: { dict: Dict }) {
+function Footer({ dict, lang }: { dict: Dict; lang: Lang }) {
   return (
     <footer className="foot">
       <div className="foot-inner">
         <div className="foot-brand">
-          <Brand light />
+          <Brand href={pathFor(lang, 'home')} light />
           <p>{dict.footer.tagline}</p>
         </div>
         <nav className="foot-links" aria-label="Noorain">
-          <a href="/privacy">{dict.footer.privacy}</a>
-          <a href="/terms">{dict.footer.terms}</a>
-          <a href="/delete-account">{dict.footer.del}</a>
+          <a href={pathFor(lang, 'privacy')}>{dict.footer.privacy}</a>
+          <a href={pathFor(lang, 'terms')}>{dict.footer.terms}</a>
+          <a href={pathFor(lang, 'delete-account')}>{dict.footer.del}</a>
           <a href={TELEGRAM_URL} target="_blank" rel="noopener">
             Telegram · @noorain_uz
           </a>
@@ -541,12 +573,16 @@ function Footer({ dict }: { dict: Dict }) {
 
 /* ---------------- Legal pages ---------------- */
 
+/** The Telegram handle and {email} become links; the address itself lives in contact.ts. */
 function linkify(text: string) {
-  const parts = text.split(/(@noorain_uz)/)
-  return parts.map((p, i) =>
+  return text.split(/(@noorain_uz|\{email\})/).map((p, i) =>
     p === '@noorain_uz' ? (
       <a key={i} href={TELEGRAM_URL} target="_blank" rel="noopener">
         @noorain_uz
+      </a>
+    ) : p === '{email}' ? (
+      <a key={i} href={`mailto:${CONTACT_EMAIL}`}>
+        {CONTACT_EMAIL}
       </a>
     ) : (
       p
@@ -558,48 +594,86 @@ function LegalPage({ id, lang, setLang, dict }: { id: LegalId; lang: Lang; setLa
   const doc = LEGAL[lang][id]
   return (
     <div className="legal-page">
-      <Header lang={lang} setLang={setLang} dict={dict} />
-      <div className="legal-band">
-        <div className="legal-band-inner">
-          <a className="back" href="/">
-            <ArrowLeft className="ic" />
-            {dict.backHome}
-          </a>
-          <h1>{doc.title}</h1>
-          <p className="updated">{doc.updated}</p>
-        </div>
-      </div>
-      <main id="main" className="legal">
-        <nav className="legal-tabs" aria-label="Noorain">
-          {LEGAL_IDS.map((l) => (
-            <a key={l} href={`/${l}`} aria-current={l === id ? 'page' : undefined}>
-              {LEGAL[lang][l].title}
+      <Header lang={lang} setLang={setLang} dict={dict} page={id} />
+      <main id="main" className="legal-main">
+        <div className="legal-band">
+          <div className="legal-band-inner">
+            <a className="back" href={pathFor(lang, 'home')}>
+              <ArrowLeft className="ic" />
+              {dict.backHome}
             </a>
+            <h1>{doc.title}</h1>
+            <p className="updated">{doc.updated}</p>
+          </div>
+        </div>
+        <div className="legal">
+          <nav className="legal-tabs" aria-label={dict.footer.legal}>
+            {LEGAL_IDS.map((l) => (
+              <a key={l} href={pathFor(lang, l)} aria-current={l === id ? 'page' : undefined}>
+                {LEGAL[lang][l].title}
+              </a>
+            ))}
+          </nav>
+          <p className="legal-intro">{doc.intro}</p>
+          {doc.sections.map((s, i) => (
+            <section key={i}>
+              <h2>{s.h}</h2>
+              {s.list &&
+                (s.ordered ? (
+                  <ol>
+                    {s.list.map((li, j) => (
+                      <li key={j}>{linkify(li)}</li>
+                    ))}
+                  </ol>
+                ) : (
+                  <ul>
+                    {s.list.map((li, j) => (
+                      <li key={j}>{linkify(li)}</li>
+                    ))}
+                  </ul>
+                ))}
+              {s.p?.map((p, j) => <p key={j}>{linkify(p)}</p>)}
+            </section>
           ))}
-        </nav>
-        <p className="legal-intro">{doc.intro}</p>
-        {doc.sections.map((s, i) => (
-          <section key={i}>
-            <h2>{s.h}</h2>
-            {s.list &&
-              (s.ordered ? (
-                <ol>
-                  {s.list.map((li, j) => (
-                    <li key={j}>{linkify(li)}</li>
-                  ))}
-                </ol>
-              ) : (
-                <ul>
-                  {s.list.map((li, j) => (
-                    <li key={j}>{linkify(li)}</li>
-                  ))}
-                </ul>
-              ))}
-            {s.p?.map((p, j) => <p key={j}>{linkify(p)}</p>)}
-          </section>
-        ))}
+        </div>
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} lang={lang} />
+    </div>
+  )
+}
+
+/* ---------------- Not found ---------------- */
+
+/** Unknown addresses: says so plainly and is kept out of search results (noindex). */
+function NotFound({ lang, setLang, dict }: { lang: Lang; setLang: (l: Lang) => void; dict: Dict }) {
+  return (
+    <div className="legal-page">
+      <Header lang={lang} setLang={setLang} dict={dict} page="not-found" />
+      <main id="main" className="legal-main">
+        <div className="legal-band">
+          <div className="legal-band-inner">
+            <p className="updated">404</p>
+            <h1>{dict.notFound.title}</h1>
+          </div>
+        </div>
+        <div className="legal">
+          <p className="legal-intro">{dict.notFound.body}</p>
+          <p className="notfound-home">
+            <a className="btn" href={pathFor(lang, 'home')}>
+              <ArrowLeft className="ic" />
+              <span>{dict.backHome}</span>
+            </a>
+          </p>
+          <nav className="legal-tabs notfound-links" aria-label={dict.footer.legal}>
+            {LEGAL_IDS.map((l) => (
+              <a key={l} href={pathFor(lang, l)}>
+                {LEGAL[lang][l].title}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </main>
+      <Footer dict={dict} lang={lang} />
     </div>
   )
 }

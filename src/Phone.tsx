@@ -49,12 +49,30 @@ export function Device({ children, className }: { children: ReactNode; className
 
 /* ---------------- Screens ---------------- */
 
+/* ---------------- Images ---------------- */
+
+/** Each phone image in /img has -320 and -480 copies beside the original (640 px screenshots,
+    600 px wallpapers); the phones show them 130–310 CSS px wide, so most screens need far less
+    than the original. */
+export function srcSet(src: string, full: number) {
+  const base = src.replace(/\.webp$/, '')
+  return `${base}-320.webp 320w, ${base}-480.webp 480w, ${src} ${full}w`
+}
+
+/** How wide a phone screen is drawn (CSS px), by where the phone sits; see --pw in index.css. */
+export const SIZES = {
+  hero: '(min-width: 720px) 312px, 240px',
+  tile: '(min-width: 720px) 270px, 250px',
+  pair: '(min-width: 720px) 270px, 140px',
+  card: '(min-width: 720px) 200px, 160px',
+}
+
 export type Wall = 'dawn' | 'morning' | 'night'
 export const WALLS: Wall[] = ['dawn', 'morning', 'night']
 export const LOCK_AYAHS = ['94:5', '2:152', '13:28', '2:153']
 
 /** The app's lock-screen renderer: wallpaper, shade, date, clock, Arabic, gold rule, translation, reference. */
-export function LockScreen({ lang, wall, ayahKey, date, time, eager }: { lang: Lang; wall: Wall; ayahKey: string; date: string; time: string; eager?: boolean }) {
+export function LockScreen({ lang, wall, ayahKey, date, time, eager, sizes = SIZES.tile }: { lang: Lang; wall: Wall; ayahKey: string; date: string; time: string; eager?: boolean; sizes?: string }) {
   const a = ayah(lang, ayahKey)
   // A new wallpaper fades in over the one it replaces.
   const shown = useRef(wall)
@@ -67,8 +85,18 @@ export function LockScreen({ lang, wall, ayahKey, date, time, eager }: { lang: L
   }, [wall])
   return (
     <div className="lock">
-      {under && <img className="lock-wall" src={`/img/wall-${under}.webp`} alt="" decoding="async" />}
-      <img key={wall} className={under ? 'lock-wall lock-wall-in' : 'lock-wall'} src={`/img/wall-${wall}.webp`} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      {under && <img className="lock-wall" src={`/img/wall-${under}.webp`} srcSet={srcSet(`/img/wall-${under}.webp`, 600)} sizes={sizes} alt="" decoding="async" />}
+      <img
+        key={wall}
+        className={under ? 'lock-wall lock-wall-in' : 'lock-wall'}
+        src={`/img/wall-${wall}.webp`}
+        srcSet={srcSet(`/img/wall-${wall}.webp`, 600)}
+        sizes={sizes}
+        alt=""
+        loading={eager ? 'eager' : 'lazy'}
+        fetchPriority={eager ? 'high' : undefined}
+        decoding="async"
+      />
       <div className="lock-shade" />
       <div className="lock-date">{date}</div>
       <div className="clock">{time}</div>
@@ -107,11 +135,11 @@ export function StatusBar({ time, tone = 'green' }: { time: string; tone?: 'gree
 }
 
 /** A real app screenshot (status bar cropped off) under a drawn status bar showing the live time. */
-export function AppShot({ src, time, alt, tone = 'night' }: { src: string; time: string; alt: string; tone?: 'green' | 'night' }) {
+export function AppShot({ src, time, alt, tone = 'night', sizes = SIZES.tile }: { src: string; time: string; alt: string; tone?: 'green' | 'night'; sizes?: string }) {
   return (
     <div className={`appshot appshot-${tone}`}>
       <StatusBar time={time} tone={tone} />
-      <img src={src} alt={alt} loading="lazy" decoding="async" width={640} height={1364} />
+      <img src={src} srcSet={srcSet(src, 640)} sizes={sizes} alt={alt} loading="lazy" decoding="async" width={640} height={1364} />
     </div>
   )
 }

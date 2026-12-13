@@ -35,7 +35,7 @@ export type Dict = {
   close: { title: string; body: string }
   faqTitle: string
   faq: Faq[]
-  footer: { privacy: string; terms: string; del: string; tagline: string }
+  footer: { privacy: string; terms: string; del: string; legal: string; tagline: string }
   phone: {
     reciteTitle: string
     reciteSub: string
@@ -46,6 +46,7 @@ export type Dict = {
     pending: string
   }
   backHome: string
+  notFound: { title: string; body: string }
   ask: {
     chips: string[]
     placeholder: string
@@ -66,12 +67,12 @@ const uz: Dict = {
   meta: {
     title: 'Noorain — oyat har soatda qulf ekraningizda',
     description:
-      "Noorain — Qur'on hamrohi: har soatda yangi oyat qulf ekraningizda, manbali AI yordamchi, tilovat tekshiruvi va internetsiz Qur'on. Yangiliklar Telegram kanalimizda.",
+      "Noorain — Qur'on hamrohi: har soatda yangi oyat qulf ekraningizda, manbali AI yordamchi, tilovat tekshiruvi va internetsiz Qur'on. Android uchun, tez orada Google Play'da.",
   },
   skip: "Asosiy qismga o'tish",
   nav: { telegram: 'Telegram', language: 'Til', home: 'Bosh sahifa', sections: "Bo'limlar", more: 'Yana', faq: 'Savollar', features: 'Imkoniyatlar' },
   cta: "Telegram kanalga qo'shilish",
-  note: 'Android uchun. Yuklab olish havolasi kanalda.',
+  note: "Android uchun. Tez orada Google Play'da.",
   hero: {
     title: "Qur'on har kuni yoningizda.",
     lede: "Qulf ekraningizda oyat, manbali javoblar va tilovat tekshiruvi — bitta ilovada.",
@@ -86,7 +87,7 @@ const uz: Dict = {
     title: 'Ishonch — eng muhimi.',
     items: [
       { title: "Manba doim ko'rsatiladi", body: "AI har javobda oyat yoki hadis manbasini ko'rsatadi va fatvo bermaydi." },
-      { title: 'Ovozingiz saqlanmaydi', body: 'Tilovat faqat tekshirish uchun uzatiladi va serverda qolmaydi.' },
+      { title: 'Ovoz yozuvi saqlanmaydi', body: "Tilovat faqat tekshirish uchun uzatiladi. Serverda ovoz emas, natija qoladi: eshitilgan matn va xatolar." },
       { title: 'Internetsiz ishlaydi', body: "Qur'on, qidiruv, qulf ekrani va eslatmalar internet bo'lmasa ham ishlaydi." },
     ],
   },
@@ -130,7 +131,7 @@ const uz: Dict = {
       "Yodlash rejimi: oyat yopiq turadi, to'g'ri o'qigan so'zlaringiz ochilib boradi",
       "Kunlik maqsad, ketma-ket kunlar va yodlaganlarni o'z vaqtida takrorlash",
     ],
-    note: 'Ovozingiz faqat tekshirish uchun uzatiladi va saqlanmaydi.',
+    note: 'Ovozingiz faqat tekshirish uchun uzatiladi va yozib olinmaydi; serverda tekshiruv natijasi saqlanadi.',
     captions: ['Ilovadan haqiqiy ekran', 'Tilovat tarixi · haqiqiy ekran'],
   },
   more: {
@@ -161,7 +162,7 @@ const uz: Dict = {
   },
   close: {
     title: "Noorain chiqqanda birinchilardan bo'ling",
-    body: "Ilova hozircha Google Play'da yo'q. Yuklab olish havolasi va yangiliklar Telegram kanalimizda e'lon qilinadi.",
+    body: "Chiqqan kunini birinchi bo'lib Telegram kanalimizda e'lon qilamiz.",
   },
   faqTitle: 'Ochiq gap',
   faq: [
@@ -176,7 +177,7 @@ const uz: Dict = {
     },
     {
       q: 'Ovozim saqlanadimi?',
-      a: "Yo'q. Tilovat tekshirish uchun serverga uzatiladi va saqlanmaydi. Faqat siz «natija noto'g'ri» deb xabar yuborsangiz, roziligingiz bilan o'sha yozuv xatoni tuzatish uchun saqlanadi.",
+      a: "Ovoz yozuvi saqlanmaydi. Tilovat tekshirish uchun serverga uzatiladi, serverda esa har tekshiruvning faqat natijasi — eshitilgan matn va topilgan xatolar — hisobingizga bog'lab saqlanadi. Faqat siz «natija noto'g'ri» deb xabar yuborsangiz, roziligingiz bilan o'sha yozuv xatoni tuzatish uchun saqlanadi.",
     },
     {
       q: 'Qaysi tillarda?',
@@ -187,6 +188,7 @@ const uz: Dict = {
     privacy: 'Maxfiylik siyosati',
     terms: 'Foydalanish shartlari',
     del: "Hisobni o'chirish",
+    legal: 'Hujjatlar',
     tagline: "Noorain (نورين) — «ikki nur»: Qur'on va Sunnat.",
   },
   phone: {
@@ -199,6 +201,7 @@ const uz: Dict = {
     pending: "O'qilmagan",
   },
   backHome: 'Bosh sahifaga',
+  notFound: { title: 'Sahifa topilmadi', body: "Bu manzilda sahifa yo'q. Havola eskirgan yoki xato yozilgan bo'lishi mumkin." },
   ask: {
     chips: ["Sabr haqida Qur'onda nima deyilgan?", 'Qalbim tinchlanishi uchun qaysi duoni o‘qiy?', 'Ota-onaga yaxshilik haqida hadis bormi?'],
     placeholder: 'Savolingizni yozing…',
@@ -212,7 +215,7 @@ const uz: Dict = {
     notFatwa: 'AI fatvo bermaydi',
     remaining: 'bugun yana {n} ta savol',
     errors: {
-      daily_limit: "Bugungi 3 ta savolingiz tugadi. Ilova chiqqanda cheklovsiz so'rashingiz mumkin bo'ladi — yangiliklar kanalimizda.",
+      daily_limit: "Bugungi 3 ta savolingiz tugadi. Ilovada ko'proq so'rash mumkin bo'ladi — u chiqqanini kanalimizda e'lon qilamiz.",
       too_fast: 'Biroz kuting: keyingi savolni {n} soniyadan keyin yuborish mumkin.',
       unavailable: 'Hozir javob bera olmadim. Birozdan keyin qayta urinib ko‘ring.',
       question_length: 'Savol 300 belgidan oshmasin.',
@@ -224,12 +227,12 @@ const ru: Dict = {
   meta: {
     title: 'Noorain — аят каждый час на экране блокировки',
     description:
-      'Noorain — спутник Корана: каждый час новый аят на экране блокировки, ИИ-помощник с источниками, проверка чтения и Коран без интернета. Новости — в нашем Telegram-канале.',
+      'Noorain — спутник Корана: каждый час новый аят на экране блокировки, ИИ-помощник с источниками, проверка чтения и Коран без интернета. Для Android, скоро в Google Play.',
   },
   skip: 'Перейти к содержанию',
   nav: { telegram: 'Telegram', language: 'Язык', home: 'Главная', sections: 'Разделы', more: 'Ещё', faq: 'Вопросы', features: 'Возможности' },
   cta: 'Подписаться в Telegram',
-  note: 'Для Android. Ссылка на скачивание — в канале.',
+  note: 'Для Android. Скоро в Google Play.',
   hero: {
     title: 'Коран рядом каждый день.',
     lede: 'Аят на экране блокировки, ответы с источниками и проверка чтения.',
@@ -244,7 +247,7 @@ const ru: Dict = {
     title: 'Главное — доверие.',
     items: [
       { title: 'Источник всегда указан', body: 'В каждом ответе ИИ показывает аят или хадис и не выносит фетв.' },
-      { title: 'Голос не сохраняется', body: 'Чтение передаётся только для проверки и не остаётся на сервере.' },
+      { title: 'Запись голоса не хранится', body: 'Чтение передаётся только для проверки. На сервере остаётся не голос, а результат: распознанный текст и ошибки.' },
       { title: 'Работает без интернета', body: 'Коран, поиск, экран блокировки и напоминания работают и офлайн.' },
     ],
   },
@@ -288,7 +291,7 @@ const ru: Dict = {
       'Режим заучивания: аят скрыт, верно прочитанные слова открываются',
       'Дневная цель, серия дней и повторение выученного вовремя',
     ],
-    note: 'Голос передаётся только для проверки и не сохраняется.',
+    note: 'Голос передаётся только для проверки и не записывается; на сервере сохраняется результат проверки.',
     captions: ['Настоящий экран приложения', 'История чтения · настоящий экран'],
   },
   more: {
@@ -319,7 +322,7 @@ const ru: Dict = {
   },
   close: {
     title: 'Будьте среди первых, когда выйдет Noorain',
-    body: 'Приложения пока нет в Google Play. Ссылку на скачивание и новости мы публикуем в Telegram-канале.',
+    body: 'О дне выхода мы первыми сообщим в нашем Telegram-канале.',
   },
   faqTitle: 'Честно о главном',
   faq: [
@@ -334,7 +337,7 @@ const ru: Dict = {
     },
     {
       q: 'Сохраняется ли мой голос?',
-      a: 'Нет. Чтение передаётся на сервер для проверки и не сохраняется. Только если вы сами отправите отчёт «результат неверный», запись с вашего согласия сохраняется, чтобы исправить ошибку.',
+      a: 'Запись голоса не сохраняется. Чтение передаётся на сервер для проверки, а на сервере с вашим аккаунтом сохраняется только результат каждой проверки — распознанный текст и найденные ошибки. Только если вы сами отправите отчёт «результат неверный», запись с вашего согласия сохраняется, чтобы исправить ошибку.',
     },
     {
       q: 'На каких языках?',
@@ -345,6 +348,7 @@ const ru: Dict = {
     privacy: 'Политика конфиденциальности',
     terms: 'Условия использования',
     del: 'Удаление аккаунта',
+    legal: 'Документы',
     tagline: 'Noorain (نورين) — «два света»: Коран и Сунна.',
   },
   phone: {
@@ -357,6 +361,7 @@ const ru: Dict = {
     pending: 'Не прочитано',
   },
   backHome: 'На главную',
+  notFound: { title: 'Страница не найдена', body: 'По этому адресу ничего нет. Возможно, ссылка устарела или в ней опечатка.' },
   ask: {
     chips: ['Что говорит Коран о терпении?', 'Какое дуа читать, чтобы успокоить сердце?', 'Есть ли хадис о доброте к родителям?'],
     placeholder: 'Напишите свой вопрос…',
@@ -370,7 +375,7 @@ const ru: Dict = {
     notFatwa: 'ИИ не выносит фетв',
     remaining: 'сегодня ещё {n}',
     errors: {
-      daily_limit: 'Ваши 3 вопроса на сегодня закончились. В приложении ограничений не будет — следите за новостями в нашем канале.',
+      daily_limit: 'Ваши 3 вопроса на сегодня закончились. В приложении вопросов будет больше — о его выходе мы сообщим в нашем канале.',
       too_fast: 'Подождите немного: следующий вопрос можно отправить через {n} с.',
       unavailable: 'Сейчас не получилось ответить. Попробуйте чуть позже.',
       question_length: 'Вопрос должен быть не длиннее 300 символов.',
@@ -382,12 +387,12 @@ const en: Dict = {
   meta: {
     title: 'Noorain — an ayah on your lock screen every hour',
     description:
-      'Noorain is a Quran companion: a new ayah on your lock screen every hour, an AI assistant that cites its sources, recitation checking and the Quran offline. News on our Telegram channel.',
+      'Noorain is a Quran companion: a new ayah on your lock screen every hour, an AI assistant that cites its sources, recitation checking and the Quran offline. For Android, coming soon to Google Play.',
   },
   skip: 'Skip to content',
   nav: { telegram: 'Telegram', language: 'Language', home: 'Home', sections: 'Sections', more: 'More', faq: 'Questions', features: 'Features' },
   cta: 'Join the Telegram channel',
-  note: 'For Android. The download link is in the channel.',
+  note: 'For Android. Coming soon to Google Play.',
   hero: {
     title: 'The Quran beside you, every day.',
     lede: 'Ayahs on your lock screen, answers with sources and a recitation check.',
@@ -402,7 +407,7 @@ const en: Dict = {
     title: 'Built to be trusted.',
     items: [
       { title: 'Sources, always', body: 'Every AI answer shows the ayah or hadith it rests on, and it never issues fatwas.' },
-      { title: 'Your voice isn’t kept', body: 'Your recitation is sent only to be checked and does not stay on the server.' },
+      { title: 'No voice recordings kept', body: 'Your recitation is sent only to be checked. The server keeps the result (the text it heard and the mistakes), not your voice.' },
       { title: 'Works offline', body: 'The Quran, search, the lock screen and reminders all work without internet.' },
     ],
   },
@@ -446,7 +451,7 @@ const en: Dict = {
       'Memorise mode: the ayah stays hidden and opens as you recite it right',
       'A daily goal, a streak, and reviews when they are due',
     ],
-    note: 'Your voice is sent only to be checked and is not stored.',
+    note: 'Your voice is sent only to be checked and is not recorded; the server keeps the result of the check.',
     captions: ['Real screen from the app', 'Recitation history · real screen'],
   },
   more: {
@@ -477,7 +482,7 @@ const en: Dict = {
   },
   close: {
     title: 'Be among the first when Noorain launches',
-    body: 'The app is not on Google Play yet. We post the download link and news on our Telegram channel.',
+    body: 'Our Telegram channel will be the first to announce the day it is out.',
   },
   faqTitle: 'Straight answers',
   faq: [
@@ -492,7 +497,7 @@ const en: Dict = {
     },
     {
       q: 'Is my voice stored?',
-      a: 'No. Your recitation is streamed to the server for checking and is not stored. Only if you send a “wrong result” report, and with your consent, is that recording kept to fix the mistake.',
+      a: 'No recording is kept. Your recitation is streamed to the server for checking, and the server keeps only the result of each check, linked to your account: the text it heard and the mistakes it found. Only if you send a “wrong result” report, with your consent, is that recording kept so we can fix the mistake.',
     },
     {
       q: 'Which languages?',
@@ -503,6 +508,7 @@ const en: Dict = {
     privacy: 'Privacy policy',
     terms: 'Terms of use',
     del: 'Delete account',
+    legal: 'Legal',
     tagline: 'Noorain (نورين) — “two lights”: the Quran and the Sunnah.',
   },
   phone: {
@@ -515,6 +521,7 @@ const en: Dict = {
     pending: 'Not read yet',
   },
   backHome: 'Back to home',
+  notFound: { title: 'Page not found', body: 'There is nothing at this address. The link may be out of date or mistyped.' },
   ask: {
     chips: ['What does the Quran say about patience?', 'Which dua can I read to calm my heart?', 'Is there a hadith about kindness to parents?'],
     placeholder: 'Type your question…',
@@ -528,7 +535,7 @@ const en: Dict = {
     notFatwa: 'The AI does not give fatwas',
     remaining: '{n} more today',
     errors: {
-      daily_limit: "You've used today's 3 questions. The app will have no such limit — follow our channel for news.",
+      daily_limit: "You've used today's 3 questions. The app will let you ask more; our channel will announce when it is out.",
       too_fast: 'Please wait a moment: you can send the next question in {n} s.',
       unavailable: "I couldn't answer just now. Please try again in a little while.",
       question_length: 'Please keep the question under 300 characters.',
@@ -539,7 +546,7 @@ const en: Dict = {
 /* ---------- Uzbek Latin → Cyrillic ---------- */
 
 // Names and handles that stay as written in Cyrillic text.
-const KEEP = ['Noorain', 'Telegram', 'Google Play', 'Google', 'Gemini', 'Amazon Web Services', 'Android', 'iPhone', 'QuranEnc', 'HTTPS', 'AI', 'noorain.uz', '@noorain_uz', 'email']
+const KEEP = ['Noorain', 'Telegram', 'Google Play', 'Google', 'Gemini', 'Amazon Web Services', 'AWS', 'Cloudflare', 'Resend', 'Android', 'iPhone', 'QuranEnc', 'HTTPS', 'AI', 'IP', 'cookie', 'noorain.uz', '@noorain_uz', 'Email', 'email']
 
 const SINGLE: Record<string, string> = {
   a: 'а', b: 'б', d: 'д', e: 'е', f: 'ф', g: 'г', h: 'ҳ', i: 'и', j: 'ж', k: 'к', l: 'л', m: 'м',
@@ -563,7 +570,8 @@ function translitWord(w: string): string {
     }
     if (lower === 's' && next === 'h') { out += cap('ш'); i++; continue }
     if (lower === 'c' && next === 'h') { out += cap('ч'); i++; continue }
-    if (lower === 'y' && (next === 'o' || next === 'u' || next === 'a' || next === 'e') && !APOS.test(w[i + 2] || '')) {
+    // y + vowel is one letter (yo → ё), except before o' (yo'l → йўл, not ёъл).
+    if (lower === 'y' && (next === 'o' || next === 'u' || next === 'a' || next === 'e') && !(next === 'o' && APOS.test(w[i + 2] || ''))) {
       out += cap({ o: 'ё', u: 'ю', a: 'я', e: 'е' }[next]!)
       i++
       continue
@@ -663,7 +671,9 @@ export function ayah(lang: Lang, key: string): Ayah {
 
 const STORE_KEY = 'noorain.lang'
 
-function initialLang(): Lang {
+function initialLang(fromPath: Lang | null): Lang {
+  // A language prefix in the URL (/ru/, /en/, /uz-cyrl/) always wins: it is the page's address.
+  if (fromPath) return fromPath
   try {
     const q = new URLSearchParams(location.search).get('lang') as Lang | null
     if (q && q in DICTS) return q
@@ -678,10 +688,10 @@ function initialLang(): Lang {
   return 'uz'
 }
 
-export function useLang(): [Lang, (l: Lang) => void] {
-  const [lang, setLang] = useState<Lang>(initialLang)
+/** The visitor's language: the URL prefix, else ?lang=, else the last choice, else the browser's. */
+export function useLang(fromPath: Lang | null): [Lang, (l: Lang) => void] {
+  const [lang, setLang] = useState<Lang>(() => initialLang(fromPath))
   useEffect(() => {
-    document.documentElement.lang = LANGS.find((l) => l.id === lang)!.html
     try {
       localStorage.setItem(STORE_KEY, lang)
     } catch {

@@ -14,12 +14,19 @@ export type AskState =
 
 const MAX_CHARS = 300
 
-function sourceTitle(s: unknown): string | null {
-  if (!s || typeof s !== 'object') return typeof s === 'string' ? s : null
-  const o = s as Record<string, unknown>
-  const meta = (o.metadata ?? {}) as Record<string, unknown>
-  const t = meta.title ?? meta.source ?? o.title ?? o.source
-  return typeof t === 'string' && t.trim() ? t.trim() : null
+const CITE = /^[—–]\s*/
+
+/** The sources the answer itself cites ("— Kahf surasi, 67-71-oyatlar" lines). The API's
+    `sources` list is every passage retrieved, including ones the answer did not use (a hadith
+    about sea water under a question on patience), so listing it under the answer misled. */
+function citedSources(answer: string): string[] {
+  const cites = answer
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => CITE.test(l))
+    .map((l) => l.replace(CITE, '').trim())
+    .filter(Boolean)
+  return [...new Set(cites)].slice(0, 3)
 }
 
 export function useAsk(lang: Lang) {
@@ -40,12 +47,11 @@ export function useAsk(lang: Lang) {
       })
       const data = await res.json().catch(() => ({}))
       if (res.ok && typeof data.answer === 'string' && data.answer.trim()) {
-        const titles = (Array.isArray(data.sources) ? data.sources : []).map(sourceTitle).filter(Boolean) as string[]
         setState({
           status: 'done',
           question,
           answer: data.answer,
-          sources: [...new Set(titles)].slice(0, 3),
+          sources: citedSources(data.answer),
           remaining: typeof data.remaining === 'number' ? data.remaining : null,
         })
       } else if (res.status === 429) {
@@ -104,8 +110,8 @@ export function AskBox({ dict, state, ask }: { dict: Dict; state: AskState; ask:
   )
 }
 
-/* A small, safe renderer for the answer's light Markdown: paragraphs, bullets, *italic*,
-   **bold**, and "— source" lines. No HTML from the server is ever injected. */
+/* A small, safe renderer for the answer's light Markdown: paragraphs, bullets, "> " quotes,
+   *italic*, **bold**, and "— source" lines. No HTML from the server is ever injected. */
 function inline(text: string): ReactNode[] {
   const out: ReactNode[] = []
   const re = /\*\*([^*]+)\*\*|\*([^*]+)\*|_([^_]+)_/g
@@ -122,42 +128,72 @@ function inline(text: string): ReactNode[] {
   return out
 }
 
+type Run = { kind: 'p' | 'quote' | 'list' | 'cite'; lines: string[] }
+
+/** Splits a paragraph block into runs of one kind. The model mixes them inside one block:
+    "…shunday deyilgan:" then "> [18:67] …" lines then "— Kahf surasi, 67-71-oyatlar". */
+function runs(block: string): Run[] {
+  const out: Run[] = []
+  for (const raw of block.split('\n')) {
+    const l = raw.trim()
+    if (!l) continue
+    const kind: Run['kind'] = l.startsWith('>') ? 'quote' : /^[-•*]\s+/.test(l) ? 'list' : CITE.test(l) ? 'cite' : 'p'
+    const text = kind === 'quote' ? l.replace(/^>\s?/, '') : kind === 'list' ? l.replace(/^[-•*]\s+/, '') : l
+    if (!text.trim()) continue
+    const last = out[out.length - 1]
+    if (last && last.kind === kind && kind !== 'cite') last.lines.push(text)
+    else out.push({ kind, lines: [text] })
+  }
+  return out
+}
+
+/** A quoted ayah line: "[18:67] text" shows its reference as a small label. */
+function QuoteLine({ text }: { text: string }) {
+  const m = text.match(/^\[(\d{1,3}:\d{1,3})\]\s*(.*)$/)
+  return m ? (
+    <p>
+      <span className="vref">{m[1]}</span> {inline(m[2])}
+    </p>
+  ) : (
+    <p className="q-head">{inline(text)}</p>
+  )
+}
+
 function Answer({ text }: { text: string }) {
-  const blocks = text.replace(/\r/g, '').split(/\n{2,}/)
+  const parts = text
+    .replace(/\r/g, '')
+    .split(/\n{2,}/)
+    .flatMap(runs)
   return (
     <>
-      {blocks.map((b, i) => {
-        const lines = b.split('\n').map((l) => l.trim()).filter(Boolean)
-        if (lines.length && lines.every((l) => /^[-•*]\s+/.test(l))) {
-          return (
-            <ul key={i}>
-              {lines.map((l, j) => (
-                <li key={j}>{inline(l.replace(/^[-•*]\s+/, ''))}</li>
-              ))}
-            </ul>
-          )
-        }
-        if (lines.length === 1 && /^[—–-]\s/.test(lines[0])) {
-          return (
-            <p key={i} className="cite">
-              {inline(lines[0])}
-            </p>
-          )
-        }
-        const quote = lines.every((l) => /^>\s?/.test(l))
-        return quote ? (
-          <blockquote key={i}>{inline(lines.map((l) => l.replace(/^>\s?/, '')).join(' '))}</blockquote>
+      {parts.map((r, i) =>
+        r.kind === 'list' ? (
+          <ul key={i}>
+            {r.lines.map((l, j) => (
+              <li key={j}>{inline(l)}</li>
+            ))}
+          </ul>
+        ) : r.kind === 'quote' ? (
+          <blockquote key={i}>
+            {r.lines.map((l, j) => (
+              <QuoteLine key={j} text={l} />
+            ))}
+          </blockquote>
+        ) : r.kind === 'cite' ? (
+          <p key={i} className="cite">
+            {inline(r.lines[0])}
+          </p>
         ) : (
           <p key={i}>
-            {lines.map((l, j) => (
+            {r.lines.map((l, j) => (
               <span key={j}>
                 {j > 0 && <br />}
                 {inline(l)}
               </span>
             ))}
           </p>
-        )
-      })}
+        ),
+      )}
     </>
   )
 }

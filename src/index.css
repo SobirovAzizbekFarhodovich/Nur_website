@@ -199,7 +199,10 @@ h3 {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
 }
-.langs button {
+.langs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 36px;
   height: 32px;
   padding: 0 7px;
@@ -209,15 +212,16 @@ h3 {
   color: rgba(245, 245, 247, 0.72);
   font: 600 0.75rem/1 var(--sans);
   letter-spacing: 0.04em;
+  text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.2s var(--ease-out),
     color 0.2s var(--ease-out);
 }
-.langs button:hover {
+.langs a:hover {
   color: #fff;
 }
-.langs button[aria-pressed='true'] {
+.langs a[aria-current='true'] {
   background: rgba(255, 255, 255, 0.92);
   color: var(--ink-1);
 }
@@ -1144,6 +1148,7 @@ h3 {
   gap: 8px;
 }
 .wall {
+  /* Backgrounds are 132 px -swatch.webp copies: 3x this width, not the 600 px wallpapers. */
   width: 44px;
   height: 58px;
   padding: 0;
@@ -1155,13 +1160,13 @@ h3 {
   transition: border-color 0.2s var(--ease-out);
 }
 .wall-dawn {
-  background-image: url('/img/wall-dawn.webp');
+  background-image: url('/img/wall-dawn-swatch.webp');
 }
 .wall-morning {
-  background-image: url('/img/wall-morning.webp');
+  background-image: url('/img/wall-morning-swatch.webp');
 }
 .wall-night {
-  background-image: url('/img/wall-night.webp');
+  background-image: url('/img/wall-night-swatch.webp');
 }
 .wall[aria-checked='true'] {
   border-color: #fff;
@@ -1420,6 +1425,10 @@ h3 {
   color: var(--ink-1);
   text-decoration: none;
 }
+/* At least 24 px tall to tap (WCAG 2.2 target size); the text was 22 px. */
+.foot-links a {
+  padding-block: 3px;
+}
 .foot-links a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1663,7 +1672,7 @@ h3 {
     width: 26px;
     height: 26px;
   }
-  .langs button {
+  .langs a {
     min-width: 32px;
     padding: 0 5px;
   }
@@ -1684,9 +1693,17 @@ h3 {
 /* ---------------- Legal (Read) ---------------- */
 
 .legal-page {
+  /* Short pages (404) keep the footer at the bottom instead of leaving bare body below it. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   background: var(--paper);
   color: var(--ink);
   color-scheme: light;
+}
+.legal-main {
+  flex: 1 0 auto;
+  width: 100%;
 }
 .legal-band {
   position: relative;
@@ -1727,6 +1744,11 @@ h3 {
   margin-top: 24px;
   font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
   line-height: 1.08;
+  /* "Политика конфиденциальности": one word wider than a 360 px phone at this size, and
+     .legal-band clips it. Hyphenate by the page's language, break as a last resort. */
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 .updated {
   margin-top: 12px;
@@ -1804,6 +1826,12 @@ h3 {
   color: var(--green);
   font-weight: 600;
   text-underline-offset: 4px;
+}
+.notfound-home {
+  margin: 32px 0 40px;
+}
+.legal .notfound-home a {
+  color: #fff;
 }
 .legal ::selection {
   background: var(--gold-pale);
@@ -2006,6 +2034,26 @@ h3 {
   padding-left: 3cqi;
   border-left: 1px solid var(--gold);
 }
+.lc-answer blockquote p + p {
+  margin-top: 1.4cqi;
+}
+.lc-answer .q-head {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 3.6cqi;
+  color: var(--gold-ink);
+}
+.lc-answer .vref {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 3.2cqi;
+  color: var(--gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+.lc-answer p + blockquote,
+.lc-answer blockquote + .cite {
+  margin-top: 1.6cqi;
+}
 .lc-answer .cite {
   color: var(--gold-ink);
   font-style: italic;
@@ -2100,8 +2148,13 @@ h3 {
   text-decoration: none;
 }
 
-/* The smallest phones: the three feature pills still share one row. */
+/* The smallest phones: the three feature pills still share one row, and the nav pill
+   drops the wordmark (the mark stays, and the link keeps its "Noorain" label) so it no
+   longer runs into the language switch. */
 @media (max-width: 359px) {
+  .nav .brand span {
+    display: none;
+  }
   .hero-pills a {
     gap: 5px;
     padding: 0 9px;
