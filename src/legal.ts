@@ -27,7 +27,7 @@ export const LEGAL_IDS: LegalId[] = ['privacy', 'terms', 'delete-account']
 /** Last substantive change of each page, for the sitemap. */
 export const LEGAL_UPDATED: Record<LegalId, string> = {
   privacy: '2026-12-13',
-  terms: '2026-11-20',
+  terms: '2026-12-13',
   'delete-account': '2026-12-13',
 }
 
@@ -38,7 +38,7 @@ const uz: Docs = {
     title: 'Maxfiylik siyosati',
     updated: 'Oxirgi yangilanish: 2026-yil 13-dekabr',
     intro:
-      "Bu siyosat Noorain Android ilovasi va noorain.uz sayti qaysi ma'lumotlarni oladi, nima uchun, qayerda va qancha muddat saqlaydi hamda ularni qanday o'chirish mumkinligini tushuntiradi. Biz faqat ilova ishlashi uchun kerak bo'lgan ma'lumotni olamiz va uni hech qachon sotmaymiz.",
+      "Bu siyosat Noorain Android va iOS ilovalari hamda noorain.uz sayti qaysi ma'lumotlarni oladi, nima uchun, qayerda va qancha muddat saqlaydi hamda ularni qanday o'chirish mumkinligini tushuntiradi. Biz faqat ilova ishlashi uchun kerak bo'lgan ma'lumotni olamiz va uni hech qachon sotmaymiz.",
     sections: [
       {
         h: "Qaysi ma'lumotlarni olamiz va nima uchun",
@@ -65,11 +65,10 @@ const uz: Docs = {
       {
         h: "Ma'lumotlarni yana kim qayta ishlaydi",
         list: [
-          "Google (Gemini): AI javobini tayyorlash uchun savolingiz, suhbatdagi oldingi bir necha xabar, ismingiz va jinsingiz (sizga to'g'ri murojaat qilish uchun) hamda mos manba parchalari Google kompaniyasining Gemini sun'iy intellekt xizmatiga yuboriladi. Email manzilingiz, rasmingiz, tug'ilgan yilingiz va ovozingiz yuborilmaydi. Saytdagi sinov savollari hech qanday shaxsiy ma'lumotsiz yuboriladi.",
+          "Google (Gemini): AI javobini tayyorlash uchun savolingiz, suhbatdagi oldingi bir necha xabar, ismingiz va jinsingiz (sizga to'g'ri murojaat qilish uchun), Qur'on o'qish darajangiz (javobni darajangizga moslash uchun) hamda mos manba parchalari Google kompaniyasining Gemini sun'iy intellekt xizmatiga yuboriladi. Email manzilingiz, rasmingiz, tug'ilgan yilingiz va ovozingiz yuborilmaydi. Saytdagi sinov savollari hech qanday shaxsiy ma'lumotsiz yuboriladi.",
           "Amazon Web Services (AWS): serverlarimiz AWS'ning Germaniyadagi (Frankfurt) ma'lumotlar markazida joylashgan.",
           "Cloudflare: noorain.uz saytini yetkazib beradi va hujumlardan himoya qiladi; buning uchun sayt tashrifchilarining IP manzili va so'rov ma'lumotlarini qayta ishlaydi va himoya uchun zarur cookie fayllarni o'rnatishi mumkin.",
           "Email yuborish xizmati (Resend): sizga xat yuborganimizda (masalan, parolni tiklash uchun) email manzilingiz va xat shu xizmat orqali yetkaziladi.",
-          "Telegram: bizga Telegram'da yozsangiz, o'sha yozishmaga Telegram'ning o'z maxfiylik siyosati amal qiladi.",
         ],
         p: ["Ilovada reklama, reklama kuzatuvchilari va analitika vositalari yo'q. Ma'lumotlaringizni sotmaymiz va reklama uchun ishlatmaymiz."],
       },
@@ -101,7 +100,7 @@ const uz: Docs = {
           "So'rovlarga 30 kun ichida javob beramiz. Shuningdek, shaxsiy ma'lumotlarni himoya qilish bo'yicha vakolatli davlat organiga shikoyat qilishingiz mumkin.",
         ],
       },
-      { h: "Bog'lanish", p: ["Savol va so'rovlar uchun: {email} yoki Telegram: @noorain_uz."] },
+      { h: "Bog'lanish", p: ["Savol va so'rovlar uchun: {email}."] },
       {
         h: "O'zgarishlar",
         p: ["Siyosat o'zgarsa, yangi matnni shu sahifada yangilanish sanasi bilan e'lon qilamiz; muhim o'zgarishlar haqida Telegram kanalimizda ham xabar beramiz."],
@@ -110,7 +109,7 @@ const uz: Docs = {
   },
   terms: {
     title: 'Foydalanish shartlari',
-    updated: 'Oxirgi yangilanish: 2026-yil 20-noyabr',
+    updated: 'Oxirgi yangilanish: 2026-yil 13-dekabr',
     intro: 'Noorain ilovasi va noorain.uz saytidan foydalanib, siz quyidagi shartlarga rozilik bildirasiz.',
     sections: [
       {
@@ -149,7 +148,7 @@ const uz: Docs = {
       },
       {
         h: "O'zgarishlar va bog'lanish",
-        p: ["Shartlar o'zgarsa, shu sahifada e'lon qilamiz. Savollar uchun: {email} yoki Telegram: @noorain_uz."],
+        p: ["Shartlar o'zgarsa, shu sahifada e'lon qilamiz. Savollar uchun: {email}."],
       },
     ],
   },
@@ -169,12 +168,12 @@ const uz: Docs = {
         ],
       },
       {
-        h: 'Ilovasiz: email yoki Telegram orqali',
+        h: 'Ilovasiz: email orqali',
         ordered: true,
         list: [
-          "Ro'yxatdan o'tgan email manzilingizdan {email} manziliga yozing yoki Telegram'da @noorain_uz ga o'sha email manzilni ko'rsatib yozing.",
+          "Ro'yxatdan o'tgan email manzilingizdan {email} manziliga yozing.",
           "Noorain hisobingizni o'chirishni so'rang.",
-          "Boshqa manzildan yoki Telegram orqali yozsangiz, hisobingizni boshqa hech kim o'chira olmasligi uchun avval hisobingizning email manziliga tasdiqlash xati yuboramiz.",
+          "Boshqa manzildan yozsangiz, hisobingizni boshqa hech kim o'chira olmasligi uchun avval hisobingizning email manziliga tasdiqlash xati yuboramiz.",
         ],
         p: ["So'rov 30 kun ichida (odatda ancha tezroq) bajariladi va natijasini sizga xabar qilamiz."],
       },
@@ -202,7 +201,7 @@ const uz: Docs = {
       {
         h: "Telefondagi ma'lumotlar",
         p: [
-          "Saqlangan oyatlar, eslatmalar, sozlamalar va yuklab olingan tarjimalar telefoningizda saqlanadi. Ularni o'chirish uchun ilovani telefondan o'chiring yoki Android sozlamalarida ilova ma'lumotlarini tozalang.",
+          "Saqlangan oyatlar, eslatmalar, sozlamalar va yuklab olingan tarjimalar telefoningizda saqlanadi. Ularni o'chirish uchun ilovani telefondan o'chiring yoki Android'da sozlamalardan ilova ma'lumotlarini tozalang.",
         ],
       },
     ],
@@ -214,7 +213,7 @@ const ru: Docs = {
     title: 'Политика конфиденциальности',
     updated: 'Последнее обновление: 13 декабря 2026 г.',
     intro:
-      'Эта политика объясняет, какие данные получают Android-приложение Noorain и сайт noorain.uz, зачем, где и как долго они хранятся и как их удалить. Мы берём только то, что нужно для работы приложения, и никогда не продаём данные.',
+      'Эта политика объясняет, какие данные получают приложения Noorain для Android и iOS и сайт noorain.uz, зачем, где и как долго они хранятся и как их удалить. Мы берём только то, что нужно для работы приложения, и никогда не продаём данные.',
     sections: [
       {
         h: 'Какие данные мы получаем и зачем',
@@ -241,11 +240,10 @@ const ru: Docs = {
       {
         h: 'Кто ещё обрабатывает данные',
         list: [
-          'Google (Gemini): чтобы подготовить ответ ИИ, ваш вопрос, несколько предыдущих сообщений беседы, имя и пол (чтобы правильно к вам обращаться) и подходящие фрагменты источников отправляются в сервис искусственного интеллекта Gemini компании Google. Адрес почты, фото, год рождения и голос не отправляются. Вопросы с сайта отправляются без каких-либо личных данных.',
+          'Google (Gemini): чтобы подготовить ответ ИИ, ваш вопрос, несколько предыдущих сообщений беседы, имя и пол (чтобы правильно к вам обращаться), уровень чтения Корана (чтобы ответ соответствовал вашему уровню) и подходящие фрагменты источников отправляются в сервис искусственного интеллекта Gemini компании Google. Адрес почты, фото, год рождения и голос не отправляются. Вопросы с сайта отправляются без каких-либо личных данных.',
           'Amazon Web Services (AWS): наши серверы находятся в дата-центре AWS в Германии (Франкфурт).',
           'Cloudflare: доставляет сайт noorain.uz и защищает его от атак; для этого обрабатывает IP-адреса посетителей и данные запросов и может устанавливать необходимые для защиты cookie.',
           'Сервис отправки почты (Resend): когда мы отправляем вам письмо (например, для сброса пароля), ваш адрес и письмо проходят через этот сервис.',
-          'Telegram: если вы пишете нам в Telegram, к переписке применяется политика конфиденциальности Telegram.',
         ],
         p: ['В приложении нет рекламы, рекламных трекеров и инструментов аналитики. Мы не продаём ваши данные и не используем их для рекламы.'],
       },
@@ -277,7 +275,7 @@ const ru: Docs = {
           'Мы отвечаем на запросы в течение 30 дней. Вы также можете подать жалобу в уполномоченный государственный орган по защите персональных данных.',
         ],
       },
-      { h: 'Связь', p: ['По вопросам и запросам: {email} или Telegram: @noorain_uz.'] },
+      { h: 'Связь', p: ['По вопросам и запросам: {email}.'] },
       {
         h: 'Изменения',
         p: ['Если политика изменится, мы опубликуем новый текст на этой странице с датой обновления, а о существенных изменениях сообщим и в Telegram-канале.'],
@@ -286,7 +284,7 @@ const ru: Docs = {
   },
   terms: {
     title: 'Условия использования',
-    updated: 'Последнее обновление: 20 ноября 2026 г.',
+    updated: 'Последнее обновление: 13 декабря 2026 г.',
     intro: 'Пользуясь приложением Noorain и сайтом noorain.uz, вы соглашаетесь со следующими условиями.',
     sections: [
       {
@@ -325,7 +323,7 @@ const ru: Docs = {
       },
       {
         h: 'Изменения и связь',
-        p: ['Об изменении условий мы сообщим на этой странице. По вопросам: {email} или Telegram: @noorain_uz.'],
+        p: ['Об изменении условий мы сообщим на этой странице. По вопросам: {email}.'],
       },
     ],
   },
@@ -344,12 +342,12 @@ const ru: Docs = {
         ],
       },
       {
-        h: 'Без приложения: по почте или в Telegram',
+        h: 'Без приложения: по почте',
         ordered: true,
         list: [
-          'Напишите на {email} с адреса, с которым регистрировались, или в Telegram @noorain_uz, указав этот адрес.',
+          'Напишите на {email} с адреса, с которым регистрировались.',
           'Попросите удалить аккаунт Noorain.',
-          'Если вы пишете с другого адреса или в Telegram, сначала мы отправим письмо для подтверждения на адрес аккаунта, чтобы никто другой не смог удалить ваш аккаунт.',
+          'Если вы пишете с другого адреса, сначала мы отправим письмо для подтверждения на адрес аккаунта, чтобы никто другой не смог удалить ваш аккаунт.',
         ],
         p: ['Запрос выполняется в течение 30 дней (обычно гораздо быстрее), о результате мы вам сообщим.'],
       },
@@ -389,7 +387,7 @@ const en: Docs = {
     title: 'Privacy policy',
     updated: 'Last updated: 13 December 2026',
     intro:
-      'This policy explains which data the Noorain Android app and the noorain.uz website collect, why, where and for how long it is kept, and how to have it deleted. We only take what the app needs to work, and we never sell it.',
+      'This policy explains which data the Noorain Android and iOS apps and the noorain.uz website collect, why, where and for how long it is kept, and how to have it deleted. We only take what the app needs to work, and we never sell it.',
     sections: [
       {
         h: 'What we collect and why',
@@ -416,11 +414,10 @@ const en: Docs = {
       {
         h: 'Who else processes data',
         list: [
-          "Google (Gemini): to prepare an AI answer, your question, a few earlier messages of the conversation, your name and gender (so the answer addresses you correctly) and matching source passages are sent to Google's Gemini artificial-intelligence service. Your email address, photo, year of birth and voice are not sent. Questions from the website are sent without any personal details.",
+          "Google (Gemini): to prepare an AI answer, your question, a few earlier messages of the conversation, your name and gender (so the answer addresses you correctly), your Quran reading level (so the answer suits your level) and matching source passages are sent to Google's Gemini artificial-intelligence service. Your email address, photo, year of birth and voice are not sent. Questions from the website are sent without any personal details.",
           'Amazon Web Services (AWS): our servers are in an AWS data centre in Germany (Frankfurt).',
           'Cloudflare: delivers the noorain.uz website and protects it from attacks. To do so it processes visitors’ IP addresses and request data, and may set cookies needed for that protection.',
           'Email delivery (Resend): when we email you (for example to reset your password), your email address and the message pass through this service.',
-          'Telegram: if you write to us on Telegram, Telegram’s own privacy policy applies to that conversation.',
         ],
         p: ['The app has no ads, no ad trackers and no analytics tools. We do not sell your data or use it for advertising.'],
       },
@@ -452,7 +449,7 @@ const en: Docs = {
           'We answer requests within 30 days. You can also complain to the government authority responsible for personal data protection.',
         ],
       },
-      { h: 'Contact', p: ['For questions and requests: {email} or Telegram: @noorain_uz.'] },
+      { h: 'Contact', p: ['For questions and requests: {email}.'] },
       {
         h: 'Changes',
         p: ['If this policy changes, we will publish the new text on this page with the date of the update, and announce important changes on our Telegram channel.'],
@@ -461,7 +458,7 @@ const en: Docs = {
   },
   terms: {
     title: 'Terms of use',
-    updated: 'Last updated: 20 November 2026',
+    updated: 'Last updated: 13 December 2026',
     intro: 'By using the Noorain app and the noorain.uz website you agree to the following terms.',
     sections: [
       {
@@ -500,7 +497,7 @@ const en: Docs = {
       },
       {
         h: 'Changes and contact',
-        p: ['If these terms change, we will publish them on this page. For questions: {email} or Telegram: @noorain_uz.'],
+        p: ['If these terms change, we will publish them on this page. For questions: {email}.'],
       },
     ],
   },
@@ -519,12 +516,12 @@ const en: Docs = {
         ],
       },
       {
-        h: 'Without the app: by email or Telegram',
+        h: 'Without the app: by email',
         ordered: true,
         list: [
-          'Write to {email} from the email address you signed up with, or message @noorain_uz on Telegram and give that address.',
+          'Write to {email} from the email address you signed up with.',
           'Ask for your Noorain account to be deleted.',
-          'If you write from another address or on Telegram, we first send a confirmation to your account’s email address, so that nobody else can delete your account.',
+          'If you write from another address, we first send a confirmation to your account’s email address, so that nobody else can delete your account.',
         ],
         p: ['We complete the request within 30 days (usually much sooner) and let you know when it is done.'],
       },
