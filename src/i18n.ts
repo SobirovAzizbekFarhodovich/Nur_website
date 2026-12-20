@@ -24,14 +24,18 @@ export type Dict = {
   cta: string
   note: string
   hero: { title: string; lede: string; lightsLabel: string; features: string }
-  highlights: { title: string; prev: string; next: string }
+  highlights: { title: string; prev: string; next: string; play: string; pause: string; go: string }
+  facts: { n: string; label: string }[]
+  day: { eyebrow: string; title: string; steps: { time: string; name: string; line: string }[] }
   manifest: { lines: string[] }
   trust: { title: string; items: { title: string; body: string }[] }
   lights: Light[]
-  lock: Feature & { another: string; wallLabel: string; walls: string[] }
+  lock: Feature & { another: string; wallLabel: string; walls: string[]; platformLabel: string; eyebrow: string; iphoneCaption: string }
   ai: Feature & { tryTitle: string }
   recite: Feature
   more: { title: string; lede: string; items: Extra[] }
+  widgets: Feature & { readToday: string; recite: string; iphone: string; tab: string }
+  daysShot: { month: string; count: string; week: string[]; pause: string; pauseNote: string; goal: string; goalNote: string }
   close: { title: string; body: string }
   faqTitle: string
   faq: Faq[]
@@ -67,19 +71,24 @@ const uz: Dict = {
   meta: {
     title: 'Noorain — oyat har soatda qulf ekraningizda',
     description:
-      "Noorain — Qur'on hamrohi: har soatda yangi oyat qulf ekraningizda, manbali AI yordamchi, tilovat tekshiruvi va internetsiz Qur'on. Android uchun, tez orada Google Play'da.",
+      "Noorain — Qur'on hamrohi: har soatda yangi oyat qulf ekraningizda, manbali AI yordamchi, tilovat tekshiruvi va internetsiz Qur'on. Android va iPhone uchun, tez orada Google Play va App Store'da.",
   },
   skip: "Asosiy qismga o'tish",
   nav: { telegram: 'Telegram', language: 'Til', home: 'Bosh sahifa', sections: "Bo'limlar", more: 'Yana', faq: 'Savollar', features: 'Imkoniyatlar' },
   cta: "Telegram kanalga qo'shilish",
-  note: "Android uchun. Tez orada Google Play'da.",
+  note: "Android va iPhone uchun. Tez orada Google Play va App Store'da.",
   hero: {
     title: "Qur'on har kuni yoningizda.",
     lede: "Qulf ekraningizda oyat, manbali javoblar va tilovat tekshiruvi — bitta ilovada.",
     lightsLabel: 'Asosiy imkoniyatlar',
     features: "Imkoniyatlarni ko'rish",
   },
-  highlights: { title: 'Yana nimalar bor.', prev: 'Oldingi', next: 'Keyingi' },
+  highlights: { title: 'Yana nimalar bor.', prev: 'Oldingi', next: 'Keyingi', play: "Aylantirishni davom ettirish", pause: "Aylantirishni to'xtatish", go: 'Karta' },
+  facts: [
+    { n: '114', label: 'sura, har biri tarjimasi bilan' },
+    { n: '3', label: "til: o'zbek (lotin va kirill), rus va ingliz" },
+    { n: '24', label: 'oyat kuniga: har soatda yangisi' },
+  ],
   manifest: {
     lines: ['Telefonni olasiz — oyat sizni kutib turibdi.', 'Savol berasiz — javob manbasi bilan keladi.', "O'qiysiz — har bir so'zingiz eshitiladi."],
   },
@@ -103,10 +112,13 @@ const uz: Dict = {
       'Har soatda yangi oyat, internetsiz ham',
       "Arabcha matn, tarjima va manba — bir qarashda",
       "Fon rasmi va yozuv shriftini o'zingiz tanlaysiz",
-      'Xohlasangiz, bosh ekranga ham',
+      "Android'da fonga o'zi qo'yiladi, iPhone'da qulf ekrani vidjetida chiqadi",
     ],
     captions: ["Qulf ekrani · namuna, fon va oyatni almashtirib ko'ring"],
     another: 'Boshqa oyat',
+    platformLabel: 'Telefon',
+    eyebrow: 'Qulf ekrani',
+    iphoneCaption: 'iPhone qulf ekrani · Noorain vidjeti, namuna',
     wallLabel: 'Fon',
     walls: ['Tong', "Tog'", 'Tun'],
   },
@@ -129,7 +141,8 @@ const uz: Dict = {
       "Tushib qolgan va noto'g'ri o'qilgan so'zlarni belgilaydi",
       "Harakat xatolarini alohida ko'rsatadi",
       "Yodlash rejimi: oyat yopiq turadi, to'g'ri o'qigan so'zlaringiz ochilib boradi",
-      "Kunlik maqsad, ketma-ket kunlar va yodlaganlarni o'z vaqtida takrorlash",
+      "Xato deb belgilangan so'zga «To'g'ri o'qigandim» deysiz — u xato sanalmaydi",
+      "Yodlaganlaringiz o'z vaqtida takrorlashga chiqadi",
     ],
     note: 'Ovozingiz faqat tekshirish uchun uzatiladi va yozib olinmaydi; serverda tekshiruv natijasi saqlanadi.',
     captions: ['Ilovadan haqiqiy ekran', 'Tilovat tarixi · haqiqiy ekran'],
@@ -158,6 +171,41 @@ const uz: Dict = {
         body: "Tilovat vaqtini belgilang — ilova o'sha paytda oyat bilan eslatadi.",
         caption: 'Haqiqiy bildirishnoma',
       },
+      {
+        title: 'Kunlarim',
+        body: "Bitta oyat o'qisangiz ham kun saqlanadi. Oy taqvimida o'qigan kunlaringiz ko'rinadi. Safar yoki kasallikda tanaffus olasiz: eslatmalar to'xtaydi, kunlar uzilmaydi.",
+        caption: 'Oy taqvimi va tanaffus',
+      },
+      {
+        title: 'Katta va sodda',
+        body: "Aa tugmasi: arabcha matn va tarjimaning o'lchami alohida, qog'oz, oq yoki tungi fon. Ko'zi charchaganlar va keksalar uchun qulay.",
+        caption: "Aa: katta matn, qog'oz fon",
+      },
+    ],
+  },
+  widgets: {
+    title: 'Bosh ekranda ham',
+    lede: "Ilovani ochmasdan: soatlik oyatni tinglang, qolgan joyingizdan davom eting yoki bir bosishda tilovatni boshlang.",
+    points: [
+      'Soatlik oyat: arabcha matn, tarjima, tinglash va saqlash tugmalari',
+      "Davom eting: qolgan oyatingiz va «Bugun o'qildi» belgisi",
+      'Tilovat: tekshiruv bir bosishda ochiladi',
+    ],
+    captions: ['Android bosh ekrani · Noorain vidjetlari, namuna'],
+    readToday: "Bugun o'qildi",
+    recite: 'Tilovatni boshlash',
+    iphone: "iPhone'da ham bor: bosh ekran va qulf ekrani vidjetlari.",
+    tab: 'Vidjetlar',
+  },
+  daysShot: { month: 'Dekabr 2026', count: '15 kun', week: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], pause: 'Tanaffus · 10–11', pauseNote: "Eslatmalar to'xtadi, kunlar uzilmadi", goal: 'Bugun · 3 / 5 oyat', goalNote: "Kunlik maqsad" },
+  day: {
+    eyebrow: "Kun bo'yi",
+    title: 'Har soatda — yangi oyat.',
+    steps: [
+      { time: '06:00', name: 'Tong', line: 'Telefonni birinchi olganingizda ekranda oyat turadi.' },
+      { time: '10:00', name: 'Ish orasida', line: "Ekranga har qaraganingizda — bir oyat va uning ma'nosi." },
+      { time: '15:00', name: "Kun o'rtasi", line: "Arabcha matn, o'zbekcha tarjima va manba bir qarashda." },
+      { time: '21:00', name: 'Kechqurun', line: "Kun oyat bilan yakunlanadi. Ertalab yana yangisi." },
     ],
   },
   close: {
@@ -166,7 +214,10 @@ const uz: Dict = {
   },
   faqTitle: 'Ochiq gap',
   faq: [
-    { q: 'Qaysi telefonlarda ishlaydi?', a: "Android telefonlarda. iPhone uchun versiya hozircha yo'q." },
+    {
+      q: 'Qaysi telefonlarda ishlaydi?',
+      a: "Android va iPhone'da. Android'da oyat qulf ekrani foniga o'zi qo'yiladi va har soatda almashadi. iPhone ilovalarga fonni almashtirishga ruxsat bermaydi: u yerda oyat qulf ekrani vidjetida chiqadi va har soatda o'zi yangilanadi.",
+    },
     {
       q: 'Internet kerakmi?',
       a: "Birinchi kirishda kerak. Keyin Qur'on o'qish, qidiruv, saqlangan oyatlar, qulf ekrani va eslatmalar internetsiz ishlaydi. AI yordamchi va tilovat tekshiruvi uchun internet kerak.",
@@ -227,19 +278,24 @@ const ru: Dict = {
   meta: {
     title: 'Noorain — аят каждый час на экране блокировки',
     description:
-      'Noorain — спутник Корана: каждый час новый аят на экране блокировки, ИИ-помощник с источниками, проверка чтения и Коран без интернета. Для Android, скоро в Google Play.',
+      'Noorain — спутник Корана: каждый час новый аят на экране блокировки, ИИ-помощник с источниками, проверка чтения и Коран без интернета. Для Android и iPhone, скоро в Google Play и App Store.',
   },
   skip: 'Перейти к содержанию',
   nav: { telegram: 'Telegram', language: 'Язык', home: 'Главная', sections: 'Разделы', more: 'Ещё', faq: 'Вопросы', features: 'Возможности' },
   cta: 'Подписаться в Telegram',
-  note: 'Для Android. Скоро в Google Play.',
+  note: 'Для Android и iPhone. Скоро в Google Play и App Store.',
   hero: {
     title: 'Коран рядом каждый день.',
     lede: 'Аят на экране блокировки, ответы с источниками и проверка чтения.',
     lightsLabel: 'Главные возможности',
     features: 'Посмотреть возможности',
   },
-  highlights: { title: 'И это ещё не всё.', prev: 'Назад', next: 'Вперёд' },
+  highlights: { title: 'И это ещё не всё.', prev: 'Назад', next: 'Вперёд', play: 'Продолжить прокрутку', pause: 'Остановить прокрутку', go: 'Карточка' },
+  facts: [
+    { n: '114', label: 'сур, каждая с переводом' },
+    { n: '3', label: 'языка: узбекский (латиница и кириллица), русский и английский' },
+    { n: '24', label: 'аята в день: каждый час новый' },
+  ],
   manifest: {
     lines: ['Берёте телефон — вас уже ждёт аят.', 'Задаёте вопрос — ответ приходит с источником.', 'Читаете — каждое ваше слово услышано.'],
   },
@@ -263,10 +319,13 @@ const ru: Dict = {
       'Новый аят каждый час, даже без интернета',
       'Арабский текст, перевод и ссылка — с одного взгляда',
       'Фон и шрифт выбираете вы',
-      'При желании — и на главном экране',
+      'На Android — сам ставится на фон, на iPhone — в виджете экрана блокировки',
     ],
     captions: ['Экран блокировки · пример, смените фон и аят'],
     another: 'Другой аят',
+    platformLabel: 'Телефон',
+    eyebrow: 'Экран блокировки',
+    iphoneCaption: 'Экран блокировки iPhone · виджет Noorain, пример',
     wallLabel: 'Фон',
     walls: ['Рассвет', 'Горы', 'Ночь'],
   },
@@ -289,7 +348,8 @@ const ru: Dict = {
       'Отмечает пропущенные и неверно прочитанные слова',
       'Отдельно показывает ошибки в огласовках',
       'Режим заучивания: аят скрыт, верно прочитанные слова открываются',
-      'Дневная цель, серия дней и повторение выученного вовремя',
+      'Слово, отмеченное ошибкой, можно оспорить: «Я прочитал верно» — и оно не считается',
+      'Выученное вовремя возвращается на повторение',
     ],
     note: 'Голос передаётся только для проверки и не записывается; на сервере сохраняется результат проверки.',
     captions: ['Настоящий экран приложения', 'История чтения · настоящий экран'],
@@ -318,6 +378,41 @@ const ru: Dict = {
         body: 'Задайте время чтения — приложение напомнит аятом.',
         caption: 'Настоящее уведомление',
       },
+      {
+        title: 'Мои дни',
+        body: 'Даже один прочитанный аят сохраняет день. В календаре месяца видно, когда вы читали. В дороге или в болезни можно взять перерыв: напоминания молчат, дни не прерываются.',
+        caption: 'Календарь месяца и перерыв',
+      },
+      {
+        title: 'Крупно и просто',
+        body: 'Кнопка Aa: размер арабского текста и перевода отдельно, бумажный, белый или ночной фон. Удобно, когда устают глаза.',
+        caption: 'Aa: крупный текст, бумажный фон',
+      },
+    ],
+  },
+  widgets: {
+    title: 'И на главном экране',
+    lede: 'Не открывая приложение: послушайте аят часа, продолжите с того места, где остановились, или начните чтение одним касанием.',
+    points: [
+      'Аят часа: арабский текст, перевод, кнопки «слушать» и «сохранить»',
+      'Продолжить: ваш аят и отметка «Сегодня прочитано»',
+      'Чтение: проверка открывается одним касанием',
+    ],
+    captions: ['Главный экран Android · виджеты Noorain, пример'],
+    readToday: 'Сегодня прочитано',
+    recite: 'Начать чтение',
+    iphone: 'На iPhone тоже есть: виджеты главного экрана и экрана блокировки.',
+    tab: 'Виджеты',
+  },
+  daysShot: { month: 'Декабрь 2026', count: '15 дней', week: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], pause: 'Перерыв · 10–11', pauseNote: 'Напоминания молчали, дни не прервались', goal: 'Сегодня · 3 / 5 аятов', goalNote: 'Цель на день' },
+  day: {
+    eyebrow: 'Весь день',
+    title: 'Каждый час — новый аят.',
+    steps: [
+      { time: '06:00', name: 'Утро', line: 'Когда вы впервые берёте телефон, на экране уже аят.' },
+      { time: '10:00', name: 'Между делами', line: 'Каждый взгляд на экран — аят и его смысл.' },
+      { time: '15:00', name: 'Середина дня', line: 'Арабский текст, перевод и источник с одного взгляда.' },
+      { time: '21:00', name: 'Вечер', line: 'День заканчивается аятом. Утром будет новый.' },
     ],
   },
   close: {
@@ -326,7 +421,10 @@ const ru: Dict = {
   },
   faqTitle: 'Честно о главном',
   faq: [
-    { q: 'На каких телефонах работает?', a: 'На Android. Версии для iPhone пока нет.' },
+    {
+      q: 'На каких телефонах работает?',
+      a: 'На Android и iPhone. На Android аят сам ставится на фон экрана блокировки и меняется каждый час. iPhone не разрешает приложениям менять обои: там аят показывает виджет экрана блокировки, он обновляется сам каждый час.',
+    },
     {
       q: 'Нужен ли интернет?',
       a: 'При первом входе — да. Затем чтение Корана, поиск, сохранённые аяты, экран блокировки и напоминания работают без интернета. Для ИИ-помощника и проверки чтения интернет нужен.',
@@ -387,19 +485,24 @@ const en: Dict = {
   meta: {
     title: 'Noorain — an ayah on your lock screen every hour',
     description:
-      'Noorain is a Quran companion: a new ayah on your lock screen every hour, an AI assistant that cites its sources, recitation checking and the Quran offline. For Android, coming soon to Google Play.',
+      'Noorain is a Quran companion: a new ayah on your lock screen every hour, an AI assistant that cites its sources, recitation checking and the Quran offline. For Android and iPhone, coming soon to Google Play and the App Store.',
   },
   skip: 'Skip to content',
   nav: { telegram: 'Telegram', language: 'Language', home: 'Home', sections: 'Sections', more: 'More', faq: 'Questions', features: 'Features' },
   cta: 'Join the Telegram channel',
-  note: 'For Android. Coming soon to Google Play.',
+  note: 'For Android and iPhone. Coming soon to Google Play and the App Store.',
   hero: {
     title: 'The Quran beside you, every day.',
     lede: 'Ayahs on your lock screen, answers with sources and a recitation check.',
     lightsLabel: 'Main features',
     features: 'See what it does',
   },
-  highlights: { title: 'And there’s more.', prev: 'Previous', next: 'Next' },
+  highlights: { title: 'And there’s more.', prev: 'Previous', next: 'Next', play: 'Resume the carousel', pause: 'Pause the carousel', go: 'Card' },
+  facts: [
+    { n: '114', label: 'surahs, each with its translation' },
+    { n: '3', label: 'languages: Uzbek (Latin and Cyrillic), Russian and English' },
+    { n: '24', label: 'ayahs a day: a new one every hour' },
+  ],
   manifest: {
     lines: ['Pick up your phone — an ayah is waiting.', 'Ask a question — the answer comes with its source.', 'Recite — every word is heard.'],
   },
@@ -423,10 +526,13 @@ const en: Dict = {
       'A new ayah every hour, even offline',
       'Arabic, translation and reference at a glance',
       'You choose the wallpaper and the font',
-      'On the home screen too, if you like',
+      'On Android it becomes the wallpaper; on iPhone it is a lock screen widget',
     ],
     captions: ['Lock screen · sample, try another wallpaper or ayah'],
     another: 'Another ayah',
+    platformLabel: 'Phone',
+    eyebrow: 'Lock screen',
+    iphoneCaption: 'iPhone lock screen · the Noorain widget, sample',
     wallLabel: 'Wallpaper',
     walls: ['Dawn', 'Mountains', 'Night'],
   },
@@ -449,7 +555,8 @@ const en: Dict = {
       'Marks skipped and misread words',
       'Shows harakat (vowel) mistakes separately',
       'Memorise mode: the ayah stays hidden and opens as you recite it right',
-      'A daily goal, a streak, and reviews when they are due',
+      'Tap a word marked wrong and say «I read it right»: it stops counting',
+      'What you memorised comes back for review when it is due',
     ],
     note: 'Your voice is sent only to be checked and is not recorded; the server keeps the result of the check.',
     captions: ['Real screen from the app', 'Recitation history · real screen'],
@@ -478,6 +585,41 @@ const en: Dict = {
         body: 'Set a time to recite, and the app reminds you with an ayah.',
         caption: 'A real notification',
       },
+      {
+        title: 'My days',
+        body: 'One ayah read keeps the day. The month calendar shows the days you read. Travelling or ill? Take a break: reminders stop and your days do not break.',
+        caption: 'Month calendar and a break',
+      },
+      {
+        title: 'Large and simple',
+        body: 'The Aa button: separate sizes for the Arabic and the translation, and a paper, white or night page. Easy on tired eyes.',
+        caption: 'Aa: large text on paper',
+      },
+    ],
+  },
+  widgets: {
+    title: 'On the home screen too',
+    lede: 'Without opening the app: listen to the ayah of the hour, carry on where you stopped, or start reciting in one tap.',
+    points: [
+      'Ayah of the hour: Arabic, translation, listen and save buttons',
+      'Continue: your ayah and a «Read today» tick',
+      'Recite: the check opens in one tap',
+    ],
+    captions: ['Android home screen · Noorain widgets, sample'],
+    readToday: 'Read today',
+    recite: 'Start reciting',
+    iphone: 'On iPhone too: home screen and lock screen widgets.',
+    tab: 'Widgets',
+  },
+  daysShot: { month: 'December 2026', count: '15 days', week: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], pause: 'Break · 10–11', pauseNote: 'Reminders paused, the days kept', goal: 'Today · 3 / 5 ayahs', goalNote: 'Daily goal' },
+  day: {
+    eyebrow: 'All day',
+    title: 'Every hour, a new ayah.',
+    steps: [
+      { time: '06:00', name: 'Morning', line: 'The first time you pick up your phone, an ayah is waiting.' },
+      { time: '10:00', name: 'Between tasks', line: 'Every glance at the screen: an ayah and its meaning.' },
+      { time: '15:00', name: 'Midday', line: 'Arabic, translation and source at a glance.' },
+      { time: '21:00', name: 'Evening', line: 'The day ends with an ayah. A new one comes in the morning.' },
     ],
   },
   close: {
@@ -486,7 +628,10 @@ const en: Dict = {
   },
   faqTitle: 'Straight answers',
   faq: [
-    { q: 'Which phones does it run on?', a: 'Android phones. There is no iPhone version yet.' },
+    {
+      q: 'Which phones does it run on?',
+      a: 'Android and iPhone. On Android the ayah goes onto the lock screen wallpaper and changes every hour. iPhone does not let apps change the wallpaper, so there the ayah is a lock screen widget that updates itself every hour.',
+    },
     {
       q: 'Do I need internet?',
       a: 'For the first sign-in, yes. After that, reading, search, saved ayahs, the lock screen and reminders work offline. The AI assistant and recitation checking need internet.',
@@ -546,7 +691,7 @@ const en: Dict = {
 /* ---------- Uzbek Latin → Cyrillic ---------- */
 
 // Names and handles that stay as written in Cyrillic text.
-const KEEP = ['Noorain', 'Telegram', 'Google Play', 'Google', 'Gemini', 'Amazon Web Services', 'AWS', 'Cloudflare', 'Resend', 'Android', 'iPhone', 'QuranEnc', 'HTTPS', 'AI', 'IP', 'cookie', 'noorain.uz', '@noorain_uz', 'Email', 'email']
+const KEEP = ['Noorain', 'Telegram', 'Google Play', 'App Store', 'Google', 'Gemini', 'Amazon Web Services', 'AWS', 'Cloudflare', 'Web Analytics', 'Resend', 'Android', 'iPhone', 'QuranEnc', 'HTTPS', 'AI', 'IP', 'cookie', 'noorain.uz', '@noorain_uz', 'Email', 'email']
 
 const SINGLE: Record<string, string> = {
   a: 'а', b: 'б', d: 'д', e: 'е', f: 'ф', g: 'г', h: 'ҳ', i: 'и', j: 'ж', k: 'к', l: 'л', m: 'м',

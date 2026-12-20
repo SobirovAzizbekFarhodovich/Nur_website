@@ -10,11 +10,11 @@ web
 
 People in Uzbekistan who hear about Noorain (from Telegram, friends, a mosque circle) and land on noorain.uz to understand what the app is before installing it. A broad Muslim audience of every age, including older people who are not confident with smartphones, reading Uzbek (Latin or Cyrillic), Russian or English, mostly on a phone.
 
-Secondary: Google Play reviewers and careful users who need the privacy policy, terms and account-deletion instructions.
+Secondary: Google Play and App Store reviewers and careful users who need the privacy policy, terms and account-deletion instructions.
 
 ## Product Purpose
 
-noorain.uz is the public home of the Noorain Android app (نورين, "two lights"): it explains what the app does, earns trust, and moves visitors to the Noorain Telegram channel, which is where release news and download links live while the app is not yet on Google Play. It also hosts the legal pages the store requires.
+noorain.uz is the public home of the Noorain apps for Android and iPhone (نورين, "two lights"): it explains what the app does, earns trust, and moves visitors to the Noorain Telegram channel, which is where release news and download links live while the apps are not yet on Google Play or the App Store. On iPhone the hourly ayah reaches the lock screen as a lock screen widget (iOS does not let apps change the wallpaper); on Android it becomes the wallpaper. It also hosts the legal pages the store requires.
 
 ## Positioning
 
