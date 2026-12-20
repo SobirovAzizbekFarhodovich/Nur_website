@@ -218,6 +218,15 @@ h3 {
     background-color 0.2s var(--ease-out),
     color 0.2s var(--ease-out);
 }
+/* The pill stays 32 px tall, but a thumb gets 44 px: the tap area reaches 6 px above and below. */
+.langs a {
+  position: relative;
+}
+.langs a::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
 .langs a:hover {
   color: #fff;
 }
@@ -1425,9 +1434,12 @@ h3 {
   color: var(--ink-1);
   text-decoration: none;
 }
-/* At least 24 px tall to tap (WCAG 2.2 target size); the text was 22 px. */
+/* 44 px to tap on a phone (the text is 22 px): the padding grows, the gap between rows shrinks to match. */
+.foot-links {
+  row-gap: 0;
+}
 .foot-links a {
-  padding-block: 3px;
+  padding-block: 11px;
 }
 .foot-links a:hover {
   text-decoration: underline;
