@@ -4,7 +4,7 @@ import { LEGAL, LEGAL_IDS, type LegalId } from './legal'
 import { CONTACT_EMAIL } from './contact'
 import { type Page, parsePath, pathFor } from './routes'
 import { applyHead, headFor } from './seo'
-import { AppShot, Device, LOCK_AYAHS, LockScreen, RecitationDemo, SIZES, WALLS, type Wall, hhmm, lockDate, useClock, useReading } from './Phone'
+import { AppShot, Device, LOCK_AYAHS, LockScreen, type Platform, RecitationDemo, SIZES, WALLS, type Wall, hhmm, lockDate, useClock, useReading } from './Phone'
 import { AskBox, LiveChat, useAsk } from './Ask'
 import { ArrowDown, ArrowLeft, IconMic, IconRefresh, IconSparkles, IconWallpaper, Star, TelegramIcon } from './icons'
 
@@ -436,6 +436,7 @@ function AiTile({ dict, time, chat, ask }: { dict: Dict; time: string; chat: Ret
 
 function LockTile({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: string; date: string }) {
   const [wall, setWall] = useState<Wall>('dawn')
+  const [platform, setPlatform] = useState<Platform>('android')
   const [k, setK] = useState(2)
   // While the tile is on screen the ayah turns over by itself, as it does every hour on the phone;
   // the first touch hands it to the visitor.
@@ -452,26 +453,45 @@ function LockTile({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: st
       <div className="tile tile-dark" ref={ref}>
         <figure className="tile-media">
           <Device>
-            <LockScreen lang={lang} wall={wall} ayahKey={LOCK_AYAHS[k]} date={date} time={time} />
+            <LockScreen lang={lang} wall={wall} ayahKey={LOCK_AYAHS[k]} date={date} time={time} platform={platform} />
           </Device>
+          <div className="seg" role="radiogroup" aria-label={dict.lock.platformLabel}>
+            {(['android', 'iphone'] as const).map((p) => (
+              <button
+                key={p}
+                type="button"
+                role="radio"
+                aria-checked={p === platform}
+                onClick={() => {
+                  setAuto(false)
+                  setPlatform(p)
+                }}
+              >
+                {p === 'android' ? 'Android' : 'iPhone'}
+              </button>
+            ))}
+          </div>
           <div className="lock-tools">
-            <div className="walls" role="radiogroup" aria-label={dict.lock.wallLabel}>
-              {WALLS.map((w, i) => (
-                <button
-                  key={w}
-                  type="button"
-                  role="radio"
-                  aria-checked={w === wall}
-                  aria-label={dict.lock.walls[i]}
-                  title={dict.lock.walls[i]}
-                  className={`wall wall-${w}`}
-                  onClick={() => {
-                    setAuto(false)
-                    setWall(w)
-                  }}
-                />
-              ))}
-            </div>
+            {/* On iPhone the widget sits on the visitor's own wallpaper: there is nothing to choose. */}
+            {platform === 'android' && (
+              <div className="walls" role="radiogroup" aria-label={dict.lock.wallLabel}>
+                {WALLS.map((w, i) => (
+                  <button
+                    key={w}
+                    type="button"
+                    role="radio"
+                    aria-checked={w === wall}
+                    aria-label={dict.lock.walls[i]}
+                    title={dict.lock.walls[i]}
+                    className={`wall wall-${w}`}
+                    onClick={() => {
+                      setAuto(false)
+                      setWall(w)
+                    }}
+                  />
+                ))}
+              </div>
+            )}
             <button
               type="button"
               className="pill-glass"
@@ -484,7 +504,7 @@ function LockTile({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: st
               {dict.lock.another}
             </button>
           </div>
-          <figcaption>{dict.lock.captions[0]}</figcaption>
+          <figcaption>{platform === 'iphone' ? dict.lock.iphoneCaption : dict.lock.captions[0]}</figcaption>
         </figure>
         <ul className="lock-points">
           {dict.lock.points.map((p) => (

@@ -28,7 +28,7 @@ export type Dict = {
   manifest: { lines: string[] }
   trust: { title: string; items: { title: string; body: string }[] }
   lights: Light[]
-  lock: Feature & { another: string; wallLabel: string; walls: string[] }
+  lock: Feature & { another: string; wallLabel: string; walls: string[]; platformLabel: string; iphoneCaption: string }
   ai: Feature & { tryTitle: string }
   recite: Feature
   more: { title: string; lede: string; items: Extra[] }
@@ -67,12 +67,12 @@ const uz: Dict = {
   meta: {
     title: 'Noorain — oyat har soatda qulf ekraningizda',
     description:
-      "Noorain — Qur'on hamrohi: har soatda yangi oyat qulf ekraningizda, manbali AI yordamchi, tilovat tekshiruvi va internetsiz Qur'on. Android uchun, tez orada Google Play'da.",
+      "Noorain — Qur'on hamrohi: har soatda yangi oyat qulf ekraningizda, manbali AI yordamchi, tilovat tekshiruvi va internetsiz Qur'on. Android va iPhone uchun, tez orada Google Play va App Store'da.",
   },
   skip: "Asosiy qismga o'tish",
   nav: { telegram: 'Telegram', language: 'Til', home: 'Bosh sahifa', sections: "Bo'limlar", more: 'Yana', faq: 'Savollar', features: 'Imkoniyatlar' },
   cta: "Telegram kanalga qo'shilish",
-  note: "Android uchun. Tez orada Google Play'da.",
+  note: "Android va iPhone uchun. Tez orada Google Play va App Store'da.",
   hero: {
     title: "Qur'on har kuni yoningizda.",
     lede: "Qulf ekraningizda oyat, manbali javoblar va tilovat tekshiruvi — bitta ilovada.",
@@ -103,10 +103,12 @@ const uz: Dict = {
       'Har soatda yangi oyat, internetsiz ham',
       "Arabcha matn, tarjima va manba — bir qarashda",
       "Fon rasmi va yozuv shriftini o'zingiz tanlaysiz",
-      'Xohlasangiz, bosh ekranga ham',
+      "Android'da fonga o'zi qo'yiladi, iPhone'da qulf ekrani vidjetida chiqadi",
     ],
     captions: ["Qulf ekrani · namuna, fon va oyatni almashtirib ko'ring"],
     another: 'Boshqa oyat',
+    platformLabel: 'Telefon',
+    iphoneCaption: 'iPhone qulf ekrani · Noorain vidjeti, namuna',
     wallLabel: 'Fon',
     walls: ['Tong', "Tog'", 'Tun'],
   },
@@ -166,7 +168,10 @@ const uz: Dict = {
   },
   faqTitle: 'Ochiq gap',
   faq: [
-    { q: 'Qaysi telefonlarda ishlaydi?', a: "Android telefonlarda. iPhone uchun versiya hozircha yo'q." },
+    {
+      q: 'Qaysi telefonlarda ishlaydi?',
+      a: "Android va iPhone'da. Android'da oyat qulf ekrani foniga o'zi qo'yiladi va har soatda almashadi. iPhone ilovalarga fonni almashtirishga ruxsat bermaydi: u yerda oyat qulf ekrani vidjetida chiqadi va har soatda o'zi yangilanadi.",
+    },
     {
       q: 'Internet kerakmi?',
       a: "Birinchi kirishda kerak. Keyin Qur'on o'qish, qidiruv, saqlangan oyatlar, qulf ekrani va eslatmalar internetsiz ishlaydi. AI yordamchi va tilovat tekshiruvi uchun internet kerak.",
@@ -227,12 +232,12 @@ const ru: Dict = {
   meta: {
     title: 'Noorain — аят каждый час на экране блокировки',
     description:
-      'Noorain — спутник Корана: каждый час новый аят на экране блокировки, ИИ-помощник с источниками, проверка чтения и Коран без интернета. Для Android, скоро в Google Play.',
+      'Noorain — спутник Корана: каждый час новый аят на экране блокировки, ИИ-помощник с источниками, проверка чтения и Коран без интернета. Для Android и iPhone, скоро в Google Play и App Store.',
   },
   skip: 'Перейти к содержанию',
   nav: { telegram: 'Telegram', language: 'Язык', home: 'Главная', sections: 'Разделы', more: 'Ещё', faq: 'Вопросы', features: 'Возможности' },
   cta: 'Подписаться в Telegram',
-  note: 'Для Android. Скоро в Google Play.',
+  note: 'Для Android и iPhone. Скоро в Google Play и App Store.',
   hero: {
     title: 'Коран рядом каждый день.',
     lede: 'Аят на экране блокировки, ответы с источниками и проверка чтения.',
@@ -263,10 +268,12 @@ const ru: Dict = {
       'Новый аят каждый час, даже без интернета',
       'Арабский текст, перевод и ссылка — с одного взгляда',
       'Фон и шрифт выбираете вы',
-      'При желании — и на главном экране',
+      'На Android — сам ставится на фон, на iPhone — в виджете экрана блокировки',
     ],
     captions: ['Экран блокировки · пример, смените фон и аят'],
     another: 'Другой аят',
+    platformLabel: 'Телефон',
+    iphoneCaption: 'Экран блокировки iPhone · виджет Noorain, пример',
     wallLabel: 'Фон',
     walls: ['Рассвет', 'Горы', 'Ночь'],
   },
@@ -326,7 +333,10 @@ const ru: Dict = {
   },
   faqTitle: 'Честно о главном',
   faq: [
-    { q: 'На каких телефонах работает?', a: 'На Android. Версии для iPhone пока нет.' },
+    {
+      q: 'На каких телефонах работает?',
+      a: 'На Android и iPhone. На Android аят сам ставится на фон экрана блокировки и меняется каждый час. iPhone не разрешает приложениям менять обои: там аят показывает виджет экрана блокировки, он обновляется сам каждый час.',
+    },
     {
       q: 'Нужен ли интернет?',
       a: 'При первом входе — да. Затем чтение Корана, поиск, сохранённые аяты, экран блокировки и напоминания работают без интернета. Для ИИ-помощника и проверки чтения интернет нужен.',
@@ -387,12 +397,12 @@ const en: Dict = {
   meta: {
     title: 'Noorain — an ayah on your lock screen every hour',
     description:
-      'Noorain is a Quran companion: a new ayah on your lock screen every hour, an AI assistant that cites its sources, recitation checking and the Quran offline. For Android, coming soon to Google Play.',
+      'Noorain is a Quran companion: a new ayah on your lock screen every hour, an AI assistant that cites its sources, recitation checking and the Quran offline. For Android and iPhone, coming soon to Google Play and the App Store.',
   },
   skip: 'Skip to content',
   nav: { telegram: 'Telegram', language: 'Language', home: 'Home', sections: 'Sections', more: 'More', faq: 'Questions', features: 'Features' },
   cta: 'Join the Telegram channel',
-  note: 'For Android. Coming soon to Google Play.',
+  note: 'For Android and iPhone. Coming soon to Google Play and the App Store.',
   hero: {
     title: 'The Quran beside you, every day.',
     lede: 'Ayahs on your lock screen, answers with sources and a recitation check.',
@@ -423,10 +433,12 @@ const en: Dict = {
       'A new ayah every hour, even offline',
       'Arabic, translation and reference at a glance',
       'You choose the wallpaper and the font',
-      'On the home screen too, if you like',
+      'On Android it becomes the wallpaper; on iPhone it is a lock screen widget',
     ],
     captions: ['Lock screen · sample, try another wallpaper or ayah'],
     another: 'Another ayah',
+    platformLabel: 'Phone',
+    iphoneCaption: 'iPhone lock screen · the Noorain widget, sample',
     wallLabel: 'Wallpaper',
     walls: ['Dawn', 'Mountains', 'Night'],
   },
@@ -486,7 +498,10 @@ const en: Dict = {
   },
   faqTitle: 'Straight answers',
   faq: [
-    { q: 'Which phones does it run on?', a: 'Android phones. There is no iPhone version yet.' },
+    {
+      q: 'Which phones does it run on?',
+      a: 'Android and iPhone. On Android the ayah goes onto the lock screen wallpaper and changes every hour. iPhone does not let apps change the wallpaper, so there the ayah is a lock screen widget that updates itself every hour.',
+    },
     {
       q: 'Do I need internet?',
       a: 'For the first sign-in, yes. After that, reading, search, saved ayahs, the lock screen and reminders work offline. The AI assistant and recitation checking need internet.',
@@ -546,7 +561,7 @@ const en: Dict = {
 /* ---------- Uzbek Latin → Cyrillic ---------- */
 
 // Names and handles that stay as written in Cyrillic text.
-const KEEP = ['Noorain', 'Telegram', 'Google Play', 'Google', 'Gemini', 'Amazon Web Services', 'AWS', 'Cloudflare', 'Resend', 'Android', 'iPhone', 'QuranEnc', 'HTTPS', 'AI', 'IP', 'cookie', 'noorain.uz', '@noorain_uz', 'Email', 'email']
+const KEEP = ['Noorain', 'Telegram', 'Google Play', 'App Store', 'Google', 'Gemini', 'Amazon Web Services', 'AWS', 'Cloudflare', 'Resend', 'Android', 'iPhone', 'QuranEnc', 'HTTPS', 'AI', 'IP', 'cookie', 'noorain.uz', '@noorain_uz', 'Email', 'email']
 
 const SINGLE: Record<string, string> = {
   a: 'а', b: 'б', d: 'д', e: 'е', f: 'ф', g: 'г', h: 'ҳ', i: 'и', j: 'ж', k: 'к', l: 'л', m: 'м',

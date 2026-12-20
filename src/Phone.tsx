@@ -71,8 +71,17 @@ export type Wall = 'dawn' | 'morning' | 'night'
 export const WALLS: Wall[] = ['dawn', 'morning', 'night']
 export const LOCK_AYAHS = ['94:5', '2:152', '13:28', '2:153']
 
-/** The app's lock-screen renderer: wallpaper, shade, date, clock, Arabic, gold rule, translation, reference. */
-export function LockScreen({ lang, wall, ayahKey, date, time, eager, sizes = SIZES.tile }: { lang: Lang; wall: Wall; ayahKey: string; date: string; time: string; eager?: boolean; sizes?: string }) {
+export type Platform = 'android' | 'iphone'
+
+/** "SHARH" -> "Sharh", as the iPhone widget writes the surah (shortReference). */
+const titleCase = (s: string) => s.charAt(0) + s.slice(1).toLowerCase()
+
+/**
+ * The app's lock-screen renderer: wallpaper, shade, date, clock, Arabic, gold rule, translation, reference.
+ * On iPhone an app cannot change the wallpaper, so the ayah is the app's lock screen widget under the clock
+ * (NoorainWidget, accessoryRectangular): a mark and the reference, then two lines of the translation.
+ */
+export function LockScreen({ lang, wall, ayahKey, date, time, eager, sizes = SIZES.tile, platform = 'android' }: { lang: Lang; wall: Wall; ayahKey: string; date: string; time: string; eager?: boolean; sizes?: string; platform?: Platform }) {
   const a = ayah(lang, ayahKey)
   // A new wallpaper fades in over the one it replaces.
   const shown = useRef(wall)
@@ -84,7 +93,7 @@ export function LockScreen({ lang, wall, ayahKey, date, time, eager, sizes = SIZ
     }
   }, [wall])
   return (
-    <div className="lock">
+    <div className={platform === 'iphone' ? 'lock lock-iphone' : 'lock'}>
       {under && <img className="lock-wall" src={`/img/wall-${under}.webp`} srcSet={srcSet(`/img/wall-${under}.webp`, 600)} sizes={sizes} alt="" decoding="async" />}
       <img
         key={wall}
@@ -100,18 +109,44 @@ export function LockScreen({ lang, wall, ayahKey, date, time, eager, sizes = SIZ
       <div className="lock-shade" />
       <div className="lock-date">{date}</div>
       <div className="clock">{time}</div>
-      <div className="lock-verse" key={ayahKey}>
-        <p className="lock-ar" lang="ar" dir="rtl">
-          {a.ar}
-        </p>
-        <div className="lock-rule" aria-hidden="true">
-          <span />
-          <Star className="lock-star" />
-          <span />
+      {platform === 'iphone' ? (
+        <div className="lock-widget" key={ayahKey}>
+          <p className="lock-widget-ref">
+            <Star className="lock-widget-mark" />
+            {titleCase(a.ref.split(' · ')[0])} {ayahKey}
+          </p>
+          <p className="lock-widget-tr">{a.tr}</p>
         </div>
-        <p className="lock-tr">{a.tr}</p>
-        <p className="lock-ref">{a.ref}</p>
-      </div>
+      ) : (
+        <div className="lock-verse" key={ayahKey}>
+          <p className="lock-ar" lang="ar" dir="rtl">
+            {a.ar}
+          </p>
+          <div className="lock-rule" aria-hidden="true">
+            <span />
+            <Star className="lock-star" />
+            <span />
+          </div>
+          <p className="lock-tr">{a.tr}</p>
+          <p className="lock-ref">{a.ref}</p>
+        </div>
+      )}
+      {platform === 'iphone' && (
+        <div className="lock-quick" aria-hidden="true">
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path d="M8 3h8v3l-2 4v10a2 2 0 0 1-4 0V10L8 6z" />
+              <path d="M12 13v2" />
+            </svg>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24">
+              <path d="M4 8h3l2-2.5h6L17 8h3v11H4z" />
+              <circle cx="12" cy="13" r="3.5" />
+            </svg>
+          </span>
+        </div>
+      )}
     </div>
   )
 }
