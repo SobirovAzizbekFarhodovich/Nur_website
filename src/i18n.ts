@@ -26,6 +26,7 @@ export type Dict = {
   hero: { title: string; lede: string; lightsLabel: string; features: string }
   highlights: { title: string; prev: string; next: string; play: string; pause: string; go: string }
   facts: { n: string; label: string }[]
+  day: { eyebrow: string; title: string; steps: { time: string; name: string; line: string }[] }
   manifest: { lines: string[] }
   trust: { title: string; items: { title: string; body: string }[] }
   lights: Light[]
@@ -197,6 +198,16 @@ const uz: Dict = {
     tab: 'Vidjetlar',
   },
   daysShot: { month: 'Dekabr 2026', count: '15 kun', week: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], pause: 'Tanaffus · 10–11', pauseNote: "Eslatmalar to'xtadi, kunlar uzilmadi", goal: 'Bugun · 3 / 5 oyat', goalNote: "Kunlik maqsad" },
+  day: {
+    eyebrow: "Kun bo'yi",
+    title: 'Har soatda — yangi oyat.',
+    steps: [
+      { time: '06:00', name: 'Tong', line: 'Telefonni birinchi olganingizda ekranda oyat turadi.' },
+      { time: '10:00', name: 'Ish orasida', line: "Ekranga har qaraganingizda — bir oyat va uning ma'nosi." },
+      { time: '15:00', name: "Kun o'rtasi", line: "Arabcha matn, o'zbekcha tarjima va manba bir qarashda." },
+      { time: '21:00', name: 'Kechqurun', line: "Kun oyat bilan yakunlanadi. Ertalab yana yangisi." },
+    ],
+  },
   close: {
     title: "Noorain chiqqanda birinchilardan bo'ling",
     body: "Chiqqan kunini birinchi bo'lib Telegram kanalimizda e'lon qilamiz.",
@@ -394,6 +405,16 @@ const ru: Dict = {
     tab: 'Виджеты',
   },
   daysShot: { month: 'Декабрь 2026', count: '15 дней', week: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], pause: 'Перерыв · 10–11', pauseNote: 'Напоминания молчали, дни не прервались', goal: 'Сегодня · 3 / 5 аятов', goalNote: 'Цель на день' },
+  day: {
+    eyebrow: 'Весь день',
+    title: 'Каждый час — новый аят.',
+    steps: [
+      { time: '06:00', name: 'Утро', line: 'Когда вы впервые берёте телефон, на экране уже аят.' },
+      { time: '10:00', name: 'Между делами', line: 'Каждый взгляд на экран — аят и его смысл.' },
+      { time: '15:00', name: 'Середина дня', line: 'Арабский текст, перевод и источник с одного взгляда.' },
+      { time: '21:00', name: 'Вечер', line: 'День заканчивается аятом. Утром будет новый.' },
+    ],
+  },
   close: {
     title: 'Будьте среди первых, когда выйдет Noorain',
     body: 'О дне выхода мы первыми сообщим в нашем Telegram-канале.',
@@ -591,6 +612,16 @@ const en: Dict = {
     tab: 'Widgets',
   },
   daysShot: { month: 'December 2026', count: '15 days', week: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], pause: 'Break · 10–11', pauseNote: 'Reminders paused, the days kept', goal: 'Today · 3 / 5 ayahs', goalNote: 'Daily goal' },
+  day: {
+    eyebrow: 'All day',
+    title: 'Every hour, a new ayah.',
+    steps: [
+      { time: '06:00', name: 'Morning', line: 'The first time you pick up your phone, an ayah is waiting.' },
+      { time: '10:00', name: 'Between tasks', line: 'Every glance at the screen: an ayah and its meaning.' },
+      { time: '15:00', name: 'Midday', line: 'Arabic, translation and source at a glance.' },
+      { time: '21:00', name: 'Evening', line: 'The day ends with an ayah. A new one comes in the morning.' },
+    ],
+  },
   close: {
     title: 'Be among the first when Noorain launches',
     body: 'Our Telegram channel will be the first to announce the day it is out.',

@@ -1,4 +1,4 @@
-import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { DICTS, LANGS, TELEGRAM_URL, type Dict, type Lang, type LightId, ayah, useLang } from './i18n'
 import { LEGAL, LEGAL_IDS, type LegalId } from './legal'
 import { CONTACT_EMAIL } from './contact'
@@ -156,6 +156,7 @@ function Landing({ lang, setLang, dict }: { lang: Lang; setLang: (l: Lang) => vo
         <Hero dict={dict} lang={lang} time={time} date={date} />
         <Manifest dict={dict} lang={lang} />
         <Facts dict={dict} />
+        <DayScene dict={dict} lang={lang} date={date} />
         <AiTile dict={dict} time={time} chat={chat} ask={ask} />
         <LockTile dict={dict} lang={lang} time={time} date={date} />
         <WidgetTile dict={dict} lang={lang} time={time} />
@@ -444,6 +445,73 @@ function Points({ items }: { items: string[] }) {
         </li>
       ))}
     </ul>
+  )
+}
+
+/**
+ * The day on one lock screen, Apple's pinned scene: the phone stays on screen while the page scrolls past it,
+ * and the clock walks from dawn to night, the wallpaper and the ayah turning over with each step.
+ * Native scrolling drives it (no scroll capture); each step is plain text in the page as well.
+ */
+const DAY_WALLS: Wall[] = ['dawn', 'morning', 'morning', 'night']
+function DayScene({ dict, lang, date }: { dict: Dict; lang: Lang; date: string }) {
+  const box = useRef<HTMLElement | null>(null)
+  const [step, setStep] = useState(0)
+  const [progress, setProgress] = useState(0)
+  const steps = dict.day.steps
+  useEffect(() => {
+    let raf = 0
+    const measure = () => {
+      raf = 0
+      const el = box.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const run = r.height - innerHeight
+      const p = run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0
+      setProgress(p)
+      setStep(Math.min(steps.length - 1, Math.floor(p * steps.length)))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure)
+    }
+    measure()
+    addEventListener('scroll', onScroll, { passive: true })
+    addEventListener('resize', onScroll)
+    return () => {
+      removeEventListener('scroll', onScroll)
+      removeEventListener('resize', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [steps.length])
+  const s = steps[step]
+  return (
+    <section className="day" ref={box} aria-labelledby="day-h" style={{ '--steps': steps.length } as CSSProperties}>
+      <div className="day-sticky">
+        <div className="day-copy">
+          <p className="eyebrow">{dict.day.eyebrow}</p>
+          <h2 id="day-h">{dict.day.title}</h2>
+          <ol className="day-steps">
+            {steps.map((x, i) => (
+              <li key={x.time} className={i === step ? 'on' : i < step ? 'past' : undefined} aria-current={i === step ? 'step' : undefined}>
+                <span className="day-time">{x.time}</span>
+                <span className="day-text">
+                  <strong>{x.name}</strong>
+                  <span>{x.line}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div className="day-bar" aria-hidden="true">
+            <i style={{ transform: `scaleX(${progress})` }} />
+          </div>
+        </div>
+        <div className="day-phone">
+          <Device>
+            <LockScreen lang={lang} wall={DAY_WALLS[step]} ayahKey={LOCK_AYAHS[step]} date={date} time={s.time} sizes={SIZES.tile} />
+          </Device>
+        </div>
+      </div>
+    </section>
   )
 }
 
