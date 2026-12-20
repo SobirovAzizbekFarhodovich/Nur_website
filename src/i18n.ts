@@ -24,15 +24,16 @@ export type Dict = {
   cta: string
   note: string
   hero: { title: string; lede: string; lightsLabel: string; features: string }
-  highlights: { title: string; prev: string; next: string }
+  highlights: { title: string; prev: string; next: string; play: string; pause: string; go: string }
+  facts: { n: string; label: string }[]
   manifest: { lines: string[] }
   trust: { title: string; items: { title: string; body: string }[] }
   lights: Light[]
-  lock: Feature & { another: string; wallLabel: string; walls: string[]; platformLabel: string; iphoneCaption: string }
+  lock: Feature & { another: string; wallLabel: string; walls: string[]; platformLabel: string; eyebrow: string; iphoneCaption: string }
   ai: Feature & { tryTitle: string }
   recite: Feature
   more: { title: string; lede: string; items: Extra[] }
-  widgets: Feature & { readToday: string; recite: string; iphone: string }
+  widgets: Feature & { readToday: string; recite: string; iphone: string; tab: string }
   daysShot: { month: string; count: string; week: string[]; pause: string; pauseNote: string; goal: string; goalNote: string }
   close: { title: string; body: string }
   faqTitle: string
@@ -81,7 +82,12 @@ const uz: Dict = {
     lightsLabel: 'Asosiy imkoniyatlar',
     features: "Imkoniyatlarni ko'rish",
   },
-  highlights: { title: 'Yana nimalar bor.', prev: 'Oldingi', next: 'Keyingi' },
+  highlights: { title: 'Yana nimalar bor.', prev: 'Oldingi', next: 'Keyingi', play: "Aylantirishni davom ettirish", pause: "Aylantirishni to'xtatish", go: 'Karta' },
+  facts: [
+    { n: '114', label: 'sura, har biri tarjimasi bilan' },
+    { n: '3', label: "til: o'zbek (lotin va kirill), rus va ingliz" },
+    { n: '24', label: 'oyat kuniga: har soatda yangisi' },
+  ],
   manifest: {
     lines: ['Telefonni olasiz — oyat sizni kutib turibdi.', 'Savol berasiz — javob manbasi bilan keladi.', "O'qiysiz — har bir so'zingiz eshitiladi."],
   },
@@ -110,6 +116,7 @@ const uz: Dict = {
     captions: ["Qulf ekrani · namuna, fon va oyatni almashtirib ko'ring"],
     another: 'Boshqa oyat',
     platformLabel: 'Telefon',
+    eyebrow: 'Qulf ekrani',
     iphoneCaption: 'iPhone qulf ekrani · Noorain vidjeti, namuna',
     wallLabel: 'Fon',
     walls: ['Tong', "Tog'", 'Tun'],
@@ -187,6 +194,7 @@ const uz: Dict = {
     readToday: "Bugun o'qildi",
     recite: 'Tilovatni boshlash',
     iphone: "iPhone'da ham bor: bosh ekran va qulf ekrani vidjetlari.",
+    tab: 'Vidjetlar',
   },
   daysShot: { month: 'Dekabr 2026', count: '15 kun', week: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], pause: 'Tanaffus · 10–11', pauseNote: "Eslatmalar to'xtadi, kunlar uzilmadi", goal: 'Bugun · 3 / 5 oyat', goalNote: "Kunlik maqsad" },
   close: {
@@ -271,7 +279,12 @@ const ru: Dict = {
     lightsLabel: 'Главные возможности',
     features: 'Посмотреть возможности',
   },
-  highlights: { title: 'И это ещё не всё.', prev: 'Назад', next: 'Вперёд' },
+  highlights: { title: 'И это ещё не всё.', prev: 'Назад', next: 'Вперёд', play: 'Продолжить прокрутку', pause: 'Остановить прокрутку', go: 'Карточка' },
+  facts: [
+    { n: '114', label: 'сур, каждая с переводом' },
+    { n: '3', label: 'языка: узбекский (латиница и кириллица), русский и английский' },
+    { n: '24', label: 'аята в день: каждый час новый' },
+  ],
   manifest: {
     lines: ['Берёте телефон — вас уже ждёт аят.', 'Задаёте вопрос — ответ приходит с источником.', 'Читаете — каждое ваше слово услышано.'],
   },
@@ -300,6 +313,7 @@ const ru: Dict = {
     captions: ['Экран блокировки · пример, смените фон и аят'],
     another: 'Другой аят',
     platformLabel: 'Телефон',
+    eyebrow: 'Экран блокировки',
     iphoneCaption: 'Экран блокировки iPhone · виджет Noorain, пример',
     wallLabel: 'Фон',
     walls: ['Рассвет', 'Горы', 'Ночь'],
@@ -377,6 +391,7 @@ const ru: Dict = {
     readToday: 'Сегодня прочитано',
     recite: 'Начать чтение',
     iphone: 'На iPhone тоже есть: виджеты главного экрана и экрана блокировки.',
+    tab: 'Виджеты',
   },
   daysShot: { month: 'Декабрь 2026', count: '15 дней', week: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], pause: 'Перерыв · 10–11', pauseNote: 'Напоминания молчали, дни не прервались', goal: 'Сегодня · 3 / 5 аятов', goalNote: 'Цель на день' },
   close: {
@@ -461,7 +476,12 @@ const en: Dict = {
     lightsLabel: 'Main features',
     features: 'See what it does',
   },
-  highlights: { title: 'And there’s more.', prev: 'Previous', next: 'Next' },
+  highlights: { title: 'And there’s more.', prev: 'Previous', next: 'Next', play: 'Resume the carousel', pause: 'Pause the carousel', go: 'Card' },
+  facts: [
+    { n: '114', label: 'surahs, each with its translation' },
+    { n: '3', label: 'languages: Uzbek (Latin and Cyrillic), Russian and English' },
+    { n: '24', label: 'ayahs a day: a new one every hour' },
+  ],
   manifest: {
     lines: ['Pick up your phone — an ayah is waiting.', 'Ask a question — the answer comes with its source.', 'Recite — every word is heard.'],
   },
@@ -490,6 +510,7 @@ const en: Dict = {
     captions: ['Lock screen · sample, try another wallpaper or ayah'],
     another: 'Another ayah',
     platformLabel: 'Phone',
+    eyebrow: 'Lock screen',
     iphoneCaption: 'iPhone lock screen · the Noorain widget, sample',
     wallLabel: 'Wallpaper',
     walls: ['Dawn', 'Mountains', 'Night'],
@@ -567,6 +588,7 @@ const en: Dict = {
     readToday: 'Read today',
     recite: 'Start reciting',
     iphone: 'On iPhone too: home screen and lock screen widgets.',
+    tab: 'Widgets',
   },
   daysShot: { month: 'December 2026', count: '15 days', week: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], pause: 'Break · 10–11', pauseNote: 'Reminders paused, the days kept', goal: 'Today · 3 / 5 ayahs', goalNote: 'Daily goal' },
   close: {

@@ -4,7 +4,7 @@ import { LEGAL, LEGAL_IDS, type LegalId } from './legal'
 import { CONTACT_EMAIL } from './contact'
 import { type Page, parsePath, pathFor } from './routes'
 import { applyHead, headFor } from './seo'
-import { AppShot, DaysScreen, Device, HomeScreen, LOCK_AYAHS, LockScreen, type Platform, ReaderScreen, RecitationDemo, SIZES, WALLS, type Wall, hhmm, lockDate, useClock, useReading } from './Phone'
+import { AppShot, DaysScreen, WidgetZoom, Device, HomeScreen, LOCK_AYAHS, LockScreen, type Platform, ReaderScreen, RecitationDemo, SIZES, WALLS, type Wall, hhmm, lockDate, useClock, useReading } from './Phone'
 import { AskBox, LiveChat, useAsk } from './Ask'
 import { ArrowDown, ArrowLeft, IconMic, IconRefresh, IconSparkles, IconWallpaper, Star, TelegramIcon } from './icons'
 
@@ -155,6 +155,7 @@ function Landing({ lang, setLang, dict }: { lang: Lang; setLang: (l: Lang) => vo
       <main id="main">
         <Hero dict={dict} lang={lang} time={time} date={date} />
         <Manifest dict={dict} lang={lang} />
+        <Facts dict={dict} />
         <AiTile dict={dict} time={time} chat={chat} ask={ask} />
         <LockTile dict={dict} lang={lang} time={time} date={date} />
         <WidgetTile dict={dict} lang={lang} time={time} />
@@ -321,7 +322,11 @@ type Card = { key: string; title: string; line: string; tone: string; screen: Re
 
 function Highlights({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: string; date: string }) {
   const track = useRef<HTMLUListElement | null>(null)
-  const [edge, setEdge] = useState<'start' | 'mid' | 'end'>('start')
+  const [active, setActive] = useState(0)
+  // Apple's highlights gallery: it turns over by itself while on screen, a pill of dots shows where it is
+  // and how long until the next card, and a button pauses it. Any touch, drag or key hands it to the visitor.
+  const [playing, setPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [box, seen] = useSeen<HTMLElement>(0.5)
   const m = dict.more.items
   // The three main features have their own sections; the cards hold everything else.
   const cards: Card[] = [
@@ -345,28 +350,42 @@ function Highlights({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: 
     },
   ]
 
+  const cardsOf = () => Array.from(track.current?.querySelectorAll<HTMLElement>('.hl-card') ?? [])
   const onScroll = () => {
     const el = track.current
     if (!el) return
-    const max = el.scrollWidth - el.clientWidth
-    setEdge(el.scrollLeft < 8 ? 'start' : el.scrollLeft > max - 8 ? 'end' : 'mid')
+    const all = cardsOf()
+    const start = all[0]?.offsetLeft ?? 0
+    // The last cards can never reach the start edge: at the end of the track the last card is the one shown.
+    const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 8
+    let i = 0
+    all.forEach((c, n) => {
+      if (c.offsetLeft - start <= el.scrollLeft + 24) i = n
+    })
+    setActive(atEnd ? all.length - 1 : i)
   }
-  const page = (d: number) => {
+  const go = (i: number) => {
     const el = track.current
-    if (!el) return
-    const card = el.querySelector<HTMLElement>('.hl-card')
-    const step = card ? card.offsetWidth + 20 : el.clientWidth * 0.8
+    const c = cardsOf()[i]
+    if (!el || !c) return
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    el.scrollBy({ left: d * step, behavior: reduce ? 'auto' : 'smooth' })
+    el.scrollTo({ left: c.offsetLeft - (cardsOf()[0]?.offsetLeft ?? 0), behavior: reduce ? 'auto' : 'smooth' })
   }
+  // biome-ignore lint/correctness/useExhaustiveDependencies: go only reads refs; the timer restarts on each card.
+  useEffect(() => {
+    if (!playing || !seen) return
+    const t = window.setTimeout(() => go((active + 1) % cards.length), 5000)
+    return () => clearTimeout(t)
+  }, [playing, seen, active, cards.length])
+  const stop = () => setPlaying(false)
 
   return (
-    <section id="imkoniyatlar" className="hl" aria-labelledby="hl-h">
+    <section id="imkoniyatlar" className="hl" aria-labelledby="hl-h" ref={box}>
       <h2 id="hl-h" className="section-title">
         {dict.highlights.title}
       </h2>
       {/* Focusable so keyboard users can scroll it with the arrow keys (it has no other focusable content). */}
-      <ul className="hl-track" ref={track} onScroll={onScroll} tabIndex={0} aria-labelledby="hl-h">
+      <ul className="hl-track" ref={track} onScroll={onScroll} onPointerDown={stop} onWheel={(e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && stop()} onKeyDown={stop} tabIndex={0} aria-labelledby="hl-h">
         {cards.map((c) => (
           <li key={c.key} className={`hl-card hl-${c.tone}`}>
             <div className="hl-text">
@@ -380,11 +399,33 @@ function Highlights({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: 
         ))}
       </ul>
       <div className="hl-nav">
-        <button type="button" className="round" aria-label={dict.highlights.prev} disabled={edge === 'start'} onClick={() => page(-1)}>
-          <ArrowLeft className="ic" />
-        </button>
-        <button type="button" className="round" aria-label={dict.highlights.next} disabled={edge === 'end'} onClick={() => page(1)}>
-          <ArrowLeft className="ic flip" />
+        <div className="hl-dots">
+          {cards.map((c, i) => (
+            <button
+              key={c.key}
+              type="button"
+              aria-label={`${dict.highlights.go} ${i + 1} / ${cards.length}: ${c.title}`}
+              aria-current={i === active ? 'true' : undefined}
+              className={i === active ? (playing && seen ? 'on run' : 'on') : undefined}
+              onClick={() => {
+                stop()
+                go(i)
+              }}
+            >
+              <i />
+            </button>
+          ))}
+        </div>
+        <button type="button" className="round hl-play" aria-label={playing ? dict.highlights.pause : dict.highlights.play} onClick={() => setPlaying(!playing)}>
+          {playing ? (
+            <svg viewBox="0 0 24 24" className="ic" aria-hidden="true">
+              <path d="M8 5v14M16 5v14" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" className="ic ic-fill" aria-hidden="true">
+              <path d="M8 5.5v13l10.5-6.5z" />
+            </svg>
+          )}
         </button>
       </div>
     </section>
@@ -406,9 +447,27 @@ function Points({ items }: { items: string[] }) {
   )
 }
 
-function DeepHead({ id, title, lede }: { id: string; title: string; lede: string }) {
+/** Three plain facts in large type, as Apple sets its numbers; every one is true of the app today. */
+function Facts({ dict }: { dict: Dict }) {
+  return (
+    <section className="facts" aria-label={dict.hero.lightsLabel}>
+      <ul>
+        {dict.facts.map((f) => (
+          <li key={f.n}>
+            <strong>{f.n}</strong>
+            <span>{f.label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** An Apple-style section head: a small eyebrow naming the feature over the large title. */
+function DeepHead({ id, title, lede, eyebrow }: { id: string; title: string; lede: string; eyebrow: string }) {
   return (
     <div className="deep-head">
+      <p className="eyebrow">{eyebrow}</p>
       <h2 id={id}>{title}</h2>
       <p className="lede">{lede}</p>
     </div>
@@ -418,7 +477,7 @@ function DeepHead({ id, title, lede }: { id: string; title: string; lede: string
 function AiTile({ dict, time, chat, ask }: { dict: Dict; time: string; chat: ReturnType<typeof useAsk>['state']; ask: (q: string) => void }) {
   return (
     <section id="yordamchi" className="deep" aria-labelledby="yordamchi-h">
-      <DeepHead id="yordamchi-h" title={dict.ai.title} lede={dict.ai.lede} />
+      <DeepHead id="yordamchi-h" eyebrow={lightOf(dict, 'ai').tab} title={dict.ai.title} lede={dict.ai.lede} />
       <div className="tile tile-split">
         <div className="tile-text">
           <Points items={dict.ai.points} />
@@ -452,12 +511,17 @@ function LockTile({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: st
   }, [auto, seen, k])
   return (
     <section id="oyat" className="deep" aria-labelledby="oyat-h">
-      <DeepHead id="oyat-h" title={dict.lock.title} lede={dict.lock.lede} />
+      <DeepHead id="oyat-h" eyebrow={dict.lock.eyebrow} title={dict.lock.title} lede={dict.lock.lede} />
       <div className="tile tile-dark" ref={ref}>
         <figure className="tile-media">
-          <Device>
-            <LockScreen lang={lang} wall={wall} ayahKey={LOCK_AYAHS[k]} date={date} time={time} platform={platform} />
-          </Device>
+          <div className="lock-stage">
+            <Device>
+              <LockScreen lang={lang} wall={wall} ayahKey={LOCK_AYAHS[k]} date={date} time={time} platform={platform} />
+            </Device>
+            {/* The iPhone widget is small on the phone, as it is on a real lock screen: it is shown again,
+                large and whole, as Apple shows a detail. The phone keeps the true size. */}
+            {platform === 'iphone' && <WidgetZoom lang={lang} ayahKey={LOCK_AYAHS[k]} />}
+          </div>
           <div className="seg" role="radiogroup" aria-label={dict.lock.platformLabel}>
             {(['android', 'iphone'] as const).map((p) => (
               <button
@@ -527,7 +591,7 @@ function WidgetTile({ dict, lang, time }: { dict: Dict; lang: Lang; time: string
   const [ref, seen] = useSeen<HTMLDivElement>(0.35)
   return (
     <section id="vidjetlar" className="deep" aria-labelledby="vidjetlar-h">
-      <DeepHead id="vidjetlar-h" title={dict.widgets.title} lede={dict.widgets.lede} />
+      <DeepHead id="vidjetlar-h" eyebrow={dict.widgets.tab} title={dict.widgets.title} lede={dict.widgets.lede} />
       <div className="tile tile-split tile-widgets">
         <div className="tile-text">
           <Points items={dict.widgets.points} />
@@ -551,7 +615,7 @@ function ReciteTile({ dict, time }: { dict: Dict; time: string }) {
   const read = useReading(seen)
   return (
     <section id="tilovat" className="deep" aria-labelledby="tilovat-h">
-      <DeepHead id="tilovat-h" title={dict.recite.title} lede={dict.recite.lede} />
+      <DeepHead id="tilovat-h" eyebrow={lightOf(dict, 'recite').tab} title={dict.recite.title} lede={dict.recite.lede} />
       <div className="tile tile-split tile-recite">
         <div className="tile-text">
           <Points items={dict.recite.points} />

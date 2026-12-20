@@ -416,3 +416,17 @@ export function ReaderScreen({ lang, time }: { lang: Lang; time: string }) {
     </div>
   )
 }
+
+/** The iPhone lock screen widget enlarged beside the phone, with the whole translation. */
+export function WidgetZoom({ lang, ayahKey }: { lang: Lang; ayahKey: string }) {
+  const a = ayah(lang, ayahKey)
+  return (
+    <div className="lock-zoom" key={ayahKey} aria-hidden="true">
+      <p className="lock-widget-ref">
+        <Star className="lock-widget-mark" />
+        {titleCase(a.ref.split(' · ')[0])} {ayahKey}
+      </p>
+      <p className="lock-zoom-tr">{a.tr}</p>
+    </div>
+  )
+}
