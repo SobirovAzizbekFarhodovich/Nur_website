@@ -32,6 +32,8 @@ export type Dict = {
   ai: Feature & { tryTitle: string }
   recite: Feature
   more: { title: string; lede: string; items: Extra[] }
+  widgets: Feature & { readToday: string; recite: string; iphone: string }
+  daysShot: { month: string; count: string; week: string[]; pause: string; pauseNote: string; goal: string; goalNote: string }
   close: { title: string; body: string }
   faqTitle: string
   faq: Faq[]
@@ -131,7 +133,8 @@ const uz: Dict = {
       "Tushib qolgan va noto'g'ri o'qilgan so'zlarni belgilaydi",
       "Harakat xatolarini alohida ko'rsatadi",
       "Yodlash rejimi: oyat yopiq turadi, to'g'ri o'qigan so'zlaringiz ochilib boradi",
-      "Kunlik maqsad, ketma-ket kunlar va yodlaganlarni o'z vaqtida takrorlash",
+      "Xato deb belgilangan so'zga «To'g'ri o'qigandim» deysiz — u xato sanalmaydi",
+      "Yodlaganlaringiz o'z vaqtida takrorlashga chiqadi",
     ],
     note: 'Ovozingiz faqat tekshirish uchun uzatiladi va yozib olinmaydi; serverda tekshiruv natijasi saqlanadi.',
     captions: ['Ilovadan haqiqiy ekran', 'Tilovat tarixi · haqiqiy ekran'],
@@ -160,8 +163,32 @@ const uz: Dict = {
         body: "Tilovat vaqtini belgilang — ilova o'sha paytda oyat bilan eslatadi.",
         caption: 'Haqiqiy bildirishnoma',
       },
+      {
+        title: 'Kunlarim',
+        body: "Bitta oyat o'qisangiz ham kun saqlanadi. Oy taqvimida o'qigan kunlaringiz ko'rinadi. Safar yoki kasallikda tanaffus olasiz: eslatmalar to'xtaydi, kunlar uzilmaydi.",
+        caption: 'Oy taqvimi va tanaffus',
+      },
+      {
+        title: 'Katta va sodda',
+        body: "Aa tugmasi: arabcha matn va tarjimaning o'lchami alohida, qog'oz, oq yoki tungi fon. Ko'zi charchaganlar va keksalar uchun qulay.",
+        caption: "Aa: katta matn, qog'oz fon",
+      },
     ],
   },
+  widgets: {
+    title: 'Bosh ekranda ham',
+    lede: "Ilovani ochmasdan: soatlik oyatni tinglang, qolgan joyingizdan davom eting yoki bir bosishda tilovatni boshlang.",
+    points: [
+      'Soatlik oyat: arabcha matn, tarjima, tinglash va saqlash tugmalari',
+      "Davom eting: qolgan oyatingiz va «Bugun o'qildi» belgisi",
+      'Tilovat: tekshiruv bir bosishda ochiladi',
+    ],
+    captions: ['Android bosh ekrani · Noorain vidjetlari, namuna'],
+    readToday: "Bugun o'qildi",
+    recite: 'Tilovatni boshlash',
+    iphone: "iPhone'da ham bor: bosh ekran va qulf ekrani vidjetlari.",
+  },
+  daysShot: { month: 'Dekabr 2026', count: '15 kun', week: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], pause: 'Tanaffus · 10–11', pauseNote: "Eslatmalar to'xtadi, kunlar uzilmadi", goal: 'Bugun · 3 / 5 oyat', goalNote: "Kunlik maqsad" },
   close: {
     title: "Noorain chiqqanda birinchilardan bo'ling",
     body: "Chiqqan kunini birinchi bo'lib Telegram kanalimizda e'lon qilamiz.",
@@ -296,7 +323,8 @@ const ru: Dict = {
       'Отмечает пропущенные и неверно прочитанные слова',
       'Отдельно показывает ошибки в огласовках',
       'Режим заучивания: аят скрыт, верно прочитанные слова открываются',
-      'Дневная цель, серия дней и повторение выученного вовремя',
+      'Слово, отмеченное ошибкой, можно оспорить: «Я прочитал верно» — и оно не считается',
+      'Выученное вовремя возвращается на повторение',
     ],
     note: 'Голос передаётся только для проверки и не записывается; на сервере сохраняется результат проверки.',
     captions: ['Настоящий экран приложения', 'История чтения · настоящий экран'],
@@ -325,8 +353,32 @@ const ru: Dict = {
         body: 'Задайте время чтения — приложение напомнит аятом.',
         caption: 'Настоящее уведомление',
       },
+      {
+        title: 'Мои дни',
+        body: 'Даже один прочитанный аят сохраняет день. В календаре месяца видно, когда вы читали. В дороге или в болезни можно взять перерыв: напоминания молчат, дни не прерываются.',
+        caption: 'Календарь месяца и перерыв',
+      },
+      {
+        title: 'Крупно и просто',
+        body: 'Кнопка Aa: размер арабского текста и перевода отдельно, бумажный, белый или ночной фон. Удобно, когда устают глаза.',
+        caption: 'Aa: крупный текст, бумажный фон',
+      },
     ],
   },
+  widgets: {
+    title: 'И на главном экране',
+    lede: 'Не открывая приложение: послушайте аят часа, продолжите с того места, где остановились, или начните чтение одним касанием.',
+    points: [
+      'Аят часа: арабский текст, перевод, кнопки «слушать» и «сохранить»',
+      'Продолжить: ваш аят и отметка «Сегодня прочитано»',
+      'Чтение: проверка открывается одним касанием',
+    ],
+    captions: ['Главный экран Android · виджеты Noorain, пример'],
+    readToday: 'Сегодня прочитано',
+    recite: 'Начать чтение',
+    iphone: 'На iPhone тоже есть: виджеты главного экрана и экрана блокировки.',
+  },
+  daysShot: { month: 'Декабрь 2026', count: '15 дней', week: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], pause: 'Перерыв · 10–11', pauseNote: 'Напоминания молчали, дни не прервались', goal: 'Сегодня · 3 / 5 аятов', goalNote: 'Цель на день' },
   close: {
     title: 'Будьте среди первых, когда выйдет Noorain',
     body: 'О дне выхода мы первыми сообщим в нашем Telegram-канале.',
@@ -461,7 +513,8 @@ const en: Dict = {
       'Marks skipped and misread words',
       'Shows harakat (vowel) mistakes separately',
       'Memorise mode: the ayah stays hidden and opens as you recite it right',
-      'A daily goal, a streak, and reviews when they are due',
+      'Tap a word marked wrong and say «I read it right»: it stops counting',
+      'What you memorised comes back for review when it is due',
     ],
     note: 'Your voice is sent only to be checked and is not recorded; the server keeps the result of the check.',
     captions: ['Real screen from the app', 'Recitation history · real screen'],
@@ -490,8 +543,32 @@ const en: Dict = {
         body: 'Set a time to recite, and the app reminds you with an ayah.',
         caption: 'A real notification',
       },
+      {
+        title: 'My days',
+        body: 'One ayah read keeps the day. The month calendar shows the days you read. Travelling or ill? Take a break: reminders stop and your days do not break.',
+        caption: 'Month calendar and a break',
+      },
+      {
+        title: 'Large and simple',
+        body: 'The Aa button: separate sizes for the Arabic and the translation, and a paper, white or night page. Easy on tired eyes.',
+        caption: 'Aa: large text on paper',
+      },
     ],
   },
+  widgets: {
+    title: 'On the home screen too',
+    lede: 'Without opening the app: listen to the ayah of the hour, carry on where you stopped, or start reciting in one tap.',
+    points: [
+      'Ayah of the hour: Arabic, translation, listen and save buttons',
+      'Continue: your ayah and a «Read today» tick',
+      'Recite: the check opens in one tap',
+    ],
+    captions: ['Android home screen · Noorain widgets, sample'],
+    readToday: 'Read today',
+    recite: 'Start reciting',
+    iphone: 'On iPhone too: home screen and lock screen widgets.',
+  },
+  daysShot: { month: 'December 2026', count: '15 days', week: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], pause: 'Break · 10–11', pauseNote: 'Reminders paused, the days kept', goal: 'Today · 3 / 5 ayahs', goalNote: 'Daily goal' },
   close: {
     title: 'Be among the first when Noorain launches',
     body: 'Our Telegram channel will be the first to announce the day it is out.',

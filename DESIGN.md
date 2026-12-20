@@ -487,3 +487,9 @@ These pages have a Paper ground and App Ink text. A mosque-green band (green →
 - **Don't** use Antique Gold (#C9A646) for text. It measures 2.1:1 on paper.
 
 <!-- Cleanup notes (not part of the system): unused tokens --night-deep, --night-surface, --paper-sunk; the hover green #23705A and the round hover #DCDCE1 are literals rather than tokens; TelegramButton emits a `btn-light` class with no rule; `.statusbar-green` has no rule and falls back to the base; the base `.phone` gold-light rim is overridden in every context where a phone is shown; the legal band's repeating mark watermark predates the star-only ornament rule; the legal list markers (Gold Ink on Paper) measure 4.2:1; the Harakat amber measures 3.3:1 on Paper Raised (mitigated by the dotted underline); the CSS comment "Ask the AI (13:00)" and the -on-sky token names are left over from the hour world. -->
+
+## Added 2026-12-20
+
+- **Home screen widgets tile** (`#vidjetlar`, after the lock screen): the app's three Android widgets drawn in their night colours (`widget_colors.xml`) on a home screen. They pop in one by one (opacity, 92 % scale, 4 px blur → sharp; 0.18 s / 0.32 s stagger) when the tile is in view. The ayah shown is short and whole (94:5): Quran text is never cut to fit.
+- **Two more cards** in "Yana nimalar bor": Kunlarim (month calendar, read days filled, break days hatched with a gold ring, today ringed, a daily goal bar) and Katta va sodda (the Aa reading view on the paper page).
+- **Motion, Apple-like and scroll-driven** (all inside `prefers-reduced-motion: no-preference` and `@supports (animation-timeline)`): tiles open from 93 % scale and rounder corners within their first 280 px; the phone in a tile rises 72 px a little later than its tile; each point arrives soft-to-sharp as it enters; feature headings sharpen from a 5 px blur; the hero copy arrives from a 10 px blur.

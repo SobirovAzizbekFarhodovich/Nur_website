@@ -267,3 +267,152 @@ export function useReading(playing: boolean) {
   }, [playing, still])
   return n
 }
+
+/* ---------------- Home screen with the app's Android widgets (widget_ayah / widget_continue / widget_recite) ---------------- */
+
+/**
+ * The three Android widgets as the app draws them (night colours, 26 dp corners), on a home screen:
+ * the ayah of the hour with listen and save, "continue" with the read-today tick, and recite.
+ * Each widget pops in one after another when the tile comes into view (.hs-in on the parent).
+ */
+export function HomeScreen({ lang, dict, time }: { lang: Lang; dict: Dict; time: string }) {
+  // A short ayah, whole: Quran text is never cut to fit (the app's widget drops the Arabic before it would cut it).
+  const a = ayah(lang, '94:5')
+  const place = ayah(lang, '2:153')
+  return (
+    <div className="hs">
+      <img className="lock-wall" src="/img/wall-morning.webp" srcSet={srcSet('/img/wall-morning.webp', 600)} sizes={SIZES.tile} alt="" loading="lazy" decoding="async" />
+      <div className="hs-shade" />
+      <div className="hs-status">
+        <span>{time}</span>
+      </div>
+      <div className="hs-widgets">
+        <div className="hs-w hs-ayah">
+          <p className="hs-ar" lang="ar" dir="rtl">
+            {a.ar}
+          </p>
+          <p className="hs-tr">{a.tr}</p>
+          <div className="hs-foot">
+            <span className="hs-ref">{titleCase(a.ref.split(' · ')[0])} 94:5</span>
+            <span className="hs-btn">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5.5v13l10.5-6.5z" />
+              </svg>
+            </span>
+            <span className="hs-btn">
+              <svg viewBox="0 0 24 24" className="hs-line">
+                <path d="M7 4h10v16l-5-3.6L7 20z" />
+              </svg>
+            </span>
+          </div>
+        </div>
+        <div className="hs-w hs-continue">
+          <p className="hs-title">
+            <svg viewBox="0 0 24 24" className="hs-check">
+              <path d="M5 12.5l4.2 4.2L19 7" />
+            </svg>
+            {dict.widgets.readToday}
+          </p>
+          <p className="hs-place">
+            {titleCase(place.ref.split(' · ')[0])} 2:153
+          </p>
+        </div>
+        <div className="hs-w hs-recite">
+          <svg viewBox="0 0 24 24" className="hs-mic">
+            <rect x="9" y="3" width="6" height="11" rx="3" />
+            <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
+          </svg>
+          <p className="hs-title">{dict.widgets.recite}</p>
+        </div>
+      </div>
+      <div className="hs-dock" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+    </div>
+  )
+}
+
+/* ---------------- My days: the month calendar and a break (MyDays) ---------------- */
+
+/** December 2026 (it starts on a Tuesday): read days filled, a two-day break hatched, today ringed. Sample data. */
+export function DaysScreen({ dict, time }: { dict: Dict; time: string }) {
+  const d = dict.daysShot
+  const read = new Set([1, 2, 3, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 17, 18])
+  const pause = new Set([10, 11])
+  const today = 19
+  return (
+    <div className="appshot appshot-night days">
+      <StatusBar time={time} tone="night" />
+      <div className="days-body">
+        <div className="days-head">
+          <span className="days-month">{d.month}</span>
+          <span className="days-count">{d.count}</span>
+        </div>
+        <div className="days-grid">
+          {d.week.map((w, i) => (
+            <b key={`w${i}`}>{w}</b>
+          ))}
+          <span />
+          {Array.from({ length: 31 }, (_, i) => i + 1).map((n) => (
+            <span key={n} className={read.has(n) ? 'd-read' : pause.has(n) ? 'd-pause' : n === today ? 'd-today' : n > today ? 'd-later' : ''}>
+              {n}
+            </span>
+          ))}
+        </div>
+        <div className="days-goal">
+          <span className="days-goal-row">
+            <strong>{d.goal}</strong>
+            <small>{d.goalNote}</small>
+          </span>
+          <span className="days-bar">
+            <i />
+          </span>
+        </div>
+        <div className="days-pause">
+          <span className="days-pause-ic">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 6v12M15 6v12" />
+            </svg>
+          </span>
+          <span>
+            <strong>{d.pause}</strong>
+            <small>{d.pauseNote}</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ---------------- The Aa reading view: large Arabic and translation on a paper page ---------------- */
+
+export function ReaderScreen({ lang, time }: { lang: Lang; time: string }) {
+  const a = ayah(lang, '94:5')
+  return (
+    <div className="appshot reader">
+      <StatusBar time={time} tone="green" />
+      <div className="reader-bar">
+        <span className="reader-aa">Aa</span>
+        <span className="reader-papers">
+          <i className="rp-paper" />
+          <i className="rp-white" />
+          <i className="rp-night" />
+        </span>
+      </div>
+      <div className="reader-page">
+        <p className="reader-ar" lang="ar" dir="rtl">
+          {a.ar}
+          {'\u00a0'}
+          <span className="reader-end" aria-hidden="true">
+            ۝٥
+          </span>
+        </p>
+        <p className="reader-tr">{a.tr}</p>
+        <p className="reader-ref">{a.ref}</p>
+      </div>
+    </div>
+  )
+}

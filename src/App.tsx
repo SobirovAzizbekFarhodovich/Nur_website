@@ -4,7 +4,7 @@ import { LEGAL, LEGAL_IDS, type LegalId } from './legal'
 import { CONTACT_EMAIL } from './contact'
 import { type Page, parsePath, pathFor } from './routes'
 import { applyHead, headFor } from './seo'
-import { AppShot, Device, LOCK_AYAHS, LockScreen, type Platform, RecitationDemo, SIZES, WALLS, type Wall, hhmm, lockDate, useClock, useReading } from './Phone'
+import { AppShot, DaysScreen, Device, HomeScreen, LOCK_AYAHS, LockScreen, type Platform, ReaderScreen, RecitationDemo, SIZES, WALLS, type Wall, hhmm, lockDate, useClock, useReading } from './Phone'
 import { AskBox, LiveChat, useAsk } from './Ask'
 import { ArrowDown, ArrowLeft, IconMic, IconRefresh, IconSparkles, IconWallpaper, Star, TelegramIcon } from './icons'
 
@@ -157,6 +157,7 @@ function Landing({ lang, setLang, dict }: { lang: Lang; setLang: (l: Lang) => vo
         <Manifest dict={dict} lang={lang} />
         <AiTile dict={dict} time={time} chat={chat} ask={ask} />
         <LockTile dict={dict} lang={lang} time={time} date={date} />
+        <WidgetTile dict={dict} lang={lang} time={time} />
         <ReciteTile dict={dict} time={time} />
         <Highlights dict={dict} lang={lang} time={time} date={date} />
         <Trust dict={dict} />
@@ -326,7 +327,9 @@ function Highlights({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: 
   const cards: Card[] = [
     { key: 'offline', title: m[0].title, line: m[0].body, tone: 'mist', screen: <AppShot src="/img/app-surahs.webp" time={time} alt="" sizes={SIZES.card} /> },
     { key: 'notes', title: m[1].title, line: m[1].body, tone: 'paper', screen: <AppShot src="/img/app-reader-note.webp" time={time} alt="" sizes={SIZES.card} /> },
+    { key: 'days', title: m[4].title, line: m[4].body, tone: 'night', screen: <DaysScreen dict={dict} time={time} /> },
     { key: 'listen', title: m[2].title, line: m[2].body, tone: 'teal', screen: <AppShot src="/img/app-ayah-menu.webp" time={time} alt="" sizes={SIZES.card} /> },
+    { key: 'reader', title: m[5].title, line: m[5].body, tone: 'paper', screen: <ReaderScreen lang={lang} time={time} /> },
     {
       key: 'remind',
       title: m[3].title,
@@ -514,6 +517,30 @@ function LockTile({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: st
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  )
+}
+
+/** The Android widgets on a home screen; they pop in one by one when the tile is in view. */
+function WidgetTile({ dict, lang, time }: { dict: Dict; lang: Lang; time: string }) {
+  const [ref, seen] = useSeen<HTMLDivElement>(0.35)
+  return (
+    <section id="vidjetlar" className="deep" aria-labelledby="vidjetlar-h">
+      <DeepHead id="vidjetlar-h" title={dict.widgets.title} lede={dict.widgets.lede} />
+      <div className="tile tile-split tile-widgets">
+        <div className="tile-text">
+          <Points items={dict.widgets.points} />
+          <p className="honest">{dict.widgets.iphone}</p>
+        </div>
+        <div className="tile-media" ref={ref}>
+          <figure className={seen ? 'hs-in' : undefined}>
+            <Device>
+              <HomeScreen lang={lang} dict={dict} time={time} />
+            </Device>
+            <figcaption>{dict.widgets.captions[0]}</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   )

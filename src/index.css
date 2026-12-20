@@ -530,6 +530,390 @@ h3 {
   stroke-linejoin: round;
 }
 
+/* Home screen with the app's Android widgets (night colours of widget_colors.xml, 26 dp corners). */
+.hs {
+  position: absolute;
+  inset: 0;
+  color: #f3eedf;
+  text-align: start;
+}
+.hs-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.08) 40%, rgba(0, 0, 0, 0.3) 100%);
+}
+.hs-status {
+  position: absolute;
+  top: 2.2%;
+  left: 7.5cqi;
+  font-size: 4.2cqi;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.hs-widgets {
+  position: absolute;
+  top: 10%;
+  left: 5cqi;
+  right: 5cqi;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4cqi;
+}
+.hs-w {
+  border-radius: 7cqi;
+  background: #0c2c23;
+  box-shadow: 0 2cqi 6cqi -2cqi rgba(0, 0, 0, 0.45);
+}
+.hs-ayah {
+  grid-column: 1 / -1;
+  padding: 4.6cqi 4.6cqi 3.6cqi;
+}
+.hs-ar {
+  font-family: var(--quran);
+  font-size: 6.4cqi;
+  line-height: 2;
+  text-align: right;
+}
+.hs-tr {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 3.7cqi;
+  line-height: 1.35;
+}
+.hs-foot {
+  display: flex;
+  align-items: center;
+  gap: 2.2cqi;
+  margin-top: 2.6cqi;
+}
+.hs-ref {
+  flex: 1;
+  font-size: 3.5cqi;
+  font-weight: 700;
+  color: #e6cc7e;
+}
+.hs-btn {
+  display: grid;
+  place-items: center;
+  width: 10.5cqi;
+  height: 10.5cqi;
+  border-radius: 50%;
+  background: #123a2f;
+}
+.hs-btn svg {
+  width: 4.6cqi;
+  height: 4.6cqi;
+  fill: #e6cc7e;
+}
+.hs-btn .hs-line {
+  fill: none;
+  stroke: #e6cc7e;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.hs-continue,
+.hs-recite {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 23cqi;
+  padding: 3.6cqi 4.4cqi;
+}
+.hs-title {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqi;
+  font-size: 3.9cqi;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.hs-check {
+  flex: none;
+  width: 4.4cqi;
+  height: 4.4cqi;
+  fill: none;
+  stroke: #e6cc7e;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hs-place {
+  margin-top: 1cqi;
+  font-size: 3.4cqi;
+  color: #b7c4bc;
+}
+.hs-recite {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2.4cqi;
+  background: var(--green);
+}
+.hs-mic {
+  flex: none;
+  width: 6.4cqi;
+  height: 6.4cqi;
+  fill: none;
+  stroke: #e6cc7e;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.hs-recite .hs-title {
+  color: #f6f2e8;
+}
+.hs-dock {
+  position: absolute;
+  left: 7cqi;
+  right: 7cqi;
+  bottom: 4.5%;
+  display: flex;
+  justify-content: space-between;
+  padding: 3cqi 4cqi;
+  border-radius: 8cqi;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+}
+.hs-dock span {
+  width: 13cqi;
+  height: 13cqi;
+  border-radius: 4cqi;
+  background: rgba(255, 255, 255, 0.22);
+}
+/* The widgets arrive one by one, as a launcher places them: from 92 % and soft, to their place. */
+@media (prefers-reduced-motion: no-preference) {
+  .tile-widgets .hs-w {
+    opacity: 0;
+    transform: translateY(5cqi) scale(0.92);
+    filter: blur(4px);
+    transition:
+      opacity 0.7s var(--ease-out),
+      transform 0.9s var(--ease-out),
+      filter 0.7s var(--ease-out);
+  }
+  .tile-widgets .hs-in .hs-w {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .tile-widgets .hs-in .hs-continue {
+    transition-delay: 0.18s;
+  }
+  .tile-widgets .hs-in .hs-recite {
+    transition-delay: 0.32s;
+  }
+}
+
+/* My days: the month calendar and a break */
+.days-body {
+  padding: 6cqi 5.5cqi;
+  color: #f3eedf;
+}
+.days-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.days-month {
+  font-family: var(--serif);
+  font-size: 5.6cqi;
+  font-weight: 700;
+}
+.days-count {
+  font-size: 3.6cqi;
+  font-weight: 600;
+  color: #e6cc7e;
+}
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1.6cqi 0;
+  margin-top: 4.4cqi;
+  text-align: center;
+  font-size: 3.3cqi;
+  font-variant-numeric: tabular-nums;
+}
+.days-grid b {
+  font-weight: 600;
+  font-size: 2.9cqi;
+  color: #b7c4bc;
+}
+.days-grid span {
+  display: grid;
+  place-items: center;
+  width: 8.4cqi;
+  height: 8.4cqi;
+  margin: 0 auto;
+  border-radius: 50%;
+  color: #b7c4bc;
+}
+.days-grid .d-read {
+  background: #1c5a47;
+  color: #fff;
+  font-weight: 600;
+}
+.days-grid .d-pause {
+  background: repeating-linear-gradient(135deg, rgba(230, 204, 126, 0.18) 0 0.8cqi, transparent 0.8cqi 1.8cqi);
+  box-shadow: inset 0 0 0 0.3cqi rgba(230, 204, 126, 0.55);
+  color: #f3eedf;
+  font-weight: 600;
+}
+.days-grid .d-today {
+  box-shadow: inset 0 0 0 0.5cqi #e6cc7e;
+  color: #fff;
+}
+.days-grid .d-later {
+  opacity: 0.4;
+}
+.days-goal {
+  margin-top: 6cqi;
+  padding: 4cqi;
+  border-radius: 4cqi;
+  background: #123a2f;
+}
+.days-goal-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.days-goal strong {
+  font-size: 3.8cqi;
+}
+.days-goal small {
+  font-size: 3cqi;
+  color: #b7c4bc;
+}
+.days-bar {
+  display: block;
+  height: 1.6cqi;
+  margin-top: 3cqi;
+  border-radius: 1cqi;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.days-bar i {
+  display: block;
+  width: 60%;
+  height: 100%;
+  border-radius: inherit;
+  background: #e6cc7e;
+}
+.days-pause {
+  display: flex;
+  align-items: center;
+  gap: 3cqi;
+  margin-top: 3cqi;
+  padding: 3.6cqi;
+  border-radius: 4cqi;
+  background: #123a2f;
+}
+.days-pause-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 9cqi;
+  height: 9cqi;
+  border-radius: 50%;
+  background: rgba(230, 204, 126, 0.16);
+}
+.days-pause-ic svg {
+  width: 4.6cqi;
+  height: 4.6cqi;
+  fill: none;
+  stroke: #e6cc7e;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.days-pause strong {
+  display: block;
+  font-size: 3.6cqi;
+}
+.days-pause small {
+  display: block;
+  margin-top: 0.6cqi;
+  font-size: 3cqi;
+  color: #b7c4bc;
+}
+
+/* The Aa reading view: large Arabic and translation on the paper page */
+.reader {
+  display: flex;
+  flex-direction: column;
+  background: #f6f2e8;
+}
+.reader-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3cqi 5.5cqi;
+  background: var(--green);
+}
+.reader-aa {
+  display: grid;
+  place-items: center;
+  width: 10cqi;
+  height: 10cqi;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 4cqi;
+  font-weight: 700;
+}
+.reader-papers {
+  display: flex;
+  gap: 2cqi;
+}
+.reader-papers i {
+  width: 6.4cqi;
+  height: 6.4cqi;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.4cqi rgba(255, 255, 255, 0.5);
+}
+.rp-paper {
+  background: #f6f2e8;
+  outline: 0.5cqi solid #e6cc7e;
+  outline-offset: 0.6cqi;
+}
+.rp-white {
+  background: #fff;
+}
+.rp-night {
+  background: #0d1a16;
+}
+.reader-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6cqi 6cqi 16cqi;
+  color: #1b2620;
+}
+.reader-ar {
+  font-family: var(--quran);
+  font-size: 13cqi;
+  line-height: 2.1;
+  text-align: center;
+}
+.reader-end {
+  color: var(--gold-ink);
+}
+.reader-tr {
+  margin-top: 5cqi;
+  font-size: 7cqi;
+  line-height: 1.4;
+  text-align: center;
+}
+.reader-ref {
+  margin-top: 4cqi;
+  font-size: 3.4cqi;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-align: center;
+  color: var(--gold-ink);
+}
+
 /* Real app screenshot with a drawn status bar */
 .appshot,
 .recite {
@@ -792,6 +1176,7 @@ h3 {
   from {
     opacity: 0;
     transform: translateY(18px);
+    filter: blur(10px);
   }
 }
 /* The ayah arrives last on the lock screen in front, after the phones have opened. */
@@ -1573,9 +1958,28 @@ h3 {
       animation-range: entry 0% cover 26%;
     }
     /* A tile is taller than a phone screen: over "cover 26%" the dark lock tile stayed a washed-out grey box for
-       most of its first screen. Tiles finish rising within the first 240px of scroll instead. */
+       most of its first screen. Tiles open out within the first 280px of scroll instead, as Apple's tiles do:
+       from slightly smaller, more rounded, to full size. */
     .tile {
-      animation-range: entry 0% entry 240px;
+      animation-name: tile-in;
+      animation-range: entry 0% entry 280px;
+    }
+    /* The phone in a tile comes up a little later than its tile, so the screen feels in front of the card. */
+    .tile .phone {
+      animation: phone-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    /* Each point arrives on its own as it reaches the screen: soft, then sharp. */
+    .points li {
+      animation: point-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .deep-head h2 {
+      animation: sharpen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
     }
   }
 }
@@ -1583,6 +1987,31 @@ h3 {
   from {
     opacity: 0.15;
     transform: translateY(48px);
+  }
+}
+@keyframes tile-in {
+  from {
+    opacity: 0.3;
+    transform: scale(0.93);
+    border-radius: 56px;
+  }
+}
+@keyframes phone-up {
+  from {
+    transform: translateY(72px);
+  }
+}
+@keyframes point-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+}
+@keyframes sharpen {
+  from {
+    filter: blur(5px);
+    letter-spacing: 0.01em;
   }
 }
 
