@@ -561,7 +561,7 @@ const en: Dict = {
 /* ---------- Uzbek Latin → Cyrillic ---------- */
 
 // Names and handles that stay as written in Cyrillic text.
-const KEEP = ['Noorain', 'Telegram', 'Google Play', 'App Store', 'Google', 'Gemini', 'Amazon Web Services', 'AWS', 'Cloudflare', 'Resend', 'Android', 'iPhone', 'QuranEnc', 'HTTPS', 'AI', 'IP', 'cookie', 'noorain.uz', '@noorain_uz', 'Email', 'email']
+const KEEP = ['Noorain', 'Telegram', 'Google Play', 'App Store', 'Google', 'Gemini', 'Amazon Web Services', 'AWS', 'Cloudflare', 'Web Analytics', 'Resend', 'Android', 'iPhone', 'QuranEnc', 'HTTPS', 'AI', 'IP', 'cookie', 'noorain.uz', '@noorain_uz', 'Email', 'email']
 
 const SINGLE: Record<string, string> = {
   a: 'а', b: 'б', d: 'д', e: 'е', f: 'ф', g: 'г', h: 'ҳ', i: 'и', j: 'ж', k: 'к', l: 'л', m: 'м',

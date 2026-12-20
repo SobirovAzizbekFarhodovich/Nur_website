@@ -26,7 +26,7 @@ export type LegalId = 'privacy' | 'terms' | 'delete-account'
 export const LEGAL_IDS: LegalId[] = ['privacy', 'terms', 'delete-account']
 /** Last substantive change of each page, for the sitemap. */
 export const LEGAL_UPDATED: Record<LegalId, string> = {
-  privacy: '2026-12-13',
+  privacy: '2026-12-20',
   terms: '2026-12-13',
   'delete-account': '2026-12-13',
 }
@@ -36,7 +36,7 @@ type Docs = Record<LegalId, LegalDoc>
 const uz: Docs = {
   privacy: {
     title: 'Maxfiylik siyosati',
-    updated: 'Oxirgi yangilanish: 2026-yil 13-dekabr',
+    updated: 'Oxirgi yangilanish: 2026-yil 20-dekabr',
     intro:
       "Bu siyosat Noorain Android va iOS ilovalari hamda noorain.uz sayti qaysi ma'lumotlarni oladi, nima uchun, qayerda va qancha muddat saqlaydi hamda ularni qanday o'chirish mumkinligini tushuntiradi. Biz faqat ilova ishlashi uchun kerak bo'lgan ma'lumotni olamiz va uni hech qachon sotmaymiz.",
     sections: [
@@ -53,7 +53,7 @@ const uz: Docs = {
           "Bundan boshqa ovoz yozuvlari faqat Noorain jamoasining o'z sinov hisoblaridan saqlanadi va 30 kundan keyin o'chiriladi. Boshqa foydalanuvchilarning tilovati yozib olinmaydi.",
           "Texnik ma'lumotlar: ilova yoki sayt serverga ulanganda server jurnallariga IP manzilingiz, vaqt, so'ralgan manzil, javob holati va brauzer yoki ilova turi yoziladi. Ular xavfsizlik (masalan, so'rovlar sonini cheklash) va nosozliklarni topish uchun kerak.",
           "Saytdagi «Hoziroq sinab ko'ring» oynasi: yozgan savolingiz javob tayyorlash uchun serverimizga va Google Gemini'ga hech qanday hisob ma'lumotisiz yuboriladi. Kuniga 3 ta savol cheklovi uchun server o'sha kun davomida IP manzil bo'yicha savollar sonini sanaydi.",
-          "Sayt tanlagan tilingizni brauzeringizning lokal xotirasida eslab qoladi. Saytning o'zi cookie fayllarni o'rnatmaydi, unda reklama yoki kuzatuv skriptlari yo'q.",
+          "Sayt tanlagan tilingizni brauzeringizning lokal xotirasida eslab qoladi. Saytning o'zi cookie fayllarni o'rnatmaydi va unda reklama yo'q. Tashriflar sonini bilish uchun Cloudflare Web Analytics ishlatiladi: u cookie o'rnatmaydi, sizni boshqa saytlarda kuzatmaydi va faqat umumiy sonlarni (sahifa ko'rishlar, davlat, qurilma turi, qaysi saytdan kelingani) ko'rsatadi.",
         ],
       },
       {
@@ -67,7 +67,7 @@ const uz: Docs = {
         list: [
           "Google (Gemini): AI javobini tayyorlash uchun savolingiz, suhbatdagi oldingi bir necha xabar, ismingiz va jinsingiz (sizga to'g'ri murojaat qilish uchun), Qur'on o'qish darajangiz (javobni darajangizga moslash uchun) hamda mos manba parchalari Google kompaniyasining Gemini sun'iy intellekt xizmatiga yuboriladi. Email manzilingiz, rasmingiz, tug'ilgan yilingiz va ovozingiz yuborilmaydi. Saytdagi sinov savollari hech qanday shaxsiy ma'lumotsiz yuboriladi.",
           "Amazon Web Services (AWS): serverlarimiz AWS'ning Germaniyadagi (Frankfurt) ma'lumotlar markazida joylashgan.",
-          "Cloudflare: noorain.uz saytini yetkazib beradi va hujumlardan himoya qiladi; buning uchun sayt tashrifchilarining IP manzili va so'rov ma'lumotlarini qayta ishlaydi va himoya uchun zarur cookie fayllarni o'rnatishi mumkin.",
+          "Cloudflare: noorain.uz saytini yetkazib beradi va hujumlardan himoya qiladi; buning uchun sayt tashrifchilarining IP manzili va so'rov ma'lumotlarini qayta ishlaydi va himoya uchun zarur cookie fayllarni o'rnatishi mumkin; Web Analytics orqali tashriflar sonini cookie'siz sanaydi.",
           "Email yuborish xizmati (Resend): sizga xat yuborganimizda (masalan, parolni tiklash uchun) email manzilingiz va xat shu xizmat orqali yetkaziladi.",
         ],
         p: ["Ilovada reklama, reklama kuzatuvchilari va analitika vositalari yo'q. Ma'lumotlaringizni sotmaymiz va reklama uchun ishlatmaymiz."],
@@ -211,7 +211,7 @@ const uz: Docs = {
 const ru: Docs = {
   privacy: {
     title: 'Политика конфиденциальности',
-    updated: 'Последнее обновление: 13 декабря 2026 г.',
+    updated: 'Последнее обновление: 20 декабря 2026 г.',
     intro:
       'Эта политика объясняет, какие данные получают приложения Noorain для Android и iOS и сайт noorain.uz, зачем, где и как долго они хранятся и как их удалить. Мы берём только то, что нужно для работы приложения, и никогда не продаём данные.',
     sections: [
@@ -228,7 +228,7 @@ const ru: Docs = {
           'Помимо этого записи голоса сохраняются только с собственных тестовых аккаунтов команды Noorain и удаляются через 30 дней. Чтение других пользователей не записывается.',
           'Технические данные: когда приложение или сайт обращаются к серверу, в журналы сервера записываются ваш IP-адрес, время, запрошенный адрес, статус ответа и тип браузера или приложения. Это нужно для безопасности (например, чтобы ограничивать число запросов) и поиска неполадок.',
           'Окно «Спросите прямо сейчас» на сайте: ваш вопрос отправляется на наш сервер и в Google Gemini без каких-либо данных аккаунта. Чтобы соблюдать лимит 3 вопроса в день, сервер в течение этого дня считает вопросы по IP-адресу.',
-          'Сайт запоминает выбранный язык в локальном хранилище вашего браузера. Сам сайт не устанавливает cookie, на нём нет рекламных и отслеживающих скриптов.',
+          'Сайт запоминает выбранный язык в локальном хранилище вашего браузера. Сам сайт не устанавливает cookie, рекламы на нём нет. Чтобы знать число посещений, используется Cloudflare Web Analytics: он не ставит cookie, не следит за вами на других сайтах и показывает только общие цифры (просмотры страниц, страна, тип устройства, с какого сайта пришли).',
         ],
       },
       {
@@ -242,7 +242,7 @@ const ru: Docs = {
         list: [
           'Google (Gemini): чтобы подготовить ответ ИИ, ваш вопрос, несколько предыдущих сообщений беседы, имя и пол (чтобы правильно к вам обращаться), уровень чтения Корана (чтобы ответ соответствовал вашему уровню) и подходящие фрагменты источников отправляются в сервис искусственного интеллекта Gemini компании Google. Адрес почты, фото, год рождения и голос не отправляются. Вопросы с сайта отправляются без каких-либо личных данных.',
           'Amazon Web Services (AWS): наши серверы находятся в дата-центре AWS в Германии (Франкфурт).',
-          'Cloudflare: доставляет сайт noorain.uz и защищает его от атак; для этого обрабатывает IP-адреса посетителей и данные запросов и может устанавливать необходимые для защиты cookie.',
+          'Cloudflare: доставляет сайт noorain.uz и защищает его от атак; для этого обрабатывает IP-адреса посетителей и данные запросов и может устанавливать необходимые для защиты cookie; через Web Analytics считает посещения без cookie.',
           'Сервис отправки почты (Resend): когда мы отправляем вам письмо (например, для сброса пароля), ваш адрес и письмо проходят через этот сервис.',
         ],
         p: ['В приложении нет рекламы, рекламных трекеров и инструментов аналитики. Мы не продаём ваши данные и не используем их для рекламы.'],
@@ -385,7 +385,7 @@ const ru: Docs = {
 const en: Docs = {
   privacy: {
     title: 'Privacy policy',
-    updated: 'Last updated: 13 December 2026',
+    updated: 'Last updated: 20 December 2026',
     intro:
       'This policy explains which data the Noorain Android and iOS apps and the noorain.uz website collect, why, where and for how long it is kept, and how to have it deleted. We only take what the app needs to work, and we never sell it.',
     sections: [
@@ -402,7 +402,7 @@ const en: Docs = {
           'Apart from that, voice recordings are kept only from the Noorain team’s own test accounts, and deleted after 30 days. No other user’s recitation is recorded.',
           'Technical data: when the app or the website talks to our server, the server logs record your IP address, the time, the address requested, the response status and the browser or app type. We need them for security (for example, rate limits) and to fix problems.',
           'The website’s “Ask it now” box: your question is sent to our server and to Google Gemini without any account details. To keep the limit of 3 questions a day, the server counts questions per IP address for that day.',
-          'The website remembers the language you pick in your browser’s local storage. The website itself sets no cookies and runs no ad or tracking scripts.',
+          'The website remembers the language you pick in your browser’s local storage. The website itself sets no cookies and shows no ads. To know how many people visit, it uses Cloudflare Web Analytics, which sets no cookies, does not follow you across other sites and reports only totals (page views, country, device type, the site you came from).',
         ],
       },
       {
@@ -416,7 +416,7 @@ const en: Docs = {
         list: [
           "Google (Gemini): to prepare an AI answer, your question, a few earlier messages of the conversation, your name and gender (so the answer addresses you correctly), your Quran reading level (so the answer suits your level) and matching source passages are sent to Google's Gemini artificial-intelligence service. Your email address, photo, year of birth and voice are not sent. Questions from the website are sent without any personal details.",
           'Amazon Web Services (AWS): our servers are in an AWS data centre in Germany (Frankfurt).',
-          'Cloudflare: delivers the noorain.uz website and protects it from attacks. To do so it processes visitors’ IP addresses and request data, and may set cookies needed for that protection.',
+          'Cloudflare: delivers the noorain.uz website and protects it from attacks. To do so it processes visitors’ IP addresses and request data, and may set cookies needed for that protection; through Web Analytics it counts visits without cookies.',
           'Email delivery (Resend): when we email you (for example to reset your password), your email address and the message pass through this service.',
         ],
         p: ['The app has no ads, no ad trackers and no analytics tools. We do not sell your data or use it for advertising.'],
