@@ -86,7 +86,7 @@ const uz: Dict = {
   trust: {
     title: 'Ishonch — eng muhimi.',
     items: [
-      { title: "Manba doim ko'rsatiladi", body: "AI har javobda oyat yoki hadis manbasini ko'rsatadi va fatvo bermaydi." },
+      { title: "Manba doim ko'rsatiladi", body: "AI Qur'on va hadisga tayangan javoblarda manbani ko'rsatadi va fatvo bermaydi." },
       { title: 'Ovoz yozuvi saqlanmaydi', body: "Tilovat faqat tekshirish uchun uzatiladi. Serverda ovoz emas, natija qoladi: eshitilgan matn va xatolar." },
       { title: 'Internetsiz ishlaydi', body: "Qur'on, qidiruv, qulf ekrani va eslatmalar internet bo'lmasa ham ishlaydi." },
     ],
@@ -112,9 +112,9 @@ const uz: Dict = {
   },
   ai: {
     title: 'Savolingizga manbali javob',
-    lede: "Islomiy AI yordamchi Qur'on, hadis va duo manbalariga tayanib javob beradi va har javobda qaysi oyat yoki hadisdan olinganini ko'rsatadi.",
+    lede: "Islomiy AI yordamchi Qur'on, hadis va duo manbalariga tayanib javob beradi va Qur'on va hadisga tayangan javoblarda qaysi oyat yoki hadisdan olinganini ko'rsatadi.",
     points: [
-      'Har javob ostida manba: sura, oyat va tarjimon',
+      "Qur'on va hadisga tayangan javoblar ostida manba: sura, oyat va tarjimon",
       "O'zbek (lotin va kirill), rus va ingliz tilida",
       "Istalgan oyat haqida bir bosishda so'rash mumkin",
     ],
@@ -145,7 +145,7 @@ const uz: Dict = {
       },
       {
         title: 'Tarjimon izohlari',
-        body: 'Shayx Muhammad Sodiq Muhammad Yusuf tarjimasi va izohlari — har oyat ostida, bir bosishda.',
+        body: 'Shayx Muhammad Sodiq Muhammad Yusuf tarjimasi va izohlari — tarjimon izoh qoldirgan joylarda, bir bosishda.',
         caption: 'Fotiha, 1-oyat izohi',
       },
       {
@@ -166,7 +166,7 @@ const uz: Dict = {
   },
   faqTitle: 'Ochiq gap',
   faq: [
-    { q: 'Qaysi telefonlarda ishlaydi?', a: "Android telefonlarda. iPhone uchun versiya hozircha yo'q." },
+    { q: 'Qaysi telefonlarda ishlaydi?', a: "Android telefonlarda. iOS ilovasi hali chiqmagan." },
     {
       q: 'Internet kerakmi?',
       a: "Birinchi kirishda kerak. Keyin Qur'on o'qish, qidiruv, saqlangan oyatlar, qulf ekrani va eslatmalar internetsiz ishlaydi. AI yordamchi va tilovat tekshiruvi uchun internet kerak.",
@@ -193,7 +193,7 @@ const uz: Dict = {
   },
   phone: {
     reciteTitle: 'Tilovat tekshiruvi',
-    reciteSub: 'Noorain AI · tajvid yordamchisi',
+    reciteSub: 'Noorain AI · tilovat yordamchisi',
     sample: 'Namuna',
     listening: 'Tinglanmoqda',
     correct: "To'g'ri",
@@ -246,7 +246,7 @@ const ru: Dict = {
   trust: {
     title: 'Главное — доверие.',
     items: [
-      { title: 'Источник всегда указан', body: 'В каждом ответе ИИ показывает аят или хадис и не выносит фетв.' },
+      { title: 'Источник всегда указан', body: 'В ответах по Корану и хадисам ИИ показывает источник и не выносит фетв.' },
       { title: 'Запись голоса не хранится', body: 'Чтение передаётся только для проверки. На сервере остаётся не голос, а результат: распознанный текст и ошибки.' },
       { title: 'Работает без интернета', body: 'Коран, поиск, экран блокировки и напоминания работают и офлайн.' },
     ],
@@ -272,9 +272,9 @@ const ru: Dict = {
   },
   ai: {
     title: 'Ответ с источниками',
-    lede: 'Исламский ИИ-помощник отвечает на основе Корана, хадисов и сборников дуа и в каждом ответе показывает, из какого аята или хадиса он взят.',
+    lede: 'Исламский ИИ-помощник отвечает на основе Корана, хадисов и сборников дуа и в ответах по Корану и хадисам показывает, из какого аята или хадиса он взят.',
     points: [
-      'Под каждым ответом — источник: сура, аят и переводчик',
+      'В ответах по Корану и хадисам — источник: сура, аят и переводчик',
       'На узбекском (латиница и кириллица), русском и английском',
       'О любом аяте можно спросить в одно касание',
     ],
@@ -305,7 +305,7 @@ const ru: Dict = {
       },
       {
         title: 'Комментарии переводчика',
-        body: 'Узбекский перевод шейха Мухаммада Содика Мухаммада Юсуфа с его комментариями — под каждым аятом, в одно касание.',
+        body: 'Узбекский перевод шейха Мухаммада Содика Мухаммада Юсуфа с его комментариями — там, где переводчик оставил пояснение, в одно касание.',
         caption: 'Комментарий к аяту 1:1',
       },
       {
@@ -326,7 +326,7 @@ const ru: Dict = {
   },
   faqTitle: 'Честно о главном',
   faq: [
-    { q: 'На каких телефонах работает?', a: 'На Android. Версии для iPhone пока нет.' },
+    { q: 'На каких телефонах работает?', a: 'На Android. Приложение для iOS пока не вышло.' },
     {
       q: 'Нужен ли интернет?',
       a: 'При первом входе — да. Затем чтение Корана, поиск, сохранённые аяты, экран блокировки и напоминания работают без интернета. Для ИИ-помощника и проверки чтения интернет нужен.',
@@ -353,7 +353,7 @@ const ru: Dict = {
   },
   phone: {
     reciteTitle: 'Проверка чтения',
-    reciteSub: 'Noorain AI · помощник по таджвиду',
+    reciteSub: 'Noorain AI · помощник по чтению',
     sample: 'Пример',
     listening: 'Слушаю',
     correct: 'Верно',
@@ -406,7 +406,7 @@ const en: Dict = {
   trust: {
     title: 'Built to be trusted.',
     items: [
-      { title: 'Sources, always', body: 'Every AI answer shows the ayah or hadith it rests on, and it never issues fatwas.' },
+      { title: 'Sources, always', body: 'Answers drawn from the Quran and hadith show their source, and it never issues fatwas.' },
       { title: 'No voice recordings kept', body: 'Your recitation is sent only to be checked. The server keeps the result (the text it heard and the mistakes), not your voice.' },
       { title: 'Works offline', body: 'The Quran, search, the lock screen and reminders all work without internet.' },
     ],
@@ -432,9 +432,9 @@ const en: Dict = {
   },
   ai: {
     title: 'Answers that show their sources',
-    lede: 'The Islamic AI assistant answers from the Quran, hadith and dua collections, and every answer shows which ayah or hadith it comes from.',
+    lede: 'The Islamic AI assistant answers from the Quran, hadith and dua collections, and answers drawn from the Quran and hadith show which ayah or hadith they come from.',
     points: [
-      'Every answer cites its source: surah, ayah and translator',
+      'Answers from the Quran and hadith cite their source: surah, ayah and translator',
       'In Uzbek (Latin and Cyrillic), Russian and English',
       'Ask about any ayah with one tap',
     ],
@@ -465,7 +465,7 @@ const en: Dict = {
       },
       {
         title: 'The translator’s notes',
-        body: 'Shaykh Muhammad Sodiq Muhammad Yusuf’s Uzbek translation with his notes, under every ayah, one tap away.',
+        body: 'Shaykh Muhammad Sodiq Muhammad Yusuf’s Uzbek translation with his notes, where the translator left a note, one tap away.',
         caption: 'Note on ayah 1:1',
       },
       {
@@ -486,7 +486,7 @@ const en: Dict = {
   },
   faqTitle: 'Straight answers',
   faq: [
-    { q: 'Which phones does it run on?', a: 'Android phones. There is no iPhone version yet.' },
+    { q: 'Which phones does it run on?', a: 'Android phones. The iOS app has not been released yet.' },
     {
       q: 'Do I need internet?',
       a: 'For the first sign-in, yes. After that, reading, search, saved ayahs, the lock screen and reminders work offline. The AI assistant and recitation checking need internet.',
@@ -513,7 +513,7 @@ const en: Dict = {
   },
   phone: {
     reciteTitle: 'Recitation check',
-    reciteSub: 'Noorain AI · tajweed helper',
+    reciteSub: 'Noorain AI · recitation helper',
     sample: 'Sample',
     listening: 'Listening',
     correct: 'Correct',
@@ -546,7 +546,7 @@ const en: Dict = {
 /* ---------- Uzbek Latin → Cyrillic ---------- */
 
 // Names and handles that stay as written in Cyrillic text.
-const KEEP = ['Noorain', 'Telegram', 'Google Play', 'Google', 'Gemini', 'Amazon Web Services', 'AWS', 'Cloudflare', 'Resend', 'Android', 'iPhone', 'QuranEnc', 'HTTPS', 'AI', 'IP', 'cookie', 'noorain.uz', '@noorain_uz', 'Email', 'email']
+const KEEP = ['Noorain', 'Telegram', 'Google Play', 'Google', 'Gemini', 'Amazon Web Services', 'AWS', 'Cloudflare', 'Resend', 'Android', 'iPhone', 'iOS', 'QuranEnc', 'HTTPS', 'AI', 'IP', 'cookie', 'noorain.uz', '@noorain_uz', 'Email', 'email']
 
 const SINGLE: Record<string, string> = {
   a: 'а', b: 'б', d: 'д', e: 'е', f: 'ф', g: 'г', h: 'ҳ', i: 'и', j: 'ж', k: 'к', l: 'л', m: 'м',
