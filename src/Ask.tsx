@@ -1,5 +1,6 @@
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { type Dict, type Lang, TELEGRAM_URL } from './i18n'
+import { pathFor } from './routes'
 import { Star, TelegramIcon } from './icons'
 import { StatusBar } from './Phone'
 
@@ -29,9 +30,18 @@ function citedSources(answer: string): string[] {
   return [...new Set(cites)].slice(0, 3)
 }
 
+/** The visitor's permission to send questions to Google Gemini, as the apps ask for it.
+    `waiting` is the question that made us ask: it is sent on "agree", and never otherwise. */
+export type AskConsent = { granted: boolean; waiting: string | null; agree: () => void; decline: () => void; revoke: () => void }
+
 export function useAsk(lang: Lang) {
   const [state, setState] = useState<AskState>({ status: 'idle' })
-  const ask = async (raw: string) => {
+  // Kept in memory only: a new visit asks again, and nothing more is stored in the browser than
+  // the privacy policy says (the chosen language).
+  const [granted, setGranted] = useState(false)
+  const [waiting, setWaiting] = useState<string | null>(null)
+  /** Sends a question. Only reached with permission: from ask() and agree() below. */
+  const send = async (raw: string) => {
     const question = raw.replace(/\s+/g, ' ').trim()
     if (!question || state.status === 'loading') return
     if (question.length > MAX_CHARS) {
@@ -65,12 +75,31 @@ export function useAsk(lang: Lang) {
       setState({ status: 'error', question, error: 'unavailable' })
     }
   }
-  return { state, ask }
+  /** The one way in for a question, typed or suggested: without permission it waits for it. */
+  const ask = (raw: string) => {
+    if (!raw.trim() || state.status === 'loading') return
+    if (granted) void send(raw)
+    else setWaiting(raw)
+  }
+  const consent: AskConsent = {
+    granted,
+    waiting,
+    agree: () => {
+      setGranted(true)
+      setWaiting(null)
+      if (waiting) void send(waiting)
+    },
+    decline: () => setWaiting(null),
+    revoke: () => setGranted(false),
+  }
+  return { state, ask, consent }
 }
 
 /** The question box in the 13:00 scene: suggested questions and a one-line field. */
-export function AskBox({ dict, state, ask }: { dict: Dict; state: AskState; ask: (q: string) => void }) {
+export function AskBox({ dict, lang, state, ask, consent }: { dict: Dict; lang: Lang; state: AskState; ask: (q: string) => void; consent: AskConsent }) {
   const [text, setText] = useState('')
+  const [declined, setDeclined] = useState(false)
+  const field = useRef<HTMLInputElement | null>(null)
   const busy = state.status === 'loading'
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -90,6 +119,7 @@ export function AskBox({ dict, state, ask }: { dict: Dict; state: AskState; ask:
           {dict.ask.placeholder}
         </label>
         <input
+          ref={field}
           id="ask-q"
           type="text"
           value={text}
@@ -105,8 +135,71 @@ export function AskBox({ dict, state, ask }: { dict: Dict; state: AskState; ask:
           </svg>
         </button>
       </form>
+      {consent.waiting !== null ? (
+        <ConsentCard
+          dict={dict}
+          lang={lang}
+          onAgree={() => {
+            setDeclined(false)
+            consent.agree()
+            field.current?.focus({ preventScroll: true })
+          }}
+          onDecline={() => {
+            setDeclined(true)
+            consent.decline()
+            field.current?.focus({ preventScroll: true })
+          }}
+        />
+      ) : (
+        <p className="ask-note" role="status">
+          {consent.granted ? (
+            <>
+              {dict.ask.consent.granted}{' '}
+              <button type="button" className="ask-revoke" onClick={consent.revoke}>
+                {dict.ask.consent.revoke}
+              </button>
+            </>
+          ) : declined ? (
+            dict.ask.consent.required
+          ) : null}
+        </p>
+      )}
       <p className="ask-note">{dict.ask.note}</p>
     </div>
+  )
+}
+
+/** What the apps' consent sheet says, in place under the question box. */
+function ConsentCard({ dict, lang, onAgree, onDecline }: { dict: Dict; lang: Lang; onAgree: () => void; onDecline: () => void }) {
+  const c = dict.ask.consent
+  const card = useRef<HTMLElement | null>(null)
+  // The button that opened it is above the card: take the reader to the question being asked.
+  useEffect(() => card.current?.focus(), [])
+  return (
+    <section className="consent" ref={card} tabIndex={-1} aria-labelledby="consent-h">
+      <h4 id="consent-h">{c.title}</h4>
+      <ul>
+        {[c.sent, c.processor, c.noAds, c.withdraw].map((line) => (
+          <li key={line}>
+            <Star className="pt-star" />
+            {line}
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a href={pathFor(lang, 'privacy')} target="_blank" rel="noopener">
+          {dict.footer.privacy}
+        </a>
+      </p>
+      <div className="consent-actions">
+        <button type="button" className="btn" onClick={onAgree}>
+          <span>{c.agree}</span>
+        </button>
+        <button type="button" className="chip" onClick={onDecline}>
+          {c.notNow}
+        </button>
+      </div>
+    </section>
   )
 }
 

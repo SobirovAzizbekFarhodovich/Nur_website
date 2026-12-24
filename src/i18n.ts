@@ -59,6 +59,20 @@ export type Dict = {
     sources: string
     notFatwa: string
     remaining: string
+    /** Asked before the first question; the apps' aiConsent.* wording (Strings.kt), with "sent"
+        and "withdraw" saying what is true of this page. */
+    consent: {
+      title: string
+      sent: string
+      processor: string
+      noAds: string
+      withdraw: string
+      agree: string
+      notNow: string
+      required: string
+      granted: string
+      revoke: string
+    }
     errors: { daily_limit: string; too_fast: string; unavailable: string; question_length: string }
   }
 }
@@ -86,7 +100,7 @@ const uz: Dict = {
   trust: {
     title: 'Ishonch — eng muhimi.',
     items: [
-      { title: "Manba doim ko'rsatiladi", body: "AI Qur'on va hadisga tayangan javoblarda manbani ko'rsatadi va fatvo bermaydi." },
+      { title: "Manba ko'rsatiladi", body: "AI Qur'on va hadisga tayangan javoblarda manbani ko'rsatadi va fatvo bermaydi." },
       { title: 'Ovoz yozuvi saqlanmaydi', body: "Tilovat faqat tekshirish uchun uzatiladi. Serverda ovoz emas, natija qoladi: eshitilgan matn va xatolar." },
       { title: 'Internetsiz ishlaydi', body: "Qur'on, qidiruv, qulf ekrani va eslatmalar internet bo'lmasa ham ishlaydi." },
     ],
@@ -214,6 +228,18 @@ const uz: Dict = {
     sources: 'Manbalar',
     notFatwa: 'AI fatvo bermaydi',
     remaining: 'bugun yana {n} ta savol',
+    consent: {
+      title: "AI'ga savol berishdan oldin",
+      sent: "Nima yuboriladi: faqat savolingiz. Ism, email yoki hisob ma'lumotlari qo'shilmaydi. Savolga shaxsiy ma'lumot yozmang.",
+      processor: "Kim qayta ishlaydi: serverimiz savolni Google kompaniyasining Google Gemini AI xizmatiga uzatadi, u bizning topshirig'imiz bilan javob yozadi.",
+      noAds: "Bu ma'lumotlar reklama yoki kuzatuv uchun ishlatilmaydi va sotilmaydi.",
+      withdraw: "Ruxsat faqat shu sahifa ochiq turganda amal qiladi, uni istalgan vaqtda shu yerda bekor qilishingiz mumkin. Ruxsatsiz AI'ga hech narsa yuborilmaydi.",
+      agree: 'Roziman',
+      notNow: 'Hozir emas',
+      required: "Javob olish uchun avval savolingizni AI'ga (Google Gemini) yuborishga ruxsat bering.",
+      granted: "Savollaringiz Google Gemini'da qayta ishlanadi.",
+      revoke: 'Ruxsatni bekor qilish',
+    },
     errors: {
       daily_limit: "Bugungi 3 ta savolingiz tugadi. Ilovada ko'proq so'rash mumkin bo'ladi — u chiqqanini kanalimizda e'lon qilamiz.",
       too_fast: 'Biroz kuting: keyingi savolni {n} soniyadan keyin yuborish mumkin.',
@@ -246,7 +272,7 @@ const ru: Dict = {
   trust: {
     title: 'Главное — доверие.',
     items: [
-      { title: 'Источник всегда указан', body: 'В ответах по Корану и хадисам ИИ показывает источник и не выносит фетв.' },
+      { title: 'Ответы с источником', body: 'В ответах по Корану и хадисам ИИ показывает источник и не выносит фетв.' },
       { title: 'Запись голоса не хранится', body: 'Чтение передаётся только для проверки. На сервере остаётся не голос, а результат: распознанный текст и ошибки.' },
       { title: 'Работает без интернета', body: 'Коран, поиск, экран блокировки и напоминания работают и офлайн.' },
     ],
@@ -374,6 +400,18 @@ const ru: Dict = {
     sources: 'Источники',
     notFatwa: 'ИИ не выносит фетв',
     remaining: 'сегодня ещё {n}',
+    consent: {
+      title: 'Прежде чем спросить ИИ',
+      sent: 'Что отправляется: только ваш вопрос. Имя, email и данные аккаунта не добавляются. Не пишите в вопросе личных данных.',
+      processor: 'Кто обрабатывает: наш сервер передаёт вопрос сервису Google Gemini компании Google, который пишет ответ по нашему поручению.',
+      noAds: 'Эти данные не используются для рекламы или отслеживания и не продаются.',
+      withdraw: 'Разрешение действует, только пока открыта эта страница, и его можно отозвать здесь в любой момент. Без него ИИ ничего не отправляется.',
+      agree: 'Согласен',
+      notNow: 'Не сейчас',
+      required: 'Чтобы получить ответ, сначала разрешите отправлять вопрос ИИ (Google Gemini).',
+      granted: 'Ваши вопросы обрабатывает Google Gemini.',
+      revoke: 'Отозвать разрешение',
+    },
     errors: {
       daily_limit: 'Ваши 3 вопроса на сегодня закончились. В приложении вопросов будет больше — о его выходе мы сообщим в нашем канале.',
       too_fast: 'Подождите немного: следующий вопрос можно отправить через {n} с.',
@@ -406,7 +444,7 @@ const en: Dict = {
   trust: {
     title: 'Built to be trusted.',
     items: [
-      { title: 'Sources, always', body: 'Answers drawn from the Quran and hadith show their source, and it never issues fatwas.' },
+      { title: 'Sources shown', body: 'Answers drawn from the Quran and hadith show their source, and it never issues fatwas.' },
       { title: 'No voice recordings kept', body: 'Your recitation is sent only to be checked. The server keeps the result (the text it heard and the mistakes), not your voice.' },
       { title: 'Works offline', body: 'The Quran, search, the lock screen and reminders all work without internet.' },
     ],
@@ -534,6 +572,18 @@ const en: Dict = {
     sources: 'Sources',
     notFatwa: 'The AI does not give fatwas',
     remaining: '{n} more today',
+    consent: {
+      title: 'Before you ask the AI',
+      sent: 'What is sent: only your question. No name, email or account details are added. Please leave personal details out of it.',
+      processor: 'Who processes it: our server passes your question to Google Gemini, an AI service by Google, which writes the answer on our behalf.',
+      noAds: 'It is not used for advertising or tracking, and it is not sold.',
+      withdraw: 'The permission lasts only while this page is open, and you can withdraw it here at any time. Without it, nothing is sent to the AI.',
+      agree: 'Agree',
+      notNow: 'Not now',
+      required: 'To get an answer, first allow your question to be sent to the AI (Google Gemini).',
+      granted: 'Your questions are processed by Google Gemini.',
+      revoke: 'Withdraw permission',
+    },
     errors: {
       daily_limit: "You've used today's 3 questions. The app will let you ask more; our channel will announce when it is out.",
       too_fast: 'Please wait a moment: you can send the next question in {n} s.',

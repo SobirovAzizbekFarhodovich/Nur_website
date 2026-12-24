@@ -25,15 +25,21 @@ export default function App() {
   // A shared link to a section (/#savollar): the browser looked for the anchor before React
   // had drawn it, so jump there once the page exists.
   useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1))
+    let id = location.hash.slice(1)
+    try {
+      id = decodeURIComponent(id)
+    } catch {
+      // "#%" and other broken escapes throw, which took the whole page down with it.
+    }
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
   }, [])
 
   return <Site lang={lang} setLang={setLang} page={page} />
 }
 
-/** The whole page for a language and route; also what the build pre-renders. */
-export function Site({ lang, setLang, page }: { lang: Lang; setLang: (l: Lang) => void; page: Page }) {
+/** The whole page for a language and route; also what the build pre-renders. `at` stops the
+    phones' clocks at one moment (the build has no visitor to take the time from). */
+export function Site({ lang, setLang, page, at }: { lang: Lang; setLang: (l: Lang) => void; page: Page; at?: Date }) {
   const dict = DICTS[lang]
   return (
     <>
@@ -41,7 +47,7 @@ export function Site({ lang, setLang, page }: { lang: Lang; setLang: (l: Lang) =
         {dict.skip}
       </a>
       {page === 'home' ? (
-        <Landing lang={lang} setLang={setLang} dict={dict} />
+        <Landing lang={lang} setLang={setLang} dict={dict} at={at} />
       ) : page === 'not-found' ? (
         <NotFound lang={lang} setLang={setLang} dict={dict} />
       ) : (
@@ -143,11 +149,12 @@ function useSeen<T extends Element>(threshold = 0.35) {
 
 /* ---------------- Landing ---------------- */
 
-function Landing({ lang, setLang, dict }: { lang: Lang; setLang: (l: Lang) => void; dict: Dict }) {
-  const now = useClock()
+function Landing({ lang, setLang, dict, at }: { lang: Lang; setLang: (l: Lang) => void; dict: Dict; at?: Date }) {
+  const clock = useClock()
+  const now = at ?? clock
   const time = hhmm(now)
   const date = lockDate(lang, now)
-  const { state: chat, ask } = useAsk(lang)
+  const asking = useAsk(lang)
 
   return (
     <div className="landing">
@@ -155,7 +162,7 @@ function Landing({ lang, setLang, dict }: { lang: Lang; setLang: (l: Lang) => vo
       <main id="main">
         <Hero dict={dict} lang={lang} time={time} date={date} />
         <Manifest dict={dict} lang={lang} />
-        <AiTile dict={dict} time={time} chat={chat} ask={ask} />
+        <AiTile dict={dict} lang={lang} time={time} asking={asking} />
         <LockTile dict={dict} lang={lang} time={time} date={date} />
         <ReciteTile dict={dict} time={time} />
         <Highlights dict={dict} lang={lang} time={time} date={date} />
@@ -412,7 +419,8 @@ function DeepHead({ id, title, lede }: { id: string; title: string; lede: string
   )
 }
 
-function AiTile({ dict, time, chat, ask }: { dict: Dict; time: string; chat: ReturnType<typeof useAsk>['state']; ask: (q: string) => void }) {
+function AiTile({ dict, lang, time, asking }: { dict: Dict; lang: Lang; time: string; asking: ReturnType<typeof useAsk> }) {
+  const chat = asking.state
   return (
     <section id="yordamchi" className="deep" aria-labelledby="yordamchi-h">
       <DeepHead id="yordamchi-h" title={dict.ai.title} lede={dict.ai.lede} />
@@ -422,7 +430,7 @@ function AiTile({ dict, time, chat, ask }: { dict: Dict; time: string; chat: Ret
           <p className="honest">{dict.ai.note}</p>
           <div className="try">
             <h3>{dict.ai.tryTitle}</h3>
-            <AskBox dict={dict} state={chat} ask={ask} />
+            <AskBox dict={dict} lang={lang} state={chat} ask={asking.ask} consent={asking.consent} />
           </div>
         </div>
         <figure className="tile-media">
@@ -439,7 +447,7 @@ function LockTile({ dict, lang, time, date }: { dict: Dict; lang: Lang; time: st
   const [k, setK] = useState(2)
   // While the tile is on screen the ayah turns over by itself, as it does every hour on the phone;
   // the first touch hands it to the visitor.
-  const [auto, setAuto] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [auto, setAuto] = useState(() => typeof matchMedia !== 'undefined' && !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [ref, seen] = useSeen<HTMLDivElement>(0.45)
   useEffect(() => {
     if (!auto || !seen) return

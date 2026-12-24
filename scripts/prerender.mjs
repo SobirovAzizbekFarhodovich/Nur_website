@@ -1,9 +1,10 @@
 // Writes static HTML after `vite build` (see the "build" script in package.json).
 //
 // Every language version of every page gets its own file with its own <title>, description,
-// canonical and hreflang links. The legal pages and the 404 page also get their full content,
-// so they read correctly without JavaScript (Play reviewers, crawlers, link previews); the
-// landing page keeps an empty root because its phones show the visitor's live clock.
+// canonical and hreflang links, and its full content, so it reads correctly without JavaScript
+// (Play reviewers, crawlers, link previews). The legal pages and the 404 page have it in the
+// root. The landing page has it in a <noscript>: its phones show the visitor's own clock, so
+// with JavaScript the root stays empty until the app draws it, and nothing on screen jumps.
 //
 //   dist/index.html             /       (uz Latin)    dist/privacy/index.html      /privacy/
 //   dist/ru/index.html          /ru/                  dist/ru/privacy/index.html   /ru/privacy/
@@ -24,17 +25,22 @@ for (const marker of ['<!--seo-->', '<!--/seo-->', '<div id="root"></div>', '<ht
   if (!template.includes(marker)) throw new Error(`prerender: dist/index.html lost ${marker}; see index.html`)
 }
 
+// Without JavaScript: what only works with it is not offered, and the statement that turns from
+// grey to ink on scroll is simply ink.
+const NOSCRIPT_STYLE = '<style>.try,.lock-tools,.hl-nav{display:none}.w-say{color:inherit}</style>'
+
 function html(lang, page, body) {
   const head = ssr.headFor(lang, page)
   // Cloudflare's Email Address Obfuscation (on for noorain.uz) rewrote the contact address
   // in these static pages to "[email protected]" plus a decoder script, so a reader without
   // JavaScript (a Play reviewer, a crawler, a link preview) saw no address on /privacy or
   // /delete-account. Cloudflare leaves text between email_off comments alone.
-  const content = body ? `<!--email_off-->${body}<!--/email_off-->` : ''
+  const content = `<!--email_off-->${body}<!--/email_off-->`
+  const root = page === 'home' ? `<div id="root"></div>\n    <noscript>${NOSCRIPT_STYLE}${content}</noscript>` : `<div id="root">${content}</div>`
   return template
     .replace(/<html lang="[^"]*">/, `<html lang="${head.htmlLang}">`)
     .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, ssr.headTags(head))
-    .replace('<div id="root"></div>', `<div id="root">${content}</div>`)
+    .replace('<div id="root"></div>', () => root)
 }
 
 function write(file, text) {
@@ -45,9 +51,8 @@ function write(file, text) {
 let count = 0
 for (const lang of ssr.ALL_LANGS) {
   for (const page of ssr.INDEXED_PAGES) {
-    const body = page === 'home' ? '' : ssr.renderBody(lang, page)
     // "/" -> dist/index.html, "/ru/" -> dist/ru/index.html, "/ru/privacy/" -> dist/ru/privacy/index.html
-    write(join(dist, ssr.pathFor(lang, page), 'index.html'), html(lang, page, body))
+    write(join(dist, ssr.pathFor(lang, page), 'index.html'), html(lang, page, ssr.renderBody(lang, page)))
     count++
   }
 }
